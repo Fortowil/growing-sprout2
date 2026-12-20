@@ -1,9 +1,199 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#1e3a2b"/>
-  <circle cx="256" cy="280" r="160" fill="#43a047" opacity="0.14"/>
-  <path d="M256 430 Q266 350 256 240" stroke="#6ab04c" stroke-width="18" fill="none" stroke-linecap="round"/>
-  <path d="M256 360 Q140 340 110 240 Q230 235 256 360Z" fill="#43a047"/>
-  <path d="M256 305 Q380 285 410 185 Q285 185 256 305Z" fill="#2e7d32"/>
-  <circle cx="256" cy="195" r="45" fill="#ffd54f"/>
-  <circle cx="256" cy="195" r="22" fill="#f57c00"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Фон -->
+    <radialGradient id="bg-grad" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#2e5c3a"/>
+      <stop offset="50%" stop-color="#1e3a2b"/>
+      <stop offset="100%" stop-color="#0d1f14"/>
+    </radialGradient>
+    <!-- Круглая подложка -->
+    <radialGradient id="circle-bg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#3d7a4d"/>
+      <stop offset="100%" stop-color="#1a4029"/>
+    </radialGradient>
+    <!-- Ёлка -->
+    <linearGradient id="tree-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#43a047"/>
+      <stop offset="50%" stop-color="#2e7d32"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+    <!-- Ствол -->
+    <linearGradient id="trunk-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a0522d"/>
+      <stop offset="50%" stop-color="#8b4513"/>
+      <stop offset="100%" stop-color="#4a2410"/>
+    </linearGradient>
+    <!-- Звезда -->
+    <radialGradient id="star-grad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#fff9c4"/>
+      <stop offset="40%" stop-color="#ffd54f"/>
+      <stop offset="80%" stop-color="#ffb300"/>
+      <stop offset="100%" stop-color="#e65100"/>
+    </radialGradient>
+    <!-- Красная игрушка -->
+    <radialGradient id="orn-red" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff8a80"/>
+      <stop offset="50%" stop-color="#e53935"/>
+      <stop offset="100%" stop-color="#8e0000"/>
+    </radialGradient>
+    <!-- Золотая игрушка -->
+    <radialGradient id="orn-gold" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fff9c4"/>
+      <stop offset="50%" stop-color="#ffc107"/>
+      <stop offset="100%" stop-color="#e65100"/>
+    </radialGradient>
+    <!-- Синяя игрушка -->
+    <radialGradient id="orn-blue" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#b3e5fc"/>
+      <stop offset="50%" stop-color="#0288d1"/>
+      <stop offset="100%" stop-color="#01579b"/>
+    </radialGradient>
+    <!-- Свечение звезды -->
+    <radialGradient id="star-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd54f" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#ffb300" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffb300" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Снег -->
+    <radialGradient id="snow-grad" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e3f2fd"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Фон (скруглённый квадрат) -->
+  <rect x="0" y="0" width="512" height="512" rx="96" ry="96" fill="url(#bg-grad)"/>
+
+  <!-- Круглая подложка (как в старом дизайне) -->
+  <circle cx="256" cy="256" r="170" fill="url(#circle-bg)" opacity="0.6"/>
+
+  <!-- Снег на заднем плане -->
+  <g opacity="0.5">
+    <circle cx="90" cy="120" r="6" fill="url(#snow-grad)"/>
+    <circle cx="140" cy="80" r="4" fill="url(#snow-grad)"/>
+    <circle cx="420" cy="110" r="5" fill="url(#snow-grad)"/>
+    <circle cx="450" cy="180" r="4" fill="url(#snow-grad)"/>
+    <circle cx="80" cy="280" r="5" fill="url(#snow-grad)"/>
+    <circle cx="430" cy="320" r="4" fill="url(#snow-grad)"/>
+    <circle cx="70" cy="400" r="5" fill="url(#snow-grad)"/>
+    <circle cx="440" cy="420" r="5" fill="url(#snow-grad)"/>
+    <circle cx="180" cy="70" r="3" fill="url(#snow-grad)"/>
+    <circle cx="350" cy="90" r="3" fill="url(#snow-grad)"/>
+    <circle cx="120" cy="440" r="4" fill="url(#snow-grad)"/>
+    <circle cx="390" cy="450" r="4" fill="url(#snow-grad)"/>
+  </g>
+
+  <!-- Свечение вокруг звезды -->
+  <circle cx="256" cy="120" r="80" fill="url(#star-glow)" opacity="0.6"/>
+
+  <!-- Ствол -->
+  <rect x="238" y="380" width="36" height="60" fill="url(#trunk-grad)" rx="4"/>
+
+  <!-- Ёлка: 4 яруса -->
+  <!-- Нижний ярус -->
+  <polygon points="256,270 380,400 132,400" fill="url(#tree-grad)"/>
+  <polygon points="256,290 350,400 162,400" fill="#2e7d32" opacity="0.5"/>
+  <!-- Средний ярус -->
+  <polygon points="256,200 355,320 157,320" fill="url(#tree-grad)"/>
+  <polygon points="256,220 330,320 182,320" fill="#2e7d32" opacity="0.5"/>
+  <!-- Верхний ярус -->
+  <polygon points="256,140 330,250 182,250" fill="url(#tree-grad)"/>
+  <polygon points="256,158 310,250 202,250" fill="#2e7d32" opacity="0.5"/>
+  <!-- Макушка -->
+  <polygon points="256,90 305,180 207,180" fill="url(#tree-grad)"/>
+
+  <!-- Звезда наверху -->
+  <g transform="translate(256, 105)">
+    <polygon points="0,-45 12,-15 45,-15 18,4 28,35 0,18 -28,35 -18,4 -45,-15 -12,-15" fill="url(#star-grad)" stroke="#e65100" stroke-width="2"/>
+    <polygon points="0,-35 6,-15 22,-15 10,0 14,20 0,12 -14,20 -10,0 -22,-15 -6,-15" fill="url(#star-grad)" opacity="0.8"/>
+    <!-- Блик на звезде -->
+    <circle cx="-6" cy="-8" r="4" fill="#ffffff" opacity="0.7"/>
+  </g>
+
+  <!-- Игрушки на ёлке -->
+  <!-- Ряд 1 (нижний) -->
+  <g>
+    <circle cx="175" cy="360" r="16" fill="url(#orn-red)"/>
+    <circle cx="170" cy="356" r="5" fill="#ffffff" opacity="0.6"/>
+
+    <circle cx="337" cy="360" r="16" fill="url(#orn-gold)"/>
+    <circle cx="332" cy="356" r="5" fill="#ffffff" opacity="0.6"/>
+
+    <circle cx="256" cy="375" r="18" fill="url(#orn-blue)"/>
+    <circle cx="251" cy="371" r="5" fill="#ffffff" opacity="0.6"/>
+
+    <circle cx="220" cy="345" r="13" fill="url(#orn-gold)"/>
+    <circle cx="216" cy="341" r="4" fill="#ffffff" opacity="0.6"/>
+
+    <circle cx="292" cy="345" r="13" fill="url(#orn-red)"/>
+    <circle cx="288" cy="341" r="4" fill="#ffffff" opacity="0.6"/>
+  </g>
+
+  <!-- Ряд 2 (средний) -->
+  <g>
+    <circle cx="200" cy="290" r="14" fill="url(#orn-blue)"/>
+    <circle cx="196" cy="286" r="4.5" fill="#ffffff" opacity="0.6"/>
+
+    <circle cx="312" cy="290" r="14" fill="url(#orn-gold)"/>
+    <circle cx="308" cy="286" r="4.5" fill="#ffffff" opacity="0.6"/>
+
+    <circle cx="256" cy="305" r="15" fill="url(#orn-red)"/>
+    <circle cx="252" cy="301" r="5" fill="#ffffff" opacity="0.6"/>
+  </g>
+
+  <!-- Ряд 3 (верхний) -->
+  <g>
+    <circle cx="235" cy="225" r="11" fill="url(#orn-gold)"/>
+    <circle cx="232" cy="222" r="3.5" fill="#ffffff" opacity="0.6"/>
+
+    <circle cx="277" cy="225" r="11" fill="url(#orn-red)"/>
+    <circle cx="274" cy="222" r="3.5" fill="#ffffff" opacity="0.6"/>
+  </g>
+
+  <!-- Игрушка на макушке -->
+  <circle cx="256" cy="165" r="9" fill="url(#orn-blue)"/>
+  <circle cx="254" cy="163" r="3" fill="#ffffff" opacity="0.6"/>
+
+  <!-- Гирлянда (линия с бусинками) -->
+  <path d="M 180 265 Q 220 285 256 265 Q 292 245 335 265" fill="none" stroke="#ffd54f" stroke-width="2" opacity="0.8" stroke-linecap="round"/>
+
+  <!-- Подарки под ёлкой -->
+  <!-- Подарок 1 (красный) -->
+  <g>
+    <rect x="140" y="410" width="55" height="45" fill="#c62828" stroke="#8e0000" stroke-width="2"/>
+    <rect x="161" y="410" width="13" height="45" fill="#ffd54f"/>
+    <rect x="140" y="425" width="55" height="13" fill="#ffd54f"/>
+    <!-- Бантик -->
+    <path d="M 167 410 Q 160 400 155 408 Q 163 405 167 410 Z" fill="#ffd54f"/>
+    <path d="M 167 410 Q 174 400 179 408 Q 171 405 167 410 Z" fill="#ffd54f"/>
+  </g>
+
+  <!-- Подарок 2 (золотой) -->
+  <g>
+    <rect x="320" y="415" width="50" height="40" fill="#ffb300" stroke="#e65100" stroke-width="2"/>
+    <rect x="338" y="415" width="14" height="40" fill="#c62828"/>
+    <rect x="320" y="428" width="50" height="14" fill="#c62828"/>
+    <!-- Бантик -->
+    <path d="M 345 415 Q 338 406 333 413 Q 341 410 345 415 Z" fill="#c62828"/>
+    <path d="M 345 415 Q 352 406 357 413 Q 349 410 345 415 Z" fill="#c62828"/>
+  </g>
+
+  <!-- Подарок 3 (синий, маленький) -->
+  <g>
+    <rect x="245" y="425" width="40" height="30" fill="#1565c0" stroke="#0d47a1" stroke-width="2"/>
+    <rect x="258" y="425" width="14" height="30" fill="#e1f5fe"/>
+    <rect x="245" y="435" width="40" height="12" fill="#e1f5fe"/>
+    <!-- Бантик -->
+    <path d="M 265 425 Q 260 419 257 423 Q 262 421 265 425 Z" fill="#e1f5fe"/>
+    <path d="M 265 425 Q 270 419 273 423 Q 268 421 265 425 Z" fill="#e1f5fe"/>
+  </g>
+
+  <!-- Снег поверх (несколько снежинок на ёлке) -->
+  <g opacity="0.9">
+    <circle cx="210" cy="300" r="2.5" fill="#ffffff"/>
+    <circle cx="300" cy="280" r="2.5" fill="#ffffff"/>
+    <circle cx="230" cy="240" r="2" fill="#ffffff"/>
+    <circle cx="290" cy="220" r="2" fill="#ffffff"/>
+    <circle cx="256" cy="205" r="2" fill="#ffffff"/>
+  </g>
 </svg>
