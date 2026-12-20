@@ -14,8 +14,6 @@
 *{box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 html,body{margin:0;padding:0;min-height:100vh}
 body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 10%,var(--bg2),var(--bg1) 80%);color:var(--tx);padding:6px;overflow-x:hidden}
-
-/* ===== НОВОГОДНЯЯ АТМОСФЕРА ===== */
 .garland{position:fixed;top:0;left:0;right:0;height:16px;display:flex;justify-content:space-around;align-items:flex-start;z-index:2;pointer-events:none}
 .light{width:8px;height:12px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:var(--c);box-shadow:0 0 8px var(--c),0 0 18px var(--c),0 2px 4px rgba(0,0,0,.5);animation:lightFlicker 2.5s ease-in-out infinite;position:relative}
 .light::before{content:'';position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:1px;height:4px;background:#555}
@@ -25,10 +23,8 @@ body{display:flex;align-items:center;justify-content:center;background:radial-gr
 .xmas-right{right:10px;bottom:20px;transform:rotate(5deg);animation-delay:2s}
 @keyframes xmasFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(-2deg)}}
 @media(max-width:700px){.xmas-deco{font-size:44px;opacity:.12}}
-
 .snow{position:fixed;top:-20px;pointer-events:none;z-index:0;color:#fff;opacity:0;animation:fall linear infinite;text-shadow:0 0 6px #fff}
 @keyframes fall{0%{transform:translateY(-5vh) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(105vh) translateX(50px) rotate(720deg);opacity:0}}
-
 .app{position:relative;z-index:1;background:linear-gradient(160deg,rgba(22,52,34,.96),rgba(12,30,20,.96));border:1px solid var(--bdh);border-radius:18px;padding:10px;width:min(600px,100%);box-shadow:0 20px 50px rgba(0,0,0,.7);max-height:98vh;display:flex;flex-direction:column}
 .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:6px}
 h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
@@ -40,7 +36,7 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .hc{background:linear-gradient(180deg,#ff5252,#c62828);border-radius:5px;padding:2px 5px;font-size:8px;font-weight:800;color:#fff;margin-left:4px}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:5px}
 .chip{border-radius:8px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;font-weight:700;background:linear-gradient(180deg,#234c34,#102a1c);border:1px solid var(--bdh);font-size:8px;transition:border-color .3s}
-.chip .v{font-size:10px;color:#c8e6c9;font-variant-numeric:tabular-nums;transition:color .3s}
+.chip .v{font-size:10px;color:#c8e6c9;font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-bottom:6px}
 .tab{padding:5px 2px;border-radius:7px;border:1px solid var(--bdh);color:var(--txd);font-size:14px;cursor:pointer;background:linear-gradient(180deg,#234c34,#143221);position:relative;transition:all .35s cubic-bezier(.4,0,.2,1)}
 .tab:hover{filter:brightness(1.15)}
@@ -53,12 +49,12 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:6px}
 .stab{padding:5px;border-radius:7px;border:1px solid var(--bdh);color:var(--txd);font-size:10px;font-weight:700;cursor:pointer;background:#1a3a26;transition:all .3s}
 .stab.active{background:linear-gradient(180deg,#7ede7e,#2e7d32);color:#fff}
-.betbar{display:flex;align-items:center;gap:4px;background:#0e2618;border:1px solid var(--bd);border-radius:9px;padding:4px 7px;margin-bottom:5px}
-.betbar .l{font-size:8px;color:var(--txm);text-transform:uppercase}
-.betbar .v{font-size:13px;font-weight:700;color:#c8e6c9;flex:1;text-align:center;font-variant-numeric:tabular-nums;transition:transform .2s}
-.betbar button{width:30px;padding:4px 0;border-radius:6px;border:1px solid var(--bdh);background:#2f5f40;color:var(--txd);font-weight:700;font-size:10px;cursor:pointer;transition:all .25s}
+.betbar{display:flex;align-items:center;gap:4px;background:#0e2618;border:1px solid var(--bd);border-radius:9px;padding:4px 6px;margin-bottom:5px;flex-wrap:nowrap}
+.betbar .v{font-size:13px;font-weight:700;color:#c8e6c9;flex:1;text-align:center;font-variant-numeric:tabular-nums;min-width:44px}
+.betbar button{width:34px;padding:4px 0;border-radius:6px;border:1px solid var(--bdh);background:#2f5f40;color:var(--txd);font-weight:700;font-size:9px;cursor:pointer;transition:all .25s;flex-shrink:0}
 .betbar button:hover{filter:brightness(1.2)}
 .betbar button:active{transform:scale(.9)}
+.betbar button.maxbtn{background:linear-gradient(180deg,#ffd76b,#f57c00);color:#fff;border:none;width:40px;font-size:8px;font-weight:800}
 .acts{display:flex;gap:4px;margin-bottom:5px}
 .acts button{flex:1;padding:6px;border-radius:8px;border:none;font-weight:700;font-size:10px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#7ede7e,#43a047 45%,#2e7d32 55%,#1b5e20);transition:filter .25s,transform .15s,box-shadow .25s}
 .acts button.alt{background:linear-gradient(180deg,#ffd76b,#ffb300 45%,#f57c00 55%,#d84315)}
@@ -66,15 +62,15 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .acts button:active:not(:disabled){transform:scale(.95)}
 .acts button:disabled{opacity:.4;cursor:not-allowed}
 .badges{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}
-.combo,.boost,.season{display:none;align-items:center;gap:3px;border-radius:7px;padding:3px 7px;font-weight:800;font-size:9px;color:#fff;transition:opacity .3s,transform .3s}
+.combo,.boost,.season,.weather{display:none;align-items:center;gap:3px;border-radius:7px;padding:3px 7px;font-weight:800;font-size:9px;color:#fff;transition:opacity .3s,transform .3s}
 .combo{background:linear-gradient(180deg,#ff9855,#ef5350)}
 .combo.show{display:inline-flex;animation:badgePop .35s cubic-bezier(.34,1.56,.64,1)}
 .boost{background:linear-gradient(180deg,#ad5cc9,#6a1b9a)}
 .boost.show{display:inline-flex;animation:badgePop .35s cubic-bezier(.34,1.56,.64,1)}
 .season{background:linear-gradient(180deg,#4fc3f7,#0288d1);transition:background .5s cubic-bezier(.4,0,.2,1)}
+.weather{background:linear-gradient(180deg,#64b5f6,#0277bd);transition:background .5s cubic-bezier(.4,0,.2,1)}
+.weather.show{display:inline-flex;animation:badgePop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes badgePop{0%{transform:scale(.7)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
-
-/* ===== СЕЛЕКТОР РАСТЕНИЯ ===== */
 .plant-selector{display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,#143221,#0e2418);border:1px solid var(--bd);border-radius:9px;padding:4px 6px;margin-bottom:5px;cursor:pointer;color:var(--tx);width:100%;transition:border-color .3s,background .3s,box-shadow .3s;text-align:left;font-family:inherit;font-size:inherit}
 .plant-selector:hover{border-color:var(--gr);background:linear-gradient(90deg,#1a4029,#0e2418);box-shadow:0 0 12px rgba(102,187,106,.25)}
 .plant-selector:active{transform:scale(.98)}
@@ -85,8 +81,6 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .ps-sub{font-size:9px;color:var(--txd)}
 .ps-arrow{font-size:14px;color:var(--txd);padding:0 4px;transition:transform .3s}
 .plant-selector:hover .ps-arrow{transform:translateX(2px)}
-
-/* ===== ПИКЕР РАСТЕНИЙ ===== */
 .picker-content{background:linear-gradient(180deg,#1a3a26,#0e2418);border:2px solid var(--bdh);border-radius:18px;padding:14px;max-width:440px;width:100%;max-height:88vh;display:flex;flex-direction:column;animation:mpop .45s cubic-bezier(.34,1.56,.64,1);box-shadow:0 20px 60px rgba(0,0,0,.7)}
 .picker-title{font-size:14px;font-weight:800;color:var(--go);text-align:center;margin-bottom:10px}
 .picker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow-y:auto;max-height:60vh;margin-bottom:10px;padding-right:4px}
@@ -102,14 +96,6 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .picker-name{font-size:9px;font-weight:700;color:#c8e6c9;line-height:1.1}
 .picker-mult{font-size:8px;color:var(--go);font-weight:700}
 @media(max-width:400px){.picker-grid{grid-template-columns:repeat(2,1fr)}}
-
-.abilrow{display:flex;gap:3px;margin-bottom:6px}
-.ab{flex:1;padding:5px 2px;border-radius:8px;border:1px solid var(--bdh);background:#234c34;color:var(--tx);cursor:pointer;font-weight:700;font-size:8px;position:relative;overflow:hidden;transition:all .25s}
-.ab:hover:not(:disabled){filter:brightness(1.2);border-color:var(--gr)}
-.ab:active:not(:disabled){transform:scale(.95)}
-.ab:disabled{opacity:.4;cursor:not-allowed}
-.ab .ic{font-size:13px;display:block;margin-bottom:1px}
-.ab .cd{position:absolute;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff}
 .plots-grid{display:flex;flex-direction:column;gap:4px}
 .plot-row{display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,#1a4029,#0e2418);border:1px solid var(--bd);border-radius:10px;padding:4px 6px;min-height:48px;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:border-color .4s cubic-bezier(.4,0,.2,1),box-shadow .4s cubic-bezier(.4,0,.2,1),background .4s cubic-bezier(.4,0,.2,1),transform .2s}
 .plot-row:hover{transform:translateX(1px)}
@@ -127,29 +113,17 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .plot-svg svg.golden{filter:drop-shadow(0 0 10px rgba(255,215,0,.95)) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 .plot-svg svg.boss{filter:drop-shadow(0 0 12px rgba(198,40,40,.95)) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 .plot-svg svg.divine{filter:drop-shadow(0 0 14px rgba(255,215,0,.95)) drop-shadow(0 0 6px rgba(255,107,157,.7))}
-
-/* ===== АНИМАЦИЯ ПОСАДКИ ===== */
 .plot-svg svg.just-planted{animation:plantDrop 0.75s cubic-bezier(.34,1.56,.64,1)}
-@keyframes plantDrop{
-  0%{transform:translateY(-45px) scale(.35) rotate(-25deg);opacity:0}
-  45%{transform:translateY(0) scale(1.18) rotate(8deg);opacity:1}
-  65%{transform:translateY(0) scale(.93) rotate(-3deg)}
-  100%{transform:translateY(0) scale(1) rotate(0)}
-}
+@keyframes plantDrop{0%{transform:translateY(-45px) scale(.35) rotate(-25deg);opacity:0}45%{transform:translateY(0) scale(1.18) rotate(8deg);opacity:1}65%{transform:translateY(0) scale(.93) rotate(-3deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
 .dust{position:fixed;width:6px;height:6px;border-radius:50%;background:#7a5540;pointer-events:none;z-index:150;animation:dustFly 0.8s ease-out forwards;box-shadow:0 0 4px rgba(122,85,64,.5)}
 @keyframes dustFly{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
 .sparkle{position:fixed;font-size:16px;pointer-events:none;z-index:150;animation:sparkleOut 0.9s ease-out forwards;transform:translate(-50%,-50%);text-shadow:0 0 10px #ffd54f,0 0 20px #ffb300}
-@keyframes sparkleOut{
-  0%{transform:translate(-50%,-50%) scale(.5);opacity:0}
-  30%{transform:translate(calc(-50% + var(--dx)*.3),calc(-50% + var(--dy)*.3)) scale(1.2);opacity:1}
-  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0}
-}
-
+@keyframes sparkleOut{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}30%{transform:translate(calc(-50% + var(--dx)*.3),calc(-50% + var(--dy)*.3)) scale(1.2);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0}}
 .plot-info{flex:1;min-width:0}
 .plot-name{font-size:11px;font-weight:700;color:#c8e6c9;display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plot-name .em{font-size:10px}
 .plot-sub{font-size:9px;color:var(--txd);display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.plot-sub .mult{color:var(--go);font-weight:800;font-size:11px;font-variant-numeric:tabular-nums;transition:color .3s}
+.plot-sub .mult{color:var(--go);font-weight:800;font-size:11px;font-variant-numeric:tabular-nums}
 .plot-sub .wilt{color:var(--rd)}
 .plot-prog{height:3px;background:#0d1f14;border-radius:2px;overflow:hidden;margin-top:2px}
 .plot-prog-fill{height:100%;background:linear-gradient(90deg,#7ee080,#43a047);transition:width .35s cubic-bezier(.4,0,.2,1);border-radius:2px}
@@ -171,8 +145,9 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .pelem{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:opacity .45s cubic-bezier(.34,1.56,.64,1),transform .6s cubic-bezier(.34,1.56,.64,1)}
 .pelem.shown{opacity:1;transform:scale(1)}
-.pstem{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .8s cubic-bezier(.34,1.56,.64,1)}
-.pstem.shown{stroke-dashoffset:0}
+/* ФИКС СТЕБЛЯ: без inline-стилей, только CSS */
+.pstem{opacity:0;stroke-dasharray:100;stroke-dashoffset:100;transition:opacity .3s,stroke-dashoffset .8s cubic-bezier(.34,1.56,.64,1)}
+.pstem.shown{opacity:1;stroke-dashoffset:0}
 .card{background:linear-gradient(180deg,#1a4029,#0e2418);border:1px solid var(--bd);border-radius:11px;padding:9px 11px;margin-bottom:6px;transition:border-color .3s,box-shadow .3s}
 .card:hover{border-color:var(--bdh)}
 .ct{font-weight:700;font-size:11px;color:#c8e6c9;margin-bottom:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -186,7 +161,7 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .ld.f.amu{background:linear-gradient(180deg,#e1bee7,#ba68c8)}
 .ld.f.pet{background:linear-gradient(180deg,#ffcc80,#ff8a65)}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.seff{font-size:9px;color:var(--go);margin-bottom:4px;font-weight:600;transition:color .3s}
+.seff{font-size:9px;color:var(--go);margin-bottom:4px;font-weight:600}
 .sbtn{padding:5px 8px;border-radius:7px;border:1px solid var(--bdh);background:#2f5f40;color:var(--txd);font-weight:700;font-size:10px;cursor:pointer;white-space:nowrap;transition:all .25s}
 .sbtn:hover:not(:disabled){filter:brightness(1.25);transform:translateY(-1px)}
 .sbtn:active:not(:disabled){transform:scale(.94)}
@@ -223,6 +198,9 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .petcard{background:linear-gradient(180deg,#3d2812,#1c1408);border:1px solid #ff8a65;border-radius:8px;padding:6px 8px;margin-bottom:4px;transition:all .3s}
 .petcard.owned{border-color:var(--gr);background:linear-gradient(180deg,#1a4029,#0e2418)}
 .petcard.active-pet{border-color:var(--go);box-shadow:0 0 12px rgba(255,179,0,.4)}
+.petcard.legendary{border-color:#ffb300;background:linear-gradient(180deg,#4a3515,#1c1408)}
+.petcard.legendary.owned{background:linear-gradient(180deg,#3d2812,#1c1408);box-shadow:0 0 14px rgba(255,179,0,.4)}
+.petcard.mythic{border-color:#ff4081;background:linear-gradient(180deg,#4a1540,#1a0818);box-shadow:0 0 14px rgba(255,64,129,.5)}
 .potcard{background:#1a3a26;border:1px solid #4dd0e1;border-radius:8px;padding:6px 8px;margin-bottom:4px}
 .chalcard{background:linear-gradient(180deg,#3d1212,#1a0808);border:1px solid #c62828;border-radius:10px;padding:8px 10px;margin-bottom:6px;transition:all .35s}
 .chalcard.done{border-color:var(--go);background:linear-gradient(180deg,#3d2812,#1c1408)}
@@ -238,7 +216,7 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:2000;backdrop-filter:blur(6px);padding:20px;animation:modalFade .3s}
 .modal.show{display:flex}
 @keyframes modalFade{from{opacity:0}to{opacity:1}}
-.mcontent{background:linear-gradient(180deg,#3a2563,#1a0d2e);border:2px solid var(--pu);border-radius:20px;padding:22px 18px;text-align:center;max-width:330px;width:100%;animation:mpop .5s cubic-bezier(.34,1.56,.64,1)}
+.mcontent{background:linear-gradient(180deg,#3a2563,#1a0d2e);border:2px solid var(--pu);border-radius:20px;padding:22px 18px;text-align:center;max-width:340px;width:100%;animation:mpop .5s cubic-bezier(.34,1.56,.64,1)}
 .mcontent.r-common{border-color:#9e9e9e;background:linear-gradient(180deg,#424242,#1a1a1a)}
 .mcontent.r-rare{border-color:#42a5f5;background:linear-gradient(180deg,#1e3a5f,#0d1a2e)}
 .mcontent.r-epic{border-color:#ab47bc;background:linear-gradient(180deg,#3a2563,#1a0d2e)}
@@ -262,7 +240,7 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .settings-row .val{font-size:13px;font-weight:700;color:var(--go)}
 .settings-desc{font-size:10px;color:var(--txd);line-height:1.45;margin-bottom:10px;text-align:center}
 .reset-btn{width:100%;padding:11px;border-radius:10px;border:none;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#ff8a80,#c62828 60%,#8e0000);box-shadow:0 3px 12px rgba(198,40,40,.45);transition:all .25s;margin-bottom:8px}
-.reset-btn:hover{filter:brightness(1.1);box-shadow:0 4px 16px rgba(198,40,40,.6)}
+.reset-btn:hover{filter:brightness(1.1)}
 .reset-btn:active{transform:scale(.97)}
 .reset-btn.confirm{background:linear-gradient(180deg,#ffd54f,#f57c00 60%,#bf360c);animation:shakeBtn .4s}
 @keyframes shakeBtn{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -273,11 +251,13 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .toast.gold{border-color:var(--god);color:var(--go)}
 .toast.boss{border-color:#c62828;color:#ff5252;background:linear-gradient(180deg,#4a1010,#1f0808)}
 .toast.ny{border-color:var(--nyr);color:#fff;background:linear-gradient(180deg,#4a1a1a,#1a0808)}
+.toast.weather{border-color:#64b5f6;color:#e1f5fe;background:linear-gradient(180deg,#1a3a5f,#0d1a2e)}
 .float{position:fixed;font-weight:800;font-size:14px;pointer-events:none;z-index:200;animation:fup 1.2s cubic-bezier(.34,1.56,.64,1) forwards;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 12px currentColor;white-space:nowrap}
 @keyframes fup{0%{transform:translate(-50%,0) scale(.7);opacity:0}20%{transform:translate(-50%,-10px) scale(1.1);opacity:1}100%{transform:translate(-50%,-70px) scale(1.15);opacity:0}}
 .rar{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;padding:2px 5px;border-radius:4px}
 .r-common{background:#4a4a4a;color:#ddd}.r-uncommon{background:#2e7d32;color:#c8e6c9}.r-rare{background:#1565c0;color:#bbdefb}
 .r-epic{background:#6a1b9a;color:#e1bee7}.r-legendary{background:#b71c1c;color:#ffcdd2}
+.r-mythic{background:linear-gradient(135deg,#ff4081,#7b1fa2);color:#fff;text-shadow:0 0 6px #ff4081}
 .r-divine{background:linear-gradient(135deg,#fff9c4,#ffd54f 40%,#ff6b9d);color:#4a148c}
 .r-ny{background:linear-gradient(135deg,#ff5252,#ffc107);color:#fff}
 .preview{display:flex;align-items:center;gap:10px;margin:5px 0}
@@ -286,11 +266,9 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 </style>
 </head>
 <body>
-
 <div class="garland" id="garland"></div>
 <div class="xmas-deco xmas-left">🎄</div>
 <div class="xmas-deco xmas-right">🎄</div>
-
 <svg style="position:absolute;width:0;height:0;pointer-events:none;overflow:hidden" aria-hidden="true">
 <defs>
 <linearGradient id="g-leaf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a8e6a8"/><stop offset="50%" stop-color="#66bb6a"/><stop offset="100%" stop-color="#2e7d32"/></linearGradient>
@@ -333,9 +311,9 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 <radialGradient id="g-ny-orn" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ff8a80"/><stop offset="50%" stop-color="#e53935"/><stop offset="100%" stop-color="#b71c1c"/></radialGradient>
 <radialGradient id="g-ny-orn-gold" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff9c4"/><stop offset="50%" stop-color="#ffc107"/><stop offset="100%" stop-color="#f57c00"/></radialGradient>
 <radialGradient id="g-ny-star" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#fff9c4"/><stop offset="50%" stop-color="#ffd54f"/><stop offset="100%" stop-color="#ffb300"/></radialGradient>
+<linearGradient id="g-bamboo" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#81c784"/><stop offset="50%" stop-color="#43a047"/><stop offset="100%" stop-color="#1b5e20"/></linearGradient>
 </defs>
 </svg>
-
 <div class="app" id="app">
   <div class="header">
     <h1>🎄 Растущий росток <span class="hc">💀 HARDCORE</span></h1>
@@ -364,12 +342,12 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
   </div>
   <div class="tc active" id="tab-garden">
     <div class="betbar">
-      <button data-bet="-50">−50</button>
+      <button data-bet="-100">−100</button>
       <button data-bet="-10">−10</button>
-      <span class="l" style="flex:0">Ставка</span>
       <span class="v" id="betVal">50</span>
       <button data-bet="+10">+10</button>
-      <button data-bet="+50">+50</button>
+      <button data-bet="+100">+100</button>
+      <button data-bet="max" class="maxbtn">MAX</button>
     </div>
     <div class="acts">
       <button id="plantAll">🌱 Посадить всё</button>
@@ -379,6 +357,7 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
       <div class="combo" id="comboB">🔥 <span id="comboN">0</span>× · +<span id="comboP">0</span>%</div>
       <div class="boost" id="boostB">⚡ <span id="boostT"></span></div>
       <div class="season" id="seasonB">🌸 Весна</div>
+      <div class="weather" id="weatherB">🌤️ Ясно</div>
     </div>
     <button class="plant-selector" id="plantSelector" onclick="openPlantPicker()">
       <div class="ps-svg" id="psSvg"></div>
@@ -388,7 +367,6 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
       </div>
       <div class="ps-arrow">▾</div>
     </button>
-    <div class="abilrow" id="abilRow"></div>
     <div class="plots-grid" id="plotsBox"></div>
   </div>
   <div class="tc" id="tab-skills">
@@ -440,15 +418,9 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 <div class="modal" id="settingsModal">
   <div class="settings-content">
     <div class="settings-title">⚙️ Настройки</div>
-    <div class="settings-row">
-      <div class="lbl">Версия игры</div>
-      <div class="val" id="versionVal">v3.1.0 · Пикер растений + Анимации + Новогодняя атмосфера</div>
-    </div>
-    <div class="settings-row">
-      <div class="lbl">Сохранение</div>
-      <div class="val" id="saveInfo">—</div>
-    </div>
-    <div class="settings-desc">Сброс удалит весь прогресс навсегда — достижения, питомцев, очки престижа, всё. Восстановить будет нельзя.</div>
+    <div class="settings-row"><div class="lbl">Версия</div><div class="val">v3.2.0 · Стебли + 7 растений + Погода + Питомцы из сундуков</div></div>
+    <div class="settings-row"><div class="lbl">Сохранение</div><div class="val" id="saveInfo">—</div></div>
+    <div class="settings-desc">Сброс удалит весь прогресс навсегда.</div>
     <button class="reset-btn" id="resetBtn">🗑 Сбросить прогресс</button>
     <button class="close-btn" id="closeSettings">Закрыть</button>
   </div>
@@ -456,7 +428,7 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 
 <script>
 // ==================== КОНСТАНТЫ ====================
-const VERSION='3.1.0';
+const VERSION='3.2.0';
 const START_BALANCE=1500,MIN_BET=5,MAX_BET=50000;
 const MAX_PLOTS=5,PLOT_COSTS=[0,800,4000,20000,100000];
 const STAGE_TIME=3.0,BASE_STAGES=8;
@@ -465,21 +437,28 @@ const CHEST_CHANCE=0.06,CRIT_CHANCE=0.08,GOLDEN_CHANCE=0.025,BOSS_CHANCE=0.025;
 const BOSS_COIN_MULT=4,GOLDEN_COIN_MULT=2,BOSS_WILT_MULT=1.8;
 const TICK_MS=200,PRESTIGE_DIVISOR=2000;
 
-// ==================== РАСТЕНИЯ ====================
+// ==================== РАСТЕНИЯ (20 было + 7 новых = 27) ====================
 const PLANTS={
 common:{name:'Обычное',rarity:'common',rarityName:'Обычное',cost:0,mults:[1,1.25,1.6,2.1,2.8,3.8,5.5,8],wilt:[0.08,0.15,0.23,0.30,0.37,0.44,0.52]},
+clover:{name:'Клевер',rarity:'common',rarityName:'Обычное',cost:40,mults:[1,1.25,1.65,2.15,2.85,3.85,5.6,8.2],wilt:[0.06,0.12,0.19,0.26,0.33,0.40,0.47]},
 sunflower:{name:'Подсолнух',rarity:'common',rarityName:'Обычное',cost:80,mults:[1,1.28,1.65,2.2,2.9,4.0,5.8,8.5],wilt:[0.08,0.15,0.23,0.30,0.37,0.44,0.52]},
 berry:{name:'Ягодный куст',rarity:'uncommon',rarityName:'Необычное',cost:160,mults:[1,1.35,1.8,2.5,3.4,4.6,6.5,10],wilt:[0.11,0.18,0.25,0.32,0.39,0.46,0.53]},
+bamboo:{name:'Бамбук',rarity:'uncommon',rarityName:'Необычное',cost:240,mults:[1,1.35,1.85,2.55,3.45,4.7,6.6,10.2],wilt:[0.10,0.17,0.24,0.31,0.38,0.45,0.52]},
 pumpkin:{name:'Тыква',rarity:'uncommon',rarityName:'Необычное',cost:320,mults:[1,1.4,1.9,2.65,3.6,4.9,6.9,10.5],wilt:[0.12,0.19,0.26,0.33,0.40,0.47,0.54]},
 flower:{name:'Цветок',rarity:'rare',rarityName:'Редкое',cost:560,mults:[1,1.5,2.0,2.8,3.8,5.5,7.5,12],wilt:[0.16,0.23,0.30,0.37,0.44,0.51,0.58]},
+rose:{name:'Роза',rarity:'rare',rarityName:'Редкое',cost:720,mults:[1,1.52,2.05,2.85,3.9,5.65,7.7,12.3],wilt:[0.15,0.22,0.29,0.36,0.43,0.50,0.57]},
 lotus:{name:'Лотос',rarity:'rare',rarityName:'Редкое',cost:800,mults:[1,1.55,2.1,2.9,4.0,5.8,8.0,12.5],wilt:[0.17,0.24,0.31,0.38,0.45,0.52,0.59]},
 sakura:{name:'Сакура',rarity:'rare',rarityName:'Редкое',cost:1120,mults:[1,1.6,2.2,3.05,4.2,6.1,8.5,13],wilt:[0.18,0.25,0.32,0.39,0.46,0.53,0.60]},
+iceflower:{name:'Ледяной цветок',rarity:'rare',rarityName:'Редкое',cost:1280,mults:[1,1.6,2.15,3.0,4.1,5.95,8.2,12.8],wilt:[0.13,0.20,0.27,0.34,0.41,0.48,0.55]},
 orchid:{name:'Орхидея',rarity:'rare',rarityName:'Редкое',cost:1440,mults:[1,1.6,2.25,3.1,4.3,6.2,8.7,13.5],wilt:[0.18,0.25,0.32,0.39,0.46,0.53,0.60]},
 tree:{name:'Древо жизни',rarity:'epic',rarityName:'Эпическое',cost:1920,mults:[1,1.7,2.4,3.4,4.8,7.0,10,15],wilt:[0.22,0.29,0.36,0.43,0.50,0.57,0.64]},
 cactus:{name:'Кактус',rarity:'epic',rarityName:'Эпическое',cost:2880,mults:[1,1.75,2.5,3.5,5.0,7.3,10.5,15.5],wilt:[0.23,0.30,0.37,0.44,0.51,0.58,0.65]},
+moonflower:{name:'Лунный цветок',rarity:'epic',rarityName:'Эпическое',cost:3840,mults:[1,1.68,2.35,3.3,4.7,6.8,9.7,14.7],wilt:[0.19,0.26,0.33,0.40,0.47,0.54,0.61]},
 flytrap:{name:'Мухоловка',rarity:'epic',rarityName:'Эпическое',cost:4000,mults:[1,1.55,2.25,3.15,4.55,6.6,9.5,14.5],wilt:[0.21,0.28,0.35,0.42,0.49,0.56,0.63]},
 fern:{name:'Папоротник',rarity:'epic',rarityName:'Эпическое',cost:5600,mults:[1,1.55,2.2,3.15,4.5,6.55,9.35,14.3],wilt:[0.21,0.28,0.35,0.42,0.49,0.56,0.63]},
 mushroom:{name:'Грибница',rarity:'epic',rarityName:'Эпическое',cost:6400,mults:[1,1.4,2.1,3.0,4.5,6.5,9.0,14],wilt:[0.20,0.27,0.34,0.41,0.48,0.55,0.62]},
+baobab:{name:'Баобаб',rarity:'epic',rarityName:'Эпическое',cost:8000,mults:[1,1.75,2.55,3.6,5.15,7.55,10.8,15.8],wilt:[0.20,0.27,0.34,0.41,0.48,0.55,0.62]},
+candy:{name:'🎁 Конфетное дерево',rarity:'ny',rarityName:'Новогоднее',cost:8000,mults:[1,1.7,2.5,3.7,5.4,8.0,11.3,16.8],wilt:[0.13,0.19,0.26,0.33,0.40,0.47,0.54]},
 xmastree:{name:'🎄 Новогодняя ёлка',rarity:'ny',rarityName:'Новогоднее',cost:10000,mults:[1,1.75,2.6,3.8,5.5,8.2,11.5,17],wilt:[0.14,0.20,0.27,0.34,0.41,0.48,0.55]},
 crystal:{name:'Кристальное древо',rarity:'legendary',rarityName:'Легендарное',cost:11200,mults:[1,1.65,2.45,3.55,5.1,7.4,10.8,16],wilt:[0.26,0.33,0.40,0.47,0.54,0.61,0.68]},
 mythic:{name:'Мифическое древо',rarity:'legendary',rarityName:'Легендарное',cost:19200,mults:[1,1.6,2.4,3.6,5.2,7.5,11,17],wilt:[0.27,0.34,0.41,0.48,0.55,0.62,0.69]},
@@ -492,18 +471,25 @@ const TOTAL_PLANTS=Object.keys(PLANTS).length;
 const UNLOCKABLE_PLANTS=TOTAL_PLANTS-1;
 const STAGE_NAMES={
 common:['Семечко','Росток','Проросток','Кустик','Цветение','Плод','Деревце','Легенда'],
+clover:['Семечко','Росток','Трилистник','Клевер','Цветение','Плод','Куст','Легенда'],
 sunflower:['Семечко','Росток','Проросток','Листья','Бутон','Цветение','Большой','Легенда'],
 berry:['Росток','Проросток','Клевер','Цветение','Земляника','Вишня','Виноград','Легенда'],
+bamboo:['Семечко','Росток','Побег','Стебель','Колено','Заросли','Бамбук','Легенда'],
 pumpkin:['Семечко','Плеть','Лист','Бутон','Малышка','Растёт','Большая','Легенда'],
 flower:['Семечко','Росток','Проросток','Тюльпан','Роза','Гибискус','Лотос','Легенда'],
+rose:['Семечко','Росток','Проросток','Шипы','Бутон','Цветение','Роза','Легенда'],
 lotus:['Семечко','Росток','Лист','Лист','Бутон','Цветение','Раскрытие','Легенда'],
 sakura:['Семя','Росток','Проросток','Саженец','Бутон','Цветение','Пышность','Легенда'],
+iceflower:['Семечко','Росток','Проросток','Кристаллик','Бутон','Цветение','Лёд','Легенда'],
 orchid:['Семечко','Росток','Проросток','Бутон','Цветение','Красота','Пышность','Легенда'],
 tree:['Семя','Росток','Проросток','Саженец','Дубок','Секвойя','Пальма','Древо жизни'],
 cactus:['Семя','Росток','Колючка','Малый','Растёт','Зрелый','Цветущий','Легенда'],
+moonflower:['Семечко','Росток','Проросток','Бутон','Свечение','Цветение','Луна','Легенда'],
 flytrap:['Семя','Росток','Лист','Пасть','Раскрытие','Зубы','Охотник','Легенда'],
 fern:['Спора','Проросток','Завиток','Лист','Пучок','Заросли','Лес','Легенда'],
 mushroom:['Спора','Проросток','Мицелий','Малый гриб','Колония','Гигантский гриб','Древо-гриб','Легенда'],
+baobab:['Семя','Росток','Проросток','Саженец','Ствол','Ветви','Гигант','Легенда'],
+candy:['Конфетка','Росток','Леденец','Деревце','Украшения','Гирлянды','Конфетное','Легенда'],
 xmastree:['Семечко','Росток','Проросток','Ёлочка','Украшения','Гирлянды','Сияние','Легенда'],
 crystal:['Осколок','Проросток','Кристалл','Рост','Грань','Сияние','Могущество','Легенда'],
 mythic:['Кристалл','Семя','Росток','Проросток','Цветение','Плод','Древо','Легенда'],
@@ -542,15 +528,20 @@ const AMULETS=[
 {id:'golden',name:'Золото',icon:'🌟',desc:'+0.5% к шансу золотого',max:10,costs:[10,20,40,80,160,320,640,1280,2560,5120],eff:l=>`+${(l*0.5).toFixed(1)}% к золоту`},
 {id:'prestige',name:'Престиж',icon:'⭐',desc:'+5% к очкам престижа',max:5,costs:[20,50,120,300,750],eff:l=>`+${l*5}% к очкам`},
 ];
+// ПИТОМЦЫ С РЕДКОСТЬЮ (+ 4 новых)
 const PETS=[
-{id:'snail',name:'Улитка',icon:'🐌',desc:'+10% к семенам, но -3% к скорости',max:3,costs:[100,500,2500],eff:l=>`+${l*10}% семян / -${l*3}% роста`},
-{id:'ladybug',name:'Божья коровка',icon:'🐞',desc:'-10% к увяданию',max:3,costs:[150,700,3000],eff:l=>`-${l*10}% к увяданию`},
-{id:'bee',name:'Пчела',icon:'🐝',desc:'+5% к монетам за цветущее (стадия 4+)',max:3,costs:[300,1500,7000],eff:l=>`+${l*5}% за цветущее`},
-{id:'owl',name:'Сова',icon:'🦉',desc:'+5% к шансу сундука',max:3,costs:[400,2000,9000],eff:l=>`+${l*5}% к сундуку`},
-{id:'rabbit',name:'Зайчик',icon:'🐇',desc:'+8% к скорости роста',max:3,costs:[250,1200,5500],eff:l=>`+${l*8}% к росту`},
-{id:'fox',name:'Лис',icon:'🦊',desc:'+4% к криту',max:3,costs:[500,2500,11000],eff:l=>`+${l*4}% к криту`},
-{id:'snowman',name:'Снеговик',icon:'⛄',desc:'+15% к эссенции',max:3,costs:[1000,5000,20000],eff:l=>`+${l*15}% эссенции`},
-{id:'deer',name:'Олень',icon:'🦌',desc:'+10% к скорости роста',max:3,costs:[1500,7000,30000],eff:l=>`+${l*10}% к росту`},
+{id:'snail',name:'Улитка',icon:'🐌',rarity:'common',desc:'+10% к семенам, но -3% к скорости',max:3,costs:[100,500,2500],eff:l=>`+${l*10}% семян / -${l*3}% роста`},
+{id:'ladybug',name:'Божья коровка',icon:'🐞',rarity:'common',desc:'-10% к увяданию',max:3,costs:[150,700,3000],eff:l=>`-${l*10}% к увяданию`},
+{id:'bee',name:'Пчела',icon:'🐝',rarity:'rare',desc:'+5% к монетам за цветущее (стадия 4+)',max:3,costs:[300,1500,7000],eff:l=>`+${l*5}% за цветущее`},
+{id:'owl',name:'Сова',icon:'🦉',rarity:'rare',desc:'+5% к шансу сундука',max:3,costs:[400,2000,9000],eff:l=>`+${l*5}% к сундуку`},
+{id:'rabbit',name:'Зайчик',icon:'🐇',rarity:'rare',desc:'+8% к скорости роста',max:3,costs:[250,1200,5500],eff:l=>`+${l*8}% к росту`},
+{id:'fox',name:'Лис',icon:'🦊',rarity:'rare',desc:'+4% к криту',max:3,costs:[500,2500,11000],eff:l=>`+${l*4}% к криту`},
+{id:'snowman',name:'Снеговик',icon:'⛄',rarity:'epic',desc:'+15% к эссенции',max:3,costs:[1000,5000,20000],eff:l=>`+${l*15}% эссенции`},
+{id:'deer',name:'Олень',icon:'🦌',rarity:'epic',desc:'+10% к скорости роста',max:3,costs:[1500,7000,30000],eff:l=>`+${l*10}% к росту`},
+{id:'cat',name:'Кот',icon:'🐱',rarity:'epic',desc:'+8% к монетам за уровень',max:3,costs:[800,4000,20000],eff:l=>`+${l*8}% к монетам`},
+{id:'dog',name:'Пёс',icon:'🐶',rarity:'epic',desc:'+10% к скорости роста за уровень',max:3,costs:[1200,6000,30000],eff:l=>`+${l*10}% к росту`},
+{id:'dragon',name:'Дракончик',icon:'🐲',rarity:'legendary',desc:'+15% ко ВСЕМ наградам за уровень',max:3,costs:[10000,50000,250000],eff:l=>`+${l*15}% ко всему`},
+{id:'unicorn',name:'Единорог',icon:'🦄',rarity:'mythic',desc:'+25% к очкам престижа за уровень',max:3,costs:[20000,100000,500000],eff:l=>`+${l*25}% к престижу`},
 ];
 const CRAFTING=[
 {id:'growth',name:'Зелье роста',icon:'🧪',desc:'+2 стадии всем растениям',cost:{seeds:100,essence:2}},
@@ -615,12 +606,19 @@ legendary:{name:'Легендарный',emoji:'👑',weight:4,mult:3.5,essChanc
 mythic:{name:'Мифический',emoji:'💎',weight:1,mult:6.0,essChance:1.0,shardChance:1.0,extra:'+5 эссенций, +2 осколка',color:'#ff4081'},
 };
 function rollChest(){const t=Object.values(CHEST_RARITIES).reduce((s,r)=>s+r.weight,0);let roll=Math.random()*t;for(const[id,r]of Object.entries(CHEST_RARITIES)){roll-=r.weight;if(roll<=0)return id}return'common'}
-const ABILITIES={
-rain:{name:'Дождь',icon:'🌧️',cd:60,desc:'+30% к росту на 15с'},
-bees:{name:'Пчёлы',icon:'🐝',cd:90,desc:'Следующий сбор ×2 семян'},
-fertilizer:{name:'Удобрение',icon:'🔥',cd:120,desc:'+1 стадия всем'},
-shield:{name:'Щит',icon:'🛡️',cd:180,desc:'30с нет увядания'},
-frost:{name:'Заморозка',icon:'❄️',cd:150,desc:'+50% монет, -50% рост на 20с'},
+// ПОГОДА (заменяет способности)
+const WEATHER={
+clear:{name:'Ясно',icon:'🌤️',desc:'Обычная погода',weight:25,growth:1,coins:1,seeds:1,wilt:1,essence:1,chest:1,duration:90},
+rain:{name:'Дождь',icon:'🌧️',desc:'+30% к росту, +20% к семенам',weight:15,growth:1.3,coins:1,seeds:1.2,wilt:0.9,essence:1,chest:1,duration:60},
+drought:{name:'Засуха',icon:'☀️',desc:'+40% к монетам, но +25% к увяданию',weight:12,growth:1,coins:1.4,seeds:1,wilt:1.25,essence:1,chest:1,duration:60},
+blossom:{name:'Цветение',icon:'🌸',desc:'+40% к семенам',weight:10,growth:1,coins:1.1,seeds:1.4,wilt:1,essence:1,chest:1,duration:90},
+starry:{name:'Звёздная ночь',icon:'⭐',desc:'+100% к эссенции, +20% к сундукам',weight:8,growth:1,coins:1,seeds:1,wilt:1,essence:2,chest:1.2,duration:60},
+lucky:{name:'Удача',icon:'🍀',desc:'-40% к увяданию, +30% к сундукам',weight:8,growth:1,coins:1,seeds:1,wilt:0.6,essence:1,chest:1.3,duration:90},
+storm:{name:'Гроза',icon:'⚡',desc:'+80% к монетам, но +50% к увяданию!',weight:5,growth:0.9,coins:1.8,seeds:1,wilt:1.5,essence:1,chest:1,duration:45},
+rainbow:{name:'Радуга',icon:'🌈',desc:'Все бонусы +25%',weight:3,growth:1.25,coins:1.25,seeds:1.25,wilt:0.9,essence:1.25,chest:1.3,duration:45},
+blizzard:{name:'Метель',icon:'🌨️',desc:'+50% к сундукам, но +30% к увяданию',weight:6,growth:0.85,coins:1,seeds:1,wilt:1.3,essence:1.5,chest:1.5,duration:60},
+festival:{name:'Праздник',icon:'🎉',desc:'+100% к монетам и семенам!',weight:2,growth:1.15,coins:2,seeds:2,wilt:1.1,essence:1.5,chest:1.5,duration:30},
+fog:{name:'Туман',icon:'🌫️',desc:'+50% к росту',weight:8,growth:1.5,coins:1,seeds:1,wilt:1,essence:1,chest:1,duration:45},
 };
 const QUESTS=[
 {id:'h1',name:'Первый урожай',desc:'Соберите урожай',key:'totalHarvests',target:1,reward:{seeds:15}},
@@ -669,8 +667,6 @@ const ACHIEVEMENTS=[
 {id:'a11',icon:'🥀',name:'Неудачник',desc:'10 увяданий',check:s=>s.stats.totalWilted>=10},
 {id:'a12',icon:'🍀',name:'Счастливчик',desc:'5 страховок',check:s=>s.stats.insuranceUsed>=5},
 {id:'a13',icon:'🧬',name:'Селекционер',desc:'Все растения',check:s=>s.stats.plantUnlocks>=UNLOCKABLE_PLANTS},
-{id:'a14',icon:'⚙️',name:'Автоматизация',desc:'Автосбор',check:s=>(s.skills.autoHarvest||0)>0},
-{id:'a15',icon:'🤖',name:'Робот',desc:'Автопосадка',check:s=>(s.skills.autoPlant||0)>0},
 {id:'a16',icon:'🌾',name:'Все грядки',desc:'5 грядок',check:s=>s.unlockedPlots>=5},
 {id:'a17',icon:'⭐',name:'Первый престиж',desc:'1 престиж',check:s=>s.prestige>=1},
 {id:'a18',icon:'🌟',name:'Магнат',desc:'5 престижей',check:s=>s.prestige>=5},
@@ -704,7 +700,15 @@ const ACHIEVEMENTS=[
 {id:'a61',icon:'🗺️',name:'Путешественник',desc:'5 экспедиций',check:s=>(s.stats.expeditionsCompleted||0)>=5},
 {id:'a63',icon:'⭐',name:'Престиж-мастер',desc:'6 узлов престижа',check:s=>Object.values(s.prestigeTree).filter(v=>v>0).length>=6},
 {id:'a64',icon:'👑',name:'Властелин',desc:'Все узлы престижа',check:s=>PRESTIGE_TREE.every(n=>s.prestigeTree[n.id])},
+{id:'a65',icon:'🐲',name:'Дракон',desc:'Получите дракончика',check:s=>(s.pets.owned.dragon||0)>0},
+{id:'a66',icon:'🦄',name:'Единорог',desc:'Получите единорога',check:s=>(s.pets.owned.unicorn||0)>0},
+{id:'a67',icon:'🌈',name:'Погодный эксперт',desc:'Увидьте 5 разных погод',check:s=>(s.stats.weathersSeen||[]).length>=5},
+{id:'a68',icon:'🐱',name:'Кошатник',desc:'Купите кота',check:s=>(s.pets.owned.cat||0)>0},
+{id:'a69',icon:'🐶',name:'Собачник',desc:'Купите пса',check:s=>(s.pets.owned.dog||0)>0},
 ];
+// PET DROP FROM CHESTS
+const PET_CHEST_CHANCE={common:0.05,rare:0.08,epic:0.14,legendary:0.28,mythic:0.45};
+const PET_RARITY_MAP={common:['common'],rare:['common','rare'],epic:['common','rare','epic'],legendary:['common','rare','epic','legendary'],mythic:['rare','epic','legendary','mythic']};
 
 // ==================== СОСТОЯНИЕ ====================
 function defaultPlot(){return{planted:false,plantId:'common',stage:0,progress:0,bet:0,wilted:false,golden:false,boss:false,frozen:false,event:null,insuranceUsed:false,justPlanted:0}}
@@ -717,7 +721,7 @@ function defaultState(){
   const shop={};SHOP_ITEMS.forEach(s=>shop[s.id]=0);
   const prestigeTree={};PRESTIGE_TREE.forEach(n=>prestigeTree[n.id]=0);
   const potions={};CRAFTING.forEach(c=>potions[c.id]=0);
-  return{balance:START_BALANCE,seeds:0,essence:0,prestige:0,prestigePoints:0,prestigeShards:0,runEarnings:0,unlockedPlots:1,plots,unlockedPlants:['common'],selectedPlant:'common',skills,coinSkills,amulets,pets,shop,prestigeTree,potions,challengesCompleted:{},activeChallenge:null,challengeTimer:0,activeBuffs:{rainUntil:0,shieldUntil:0,frostUntil:0,luckUntil:0,prestigeBonus:0,beesNext:false},season:{current:'spring',nextChange:Date.now()+180000},expeditions:[{active:false,id:null,startTime:0,endTime:0},{active:false,id:null,startTime:0,endTime:0},{active:false,id:null,startTime:0,endTime:0}],leaderboard:{bestHarvest:0,bestCombo:0,maxMult:0,bestRun:0},abilityCooldowns:{},quests:{},achievements:{},stats:{totalHarvests:0,totalEarned:0,totalWilted:0,maxMultiplier:0,legendsHarvested:0,skillsPurchased:0,plantUnlocks:0,insuranceUsed:0,harvestedTypes:[],totalSeeds:0,maxCombo:0,chestsOpened:0,crits:0,goldenHarvested:0,bossesBeaten:0,essenceCollected:0,divineHarvested:0,nyHarvests:0,challengesCompleted:0,potionsBrewed:0,expeditionsCompleted:0,mythicChests:0,legendaryChests:0,maxStageReached:0},daily:{lastDay:null,streak:0,baseline:{},activeQuests:[],claimed:{}},soundOn:true,snowOn:true};
+  return{balance:START_BALANCE,seeds:0,essence:0,prestige:0,prestigePoints:0,prestigeShards:0,runEarnings:0,unlockedPlots:1,plots,unlockedPlants:['common'],selectedPlant:'common',skills,coinSkills,amulets,pets,shop,prestigeTree,potions,challengesCompleted:{},activeChallenge:null,challengeTimer:0,activeBuffs:{luckUntil:0,prestigeBonus:0,beesNext:false},weather:{current:'clear',nextChange:Date.now()+120000},season:{current:'spring',nextChange:Date.now()+180000},expeditions:[{active:false,id:null,startTime:0,endTime:0},{active:false,id:null,startTime:0,endTime:0},{active:false,id:null,startTime:0,endTime:0}],leaderboard:{bestHarvest:0,bestCombo:0,maxMult:0,bestRun:0},quests:{},achievements:{},stats:{totalHarvests:0,totalEarned:0,totalWilted:0,maxMultiplier:0,legendsHarvested:0,skillsPurchased:0,plantUnlocks:0,insuranceUsed:0,harvestedTypes:[],totalSeeds:0,maxCombo:0,chestsOpened:0,crits:0,goldenHarvested:0,bossesBeaten:0,essenceCollected:0,divineHarvested:0,nyHarvests:0,challengesCompleted:0,potionsBrewed:0,expeditionsCompleted:0,mythicChests:0,legendaryChests:0,maxStageReached:0,weathersSeen:[],petsDropped:0},daily:{lastDay:null,streak:0,baseline:{},activeQuests:[],claimed:{}},soundOn:true,snowOn:true};
 }
 let state=defaultState();
 let bet=50,combo=0,lastHarvestTime=0,chestPending=null,lastTick=Date.now();
@@ -725,16 +729,18 @@ let currentSub='skills';
 const $=id=>document.getElementById(id);
 
 // ==================== СОХРАНЕНИЕ ====================
-const SAVE_KEY='plantMines15';
+const SAVE_KEY='plantMines16';
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){}}
 function load(){
   try{
-    const raw=localStorage.getItem(SAVE_KEY)||localStorage.getItem('plantMines14')||localStorage.getItem('plantMines13')||localStorage.getItem('plantMines12');
+    const raw=localStorage.getItem(SAVE_KEY)||localStorage.getItem('plantMines15')||localStorage.getItem('plantMines14')||localStorage.getItem('plantMines13')||localStorage.getItem('plantMines12');
     if(!raw)return;
     const p=JSON.parse(raw),def=defaultState();
-    state={...def,...p,skills:{...def.skills,...(p.skills||{})},coinSkills:{...def.coinSkills,...(p.coinSkills||{})},amulets:{...def.amulets,...(p.amulets||{})},pets:{owned:{...def.pets.owned,...(p.pets?.owned||{})},active:p.pets?.active||'none'},shop:{...def.shop,...(p.shop||{})},prestigeTree:{...def.prestigeTree,...(p.prestigeTree||{})},potions:{...def.potions,...(p.potions||{})},stats:{...def.stats,...(p.stats||{})},daily:{...def.daily,...(p.daily||{})},activeBuffs:{...def.activeBuffs,...(p.activeBuffs||{})},season:{...def.season,...(p.season||{})},leaderboard:{...def.leaderboard,...(p.leaderboard||{})},quests:p.quests||{},achievements:p.achievements||{},challengesCompleted:p.challengesCompleted||{},abilityCooldowns:p.abilityCooldowns||{},plots:Array.isArray(p.plots)&&p.plots.length===MAX_PLOTS?p.plots.map(pl=>({...defaultPlot(),...pl,progress:0,frozen:false,justPlanted:0})):def.plots,unlockedPlants:Array.isArray(p.unlockedPlants)&&p.unlockedPlants.length?p.unlockedPlants:['common'],expeditions:Array.isArray(p.expeditions)&&p.expeditions.length===3?p.expeditions:def.expeditions};
+    state={...def,...p,skills:{...def.skills,...(p.skills||{})},coinSkills:{...def.coinSkills,...(p.coinSkills||{})},amulets:{...def.amulets,...(p.amulets||{})},pets:{owned:{...def.pets.owned,...(p.pets?.owned||{})},active:p.pets?.active||'none'},shop:{...def.shop,...(p.shop||{})},prestigeTree:{...def.prestigeTree,...(p.prestigeTree||{})},potions:{...def.potions,...(p.potions||{})},stats:{...def.stats,...(p.stats||{})},daily:{...def.daily,...(p.daily||{})},activeBuffs:{...def.activeBuffs,...(p.activeBuffs||{})},weather:{...def.weather,...(p.weather||{})},season:{...def.season,...(p.season||{})},leaderboard:{...def.leaderboard,...(p.leaderboard||{})},quests:p.quests||{},achievements:p.achievements||{},challengesCompleted:p.challengesCompleted||{},plots:Array.isArray(p.plots)&&p.plots.length===MAX_PLOTS?p.plots.map(pl=>({...defaultPlot(),...pl,progress:0,frozen:false,justPlanted:0})):def.plots,unlockedPlants:Array.isArray(p.unlockedPlants)&&p.unlockedPlants.length?p.unlockedPlants:['common'],expeditions:Array.isArray(p.expeditions)&&p.expeditions.length===3?p.expeditions:def.expeditions};
     if(!state.unlockedPlants.includes(state.selectedPlant))state.selectedPlant='common';
+    if(!state.weather.nextChange||state.weather.nextChange<Date.now())state.weather.nextChange=Date.now()+90000;
     if(!state.season.nextChange||state.season.nextChange<Date.now())state.season.nextChange=Date.now()+(SEASONS[state.season.current]?.cycle||180)*1000;
+    if(!state.stats.weathersSeen)state.stats.weathersSeen=[];
   }catch(e){console.warn('load err:',e)}
 }
 
@@ -751,10 +757,12 @@ function addSoil(sway){
   g.appendChild(elNS('ellipse',{cx:52,cy:92.5,rx:1,ry:0.6,fill:'#7a5540',opacity:0.5}));
   sway.appendChild(g);
 }
+/* ФИКС: стебель без inline-стилей, только CSS-классы */
 function addStem(sway,d,color,width,minStage){
-  const s=elNS('path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round',pathLength:100,class:'pstem pelem'});
-  s.style.strokeDasharray='100';s.style.strokeDashoffset='100';s.dataset.minStage=minStage;
-  sway.appendChild(s);return s;
+  const s=elNS('path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round',pathLength:100,class:'pstem'});
+  s.dataset.minStage=minStage;
+  sway.appendChild(s);
+  return s;
 }
 function addLeaf(sway,cx,cy,rx,ry,side,fill,minStage){
   const g=elNS('g',{class:'pelem'});g.dataset.minStage=minStage;
@@ -852,7 +860,7 @@ function buildFern(sway){
   addLeaf(sway,50,50,6,3,'right','url(#g-leaf)',6);
 }
 function buildMushroom(sway){
-  const s=elNS('path',{d:'M 50 92 L 50 66',fill:'none',stroke:'url(#g-mushroom-stem)','stroke-width':9,'stroke-linecap':'round',class:'pelem'});s.dataset.minStage=1;sway.appendChild(s);
+  const s=elNS('path',{d:'M 50 92 L 50 66',fill:'none',stroke:'url(#g-mushroom-stem)','stroke-width':9,'stroke-linecap':'round',pathLength:100,class:'pstem'});s.dataset.minStage=1;sway.appendChild(s);
   const c=elNS('g',{class:'pelem'});c.dataset.minStage=3;
   c.appendChild(elNS('ellipse',{cx:50,cy:62,rx:18,ry:12,fill:'url(#g-mushroom-red)'}));
   c.appendChild(elNS('ellipse',{cx:42,cy:56,rx:4,ry:2.5,fill:'rgba(255,255,255,.4)'}));
@@ -866,8 +874,10 @@ function buildMushroom(sway){
   c2.appendChild(elNS('circle',{cx:66,cy:76,r:1.5,fill:'#fff'}));
   sway.appendChild(c2);
 }
+/* ФИКС: Кристалл получил стебель */
 function buildCrystal(sway){
-  const g=elNS('g',{class:'pelem'});g.dataset.minStage=1;
+  addStem(sway,'M 50 92 L 50 70','url(#g-stem-orchid)',4,1);
+  const g=elNS('g',{class:'pelem'});g.dataset.minStage=2;
   g.appendChild(elNS('polygon',{points:'50,92 42,70 50,58 58,70',fill:'url(#g-crystal-purple)'}));
   g.appendChild(elNS('polygon',{points:'50,92 44,72 50,62 50,92',fill:'rgba(255,255,255,.25)'}));
   sway.appendChild(g);
@@ -890,17 +900,46 @@ function buildXmasTree(sway){
   const orns=[[38,68,'url(#g-ny-orn)'],[62,68,'url(#g-ny-orn-gold)'],[44,58,'url(#g-ny-orn-gold)'],[56,58,'url(#g-ny-orn)'],[40,48,'url(#g-ny-orn)'],[60,48,'url(#g-ny-orn-gold)'],[50,38,'url(#g-ny-orn)']];
   orns.forEach((o,i)=>{const or=elNS('g',{class:'pelem'});or.dataset.minStage=4+Math.floor(i/3);or.appendChild(elNS('circle',{cx:o[0],cy:o[1],r:3.5,fill:o[2]}));or.appendChild(elNS('circle',{cx:o[0]-1,cy:o[1]-1,r:1.2,fill:'rgba(255,255,255,.6)'}));sway.appendChild(or)});
 }
+/* НОВЫЙ: Бамбук */
+function buildBamboo(sway){
+  addStem(sway,'M 50 92 L 50 40','url(#g-bamboo)',7,1);
+  const segs=elNS('g',{class:'pelem'});segs.dataset.minStage=2;
+  for(let y=50;y<92;y+=9){segs.appendChild(elNS('line',{x1:44,y1:y,x2:56,y2:y,stroke:'#0d3d0d','stroke-width':1.8,'stroke-linecap':'round'}))}
+  sway.appendChild(segs);
+  addLeaf(sway,64,60,11,4.5,'right','url(#g-leaf)',2);
+  addLeaf(sway,36,70,11,4.5,'left','url(#g-leaf)',3);
+  addLeaf(sway,66,45,10,4,'right','url(#g-leaf)',4);
+  addLeaf(sway,34,55,10,4,'left','url(#g-leaf)',4);
+  addLeaf(sway,64,32,9,3.5,'right','url(#g-leaf)',5);
+  addLeaf(sway,36,32,9,3.5,'left','url(#g-leaf)',5);
+  addLeaf(sway,50,38,8,3.2,'right','url(#g-leaf)',6);
+}
+/* НОВЫЙ: Конфетное дерево */
+function buildCandy(sway){
+  addStem(sway,'M 50 92 L 50 62','url(#g-ny-trunk)',5,1);
+  const c1=elNS('circle',{cx:50,cy:55,r:16,fill:'url(#g-canopy-pink)',class:'pelem'});c1.dataset.minStage=3;sway.appendChild(c1);
+  const c2=elNS('circle',{cx:36,cy:60,r:12,fill:'url(#g-canopy-pink)',class:'pelem'});c2.dataset.minStage=4;sway.appendChild(c2);
+  const c3=elNS('circle',{cx:64,cy:60,r:12,fill:'url(#g-canopy-pink)',class:'pelem'});c3.dataset.minStage=4;sway.appendChild(c3);
+  const c4=elNS('circle',{cx:50,cy:42,r:11,fill:'url(#g-canopy-pink)',class:'pelem'});c4.dataset.minStage=5;sway.appendChild(c4);
+  const candies=[[42,60,'#ff5252'],[58,60,'#ffd54f'],[50,48,'#4fc3f7'],[35,55,'#ba68c8'],[65,55,'#66bb6a'],[50,30,'#ff6b9d']];
+  candies.forEach((o,i)=>{const c=elNS('g',{class:'pelem'});c.dataset.minStage=4+Math.floor(i/3);c.appendChild(elNS('circle',{cx:o[0],cy:o[1],r:3.5,fill:o[2]}));c.appendChild(elNS('circle',{cx:o[0]-1,cy:o[1]-1,r:1.2,fill:'rgba(255,255,255,.7)'}));sway.appendChild(c)});
+  const star=elNS('polygon',{points:'50,10 53,18 62,18 55,23 58,31 50,26 42,31 45,23 38,18 47,18',fill:'url(#g-ny-star)',class:'pelem'});star.dataset.minStage=6;sway.appendChild(star);
+}
 const FLOWER_CFG={
 common:{stem:'url(#g-stem)',leaf:'url(#g-leaf)',flower:'url(#g-flower-red)',center:'#ffa502',size:1.0,petals:5,fruit:'url(#g-fruit-red)',fruitSize:4},
+clover:{stem:'url(#g-stem)',leaf:'url(#g-leaf)',flower:'url(#g-leaf)',center:'#fff59d',size:0.9,petals:4,fruit:'url(#g-leaf-dark)',fruitSize:4},
 sunflower:{stem:'url(#g-stem)',leaf:'url(#g-leaf)',flower:'url(#g-flower-yellow)',center:'#8b4513',size:1.7,petals:12,fruit:'url(#g-fruit-yellow)',fruitSize:4},
 berry:{stem:'url(#g-stem)',leaf:'url(#g-leaf)',flower:'url(#g-flower-pink)',center:'#ffe0f0',size:0.7,petals:4,fruit:'url(#g-fruit-red)',fruitSize:5,extraFruit:'url(#g-fruit-purple)'},
 flower:{stem:'url(#g-stem)',leaf:'url(#g-leaf)',flower:'url(#g-flower-red)',center:'#f1c40f',size:1.5,petals:6,fruit:'url(#g-fruit-red)',fruitSize:4},
+rose:{stem:'url(#g-stem)',leaf:'url(#g-leaf-dark)',flower:'url(#g-flower-red)',center:'#8b0000',size:1.5,petals:7,fruit:'url(#g-fruit-red)',fruitSize:4},
 orchid:{stem:'url(#g-stem-orchid)',leaf:'url(#g-leaf-dark)',flower:'url(#g-flower-pink)',center:'#f48fb1',size:1.6,petals:5,fruit:'url(#g-fruit-purple)',fruitSize:4},
+iceflower:{stem:'url(#g-stem-orchid)',leaf:'url(#g-leaf-star)',flower:'url(#g-flower-purple)',center:'#e1f5fe',size:1.6,petals:6,fruit:'url(#g-crystal-gold)',fruitSize:4},
+moonflower:{stem:'url(#g-stem-orchid)',leaf:'url(#g-leaf-dark)',flower:'url(#g-flower-purple)',center:'#fff9c4',size:1.6,petals:7,fruit:'url(#g-crystal-gold)',fruitSize:5},
 mythic:{stem:'url(#g-stem-mythic)',leaf:'url(#g-crystal-gold)',flower:'url(#g-flower-purple)',center:'#ff69b4',size:1.3,petals:6,fruit:'url(#g-crystal-gold)',fruitSize:5,extraFruit:'url(#g-fruit-yellow)'},
 starflower:{stem:'url(#g-stem-star)',leaf:'url(#g-leaf-star)',flower:'url(#g-flower-star)',center:'#fff59d',size:1.8,petals:8,fruit:'url(#g-crystal-gold)',fruitSize:5},
 phoenix:{stem:'url(#g-stem-fire)',leaf:'url(#g-leaf-fire)',flower:'url(#g-flower-fire)',center:'#fff59d',size:1.9,petals:10,fruit:'url(#g-fruit-fire)',fruitSize:5},
 };
-const TREE_CFG={sakura:{trunk:'url(#g-trunk)',trunkWidth:6,canopy:'url(#g-canopy-pink)'},tree:{trunk:'url(#g-trunk)',trunkWidth:7,canopy:'url(#g-canopy-green)'},dragon:{trunk:'url(#g-trunk-dragon)',trunkWidth:8,canopy:'url(#g-canopy-red)'},celestial:{trunk:'url(#g-trunk-celestial)',trunkWidth:9,canopy:'url(#g-canopy-celestial)'}};
+const TREE_CFG={sakura:{trunk:'url(#g-trunk)',trunkWidth:6,canopy:'url(#g-canopy-pink)'},tree:{trunk:'url(#g-trunk)',trunkWidth:7,canopy:'url(#g-canopy-green)'},baobab:{trunk:'url(#g-trunk)',trunkWidth:11,canopy:'url(#g-canopy-green)'},dragon:{trunk:'url(#g-trunk-dragon)',trunkWidth:8,canopy:'url(#g-canopy-red)'},celestial:{trunk:'url(#g-trunk-celestial)',trunkWidth:9,canopy:'url(#g-canopy-celestial)'}};
 function buildPlantSVG(plantId){
   const svg=elNS('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'xMidYMid meet'});
   const sway=elNS('g',{class:'sway'});
@@ -916,6 +955,8 @@ function buildPlantSVG(plantId){
   else if(plantId==='mushroom')buildMushroom(sway);
   else if(plantId==='crystal')buildCrystal(sway);
   else if(plantId==='xmastree')buildXmasTree(sway);
+  else if(plantId==='bamboo')buildBamboo(sway);
+  else if(plantId==='candy')buildCandy(sway);
   else buildFlower(sway,FLOWER_CFG.common);
   const seed=elNS('g',{class:'pelem'});seed.dataset.minStage=0;seed.dataset.maxStage=0;
   seed.appendChild(elNS('ellipse',{cx:50,cy:88,rx:8,ry:5,fill:'url(#g-seed)'}));
@@ -925,8 +966,9 @@ function buildPlantSVG(plantId){
   sway.appendChild(seed);
   return svg;
 }
+/* ФИКС: setPlantStage теперь включает и pstem */
 function setPlantStage(svg,stage){
-  svg.querySelectorAll('.pelem').forEach(el=>{
+  svg.querySelectorAll('.pelem,.pstem').forEach(el=>{
     const minS=+el.dataset.minStage||0;
     const maxS=el.dataset.maxStage?+el.dataset.maxStage:999;
     if(stage>=minS&&stage<=maxS)el.classList.add('shown');else el.classList.remove('shown');
@@ -939,14 +981,14 @@ function fmtStage(plantId,stage){const arr=STAGE_NAMES[plantId]||STAGE_NAMES.com
 function getStageMult(plantId,stage){return PLANTS[plantId]?.mults[stage]||1}
 function getStageWilt(plantId,stage){return PLANTS[plantId]?.wilt[stage]||0.5}
 function petLvl(id){return state.pets.active===id?(state.pets.owned[id]||0):0}
+function wM(key){const w=WEATHER[state.weather.current];return w?(w[key]||1):1}
 function getGrowthMult(plot){
   let g=1;
   g-=state.skills.speed*0.08;g-=state.amulets.haste*0.02;
-  g+=petLvl('rabbit')*0.08;g+=petLvl('deer')*0.10;g-=petLvl('snail')*0.03;
+  g+=petLvl('rabbit')*0.08;g+=petLvl('deer')*0.10;g-=petLvl('snail')*0.03;g+=petLvl('dog')*0.10;
   if(state.prestigeTree.p1)g+=0.10;if(state.prestigeTree.p2)g+=0.20;if(state.prestigeTree.p3)g+=0.30;
   g*=SEASONS[state.season.current]?.growth||1;
-  if(Date.now()<state.activeBuffs.rainUntil)g*=1.3;
-  if(Date.now()<state.activeBuffs.frostUntil)g*=0.5;
+  g*=wM('growth');
   if(plot&&plot.event&&EVENTS[plot.event.id])g*=EVENTS[plot.event.id].growth||1;
   if(g<0.15)g=0.15;
   return g;
@@ -956,6 +998,7 @@ function getWiltMult(plot){
   w-=state.skills.hardiness*0.05;w-=state.amulets.resilience*0.02;w-=petLvl('ladybug')*0.10;
   if(state.prestigeTree.p10)w-=0.10;if(state.prestigeTree.p11)w-=0.20;
   w*=SEASONS[state.season.current]?.wilt||1;
+  w*=wM('wilt');
   if(plot&&plot.event&&EVENTS[plot.event.id])w*=EVENTS[plot.event.id].wilt||1;
   if(plot&&plot.boss)w*=BOSS_WILT_MULT;
   if(state.activeChallenge){const ch=CHALLENGES.find(c=>c.id===state.activeChallenge);if(ch)w*=ch.mod.wilt||1}
@@ -965,24 +1008,37 @@ function getWiltMult(plot){
 function getCoinMult(){
   let c=1;
   c+=state.skills.yield*0.08;c+=state.amulets.wealth*0.03;
+  c+=petLvl('cat')*0.08;
+  c+=petLvl('dragon')*0.15;
   if(state.prestigeTree.p4)c+=0.15;if(state.prestigeTree.p5)c+=0.30;if(state.prestigeTree.p6)c+=0.50;
   c*=SEASONS[state.season.current]?.coins||1;
+  c*=wM('coins');
   if(petLvl('bee')>0){let fl=0;for(let i=0;i<state.unlockedPlots;i++){const p=state.plots[i];if(p.planted&&!p.wilted&&p.stage>=4)fl++}c+=fl*petLvl('bee')*0.05}
   if(state.shop.coinMagnet)c+=state.unlockedPlots*0.03;
-  if(Date.now()<state.activeBuffs.frostUntil)c*=1.5;
   if(state.activeBuffs.prestigeBonus)c+=state.activeBuffs.prestigeBonus*0.01;
   if(state.activeChallenge){const ch=CHALLENGES.find(x=>x.id===state.activeChallenge);if(ch)c*=ch.mod.reward||1}
   return c;
 }
-function getSeedMult(){let s=1;s+=state.skills.selection*0.10;s+=state.amulets.fertility*0.03;s+=petLvl('snail')*0.10;s*=SEASONS[state.season.current]?.seeds||1;return s}
+function getSeedMult(){
+  let s=1;s+=state.skills.selection*0.10;s+=state.amulets.fertility*0.03;s+=petLvl('snail')*0.10;s+=petLvl('dragon')*0.15;
+  s*=SEASONS[state.season.current]?.seeds||1;
+  s*=wM('seeds');
+  return s;
+}
 function getChestChance(){
   let c=CHEST_CHANCE;c+=state.coinSkills.hunter*0.03;c+=state.amulets.treasure*0.015;c+=petLvl('owl')*0.05;
   if(state.prestigeTree.p7)c*=1.1;if(state.prestigeTree.p8)c*=1.2;if(state.prestigeTree.p9)c*=1.35;
   c*=SEASONS[state.season.current]?.chest||1;
+  c*=wM('chest');
   return Math.min(0.5,c);
 }
 function getCritChance(){let c=CRIT_CHANCE;c+=state.coinSkills.aim*0.03;c+=state.amulets.luck*0.01;c+=petLvl('fox')*0.04;if(Date.now()<state.activeBuffs.luckUntil)c+=0.20;return Math.min(0.9,c)}
-function getEssenceMult(){let e=1;e+=petLvl('snowman')*0.15;e*=SEASONS[state.season.current]?.essence||1;return e}
+function getEssenceMult(){
+  let e=1;e+=petLvl('snowman')*0.15;e+=petLvl('dragon')*0.15;
+  e*=SEASONS[state.season.current]?.essence||1;
+  e*=wM('essence');
+  return e;
+}
 function currentStageTime(plot){return STAGE_TIME/getGrowthMult(plot)}
 function effectiveBet(){let c=bet;c*=1-state.coinSkills.discount*0.10;return Math.max(MIN_BET,Math.round(c))}
 function bestPlant(){return state.selectedPlant||'common'}
@@ -992,81 +1048,45 @@ function updStats(){
   $('balance').textContent=fmt(state.balance);$('seeds').textContent=fmt(state.seeds);$('essence').textContent=fmt(state.essence);$('shards').textContent=fmt(state.prestigeShards);$('ppts').textContent=state.prestigePoints;$('betVal').textContent=bet;
 }
 function updatePlantSelector(){
-  const id=state.selectedPlant||'common';
-  const p=PLANTS[id]||PLANTS.common;
-  const svgWrap=$('psSvg');
-  if(svgWrap){
-    svgWrap.innerHTML='';
-    const svg=buildPlantSVG(id);
-    setPlantStage(svg,7);
-    if(p.rarity==='divine')svg.setAttribute('class','divine');
-    svgWrap.appendChild(svg);
-  }
-  $('psName').textContent=p.name;
-  $('psSub').textContent=`макс. ×${p.mults[7]} · ${p.rarityName}`;
+  const id=state.selectedPlant||'common';const p=PLANTS[id]||PLANTS.common;
+  const svgWrap=$('psSvg');if(svgWrap){svgWrap.innerHTML='';const svg=buildPlantSVG(id);setPlantStage(svg,7);if(p.rarity==='divine')svg.setAttribute('class','divine');svgWrap.appendChild(svg)}
+  $('psName').textContent=p.name;$('psSub').textContent=`макс. ×${p.mults[7]} · ${p.rarityName}`;
 }
 function openPlantPicker(){
-  const grid=$('pickerGrid');
-  grid.innerHTML='';
-  // Все растения: сначала открытые, потом закрытые (залоченные)
-  const allIds=Object.keys(PLANTS);
-  allIds.forEach(id=>{
-    const p=PLANTS[id];
-    const unlocked=state.unlockedPlants.includes(id);
+  const grid=$('pickerGrid');grid.innerHTML='';
+  Object.keys(PLANTS).forEach(id=>{
+    const p=PLANTS[id],unlocked=state.unlockedPlants.includes(id);
     const item=document.createElement('div');
     item.className='picker-item'+(state.selectedPlant===id?' selected':'')+(unlocked?'':' locked');
-    const svgWrap=document.createElement('div');
-    svgWrap.className='picker-svg';
-    const svg=buildPlantSVG(id);setPlantStage(svg,7);
-    if(p.rarity==='divine')svg.setAttribute('class','divine');
-    svgWrap.appendChild(svg);
+    const svgWrap=document.createElement('div');svgWrap.className='picker-svg';
+    const svg=buildPlantSVG(id);setPlantStage(svg,7);if(p.rarity==='divine')svg.setAttribute('class','divine');svgWrap.appendChild(svg);
     item.appendChild(svgWrap);
     const name=document.createElement('div');name.className='picker-name';name.textContent=p.name;item.appendChild(name);
     const mult=document.createElement('div');mult.className='picker-mult';mult.textContent='×'+p.mults[7];item.appendChild(mult);
-    if(!unlocked){
-      const lock=document.createElement('div');lock.style.cssText='font-size:8px;color:var(--txm);margin-top:2px';lock.textContent='🔒 '+fmt(p.cost)+'💰';item.appendChild(lock);
-    }else{
-      item.onclick=()=>selectPlant(id);
-    }
+    if(!unlocked){const lock=document.createElement('div');lock.style.cssText='font-size:8px;color:var(--txm);margin-top:2px';lock.textContent='🔒 '+fmt(p.cost)+'💰';item.appendChild(lock)}
+    else{item.onclick=()=>selectPlant(id)}
     grid.appendChild(item);
   });
   $('plantPickerModal').classList.add('show');
 }
-function selectPlant(id){
-  if(!state.unlockedPlants.includes(id))return;
-  state.selectedPlant=id;
-  closePlantPicker();
-  updatePlantSelector();
-  toast('🌱 Выбрано: '+PLANTS[id].name);
-  save();
-}
-function closePlantPicker(){
-  $('plantPickerModal').classList.remove('show');
-}
+function selectPlant(id){if(!state.unlockedPlants.includes(id))return;state.selectedPlant=id;closePlantPicker();updatePlantSelector();toast('🌱 Выбрано: '+PLANTS[id].name);save()}
+function closePlantPicker(){$('plantPickerModal').classList.remove('show')}
 function updCombo(){const b=$('comboB');if(combo>1){b.classList.add('show');$('comboN').textContent=combo;$('comboP').textContent=Math.round(combo*COMBO_STEP*100)}else b.classList.remove('show')}
 function updSeason(){const s=SEASONS[state.season.current]||SEASONS.spring;$('seasonB').innerHTML=`${s.icon} ${s.name}`;$('seasonB').style.background=`linear-gradient(180deg,${s.color},${s.color}88)`}
-function updBoost(){const now=Date.now(),b=$('boostB');if(now<state.activeBuffs.rainUntil){b.classList.add('show');$('boostT').textContent='🌧️ '+Math.ceil((state.activeBuffs.rainUntil-now)/1000)+'с'}else if(now<state.activeBuffs.frostUntil){b.classList.add('show');$('boostT').textContent='❄️ '+Math.ceil((state.activeBuffs.frostUntil-now)/1000)+'с'}else if(now<state.activeBuffs.shieldUntil){b.classList.add('show');$('boostT').textContent='🛡️ '+Math.ceil((state.activeBuffs.shieldUntil-now)/1000)+'с'}else b.classList.remove('show')}
-function renderAbilities(){
-  const c=$('abilRow');c.innerHTML='';
-  Object.entries(ABILITIES).forEach(([id,ab])=>{
-    const btn=document.createElement('button');btn.className='ab';
-    const now=Date.now(),cdEnd=state.abilityCooldowns[id]||0,onCd=now<cdEnd;
-    const rem=onCd?Math.ceil((cdEnd-now)/1000):0;
-    btn.innerHTML=`<span class="ic">${ab.icon}</span>${ab.name}`+(onCd?`<div class="cd">${rem}с</div>`:'');
-    btn.disabled=onCd;btn.title=ab.desc;btn.onclick=()=>useAbility(id);
-    c.appendChild(btn);
-  });
+function updWeather(){
+  const w=WEATHER[state.weather.current]||WEATHER.clear;
+  const b=$('weatherB');
+  b.innerHTML=`${w.icon} ${w.name}`;
+  b.classList.add('show');
+  if(w.wilt>1.1||w.name==='Гроза')b.style.background='linear-gradient(180deg,#ff7043,#bf360c)';
+  else if(w.growth>1.2||w.coins>1.5||w.name==='Радуга')b.style.background='linear-gradient(180deg,#81c784,#2e7d32)';
+  else b.style.background='linear-gradient(180deg,#64b5f6,#0277bd)';
 }
-function useAbility(id){
-  const ab=ABILITIES[id],now=Date.now();
-  if(!ab||now<(state.abilityCooldowns[id]||0))return;
-  state.abilityCooldowns[id]=now+ab.cd*1000;
-  if(id==='rain'){state.activeBuffs.rainUntil=now+15000;toast('🌧️ Дождь! +30% к росту','gold')}
-  else if(id==='bees'){state.activeBuffs.beesNext=true;toast('🐝 Пчёлы! ×2 семян','gold')}
-  else if(id==='fertilizer'){let cnt=0;for(let i=0;i<state.unlockedPlots;i++){const p=state.plots[i];if(p.planted&&!p.wilted&&!p.frozen&&p.stage<BASE_STAGES-1){p.stage++;p.progress=0;cnt++}}toast(`🔥 Удобрение! ${cnt} растений +1 стадия`,'gold')}
-  else if(id==='shield'){state.activeBuffs.shieldUntil=now+30000;toast('🛡️ Щит! 30с нет увядания','gold')}
-  else if(id==='frost'){state.activeBuffs.frostUntil=now+20000;toast('❄️ Заморозка!','gold')}
-  renderAbilities();updBoost();save();
+function updBoost(){
+  const now=Date.now(),b=$('boostB');
+  if(state.activeBuffs.beesNext){b.classList.add('show');$('boostT').textContent='🐝 ×2 семян'}
+  else if(now<state.activeBuffs.luckUntil){b.classList.add('show');$('boostT').textContent='🍀 '+Math.ceil((state.activeBuffs.luckUntil-now)/1000)+'с'}
+  else b.classList.remove('show');
 }
 
 // ==================== ГРЯДКИ ====================
@@ -1093,7 +1113,6 @@ function renderPlots(){
     const plant=PLANTS[plot.plantId]||PLANTS.common;
     if(plant.rarity==='divine')cls+=' divine';
     if(row.className!==cls)row.className=cls;
-    // SVG
     const svgBox=row.querySelector('.plot-svg');
     const svgKey=getPlotSvgKey(plot,unlocked);
     if(svgBox.dataset.key!==svgKey){
@@ -1111,9 +1130,8 @@ function renderPlots(){
         if(plot.justPlanted&&Date.now()-plot.justPlanted<800)svgCls.push('just-planted');
         if(svgCls.length)svg.setAttribute('class',svgCls.join(' '));
         svgBox.appendChild(svg);
-        // Анимация появления новых элементов при смене стадии
         if(svgBox.dataset.key){
-          svg.querySelectorAll('.pelem').forEach(el=>{
+          svg.querySelectorAll('.pelem,.pstem').forEach(el=>{
             const minS=+el.dataset.minStage||0;
             const maxS=el.dataset.maxStage?+el.dataset.maxStage:999;
             if(targetStage>=minS&&targetStage<=maxS&&targetStage>0){
@@ -1126,7 +1144,6 @@ function renderPlots(){
       else{svgBox.innerHTML='<div style="font-size:22px;opacity:.4">🌱</div>'}
       svgBox.dataset.key=svgKey;
     }
-    // Инфо
     const nameEl=row.querySelector('.plot-name');
     let badges='';
     if(plot.golden)badges+='🌟';
@@ -1149,12 +1166,10 @@ function renderPlots(){
       subHTML=`<span>${stName}</span> <span class="mult">×${mult.toFixed(2)}</span> ${wiltTxt}`;
     }
     if(subEl.innerHTML!==subHTML)subEl.innerHTML=subHTML;
-    // Прогресс
     const progEl=row.querySelector('.plot-prog');
     const fillEl=row.querySelector('.plot-prog-fill');
     if(unlocked&&plot.planted&&!plot.wilted&&!plot.frozen){progEl.style.display='';const t=currentStageTime(plot);const pct=Math.min(100,(plot.progress/t)*100)+'%';if(fillEl.style.width!==pct)fillEl.style.width=pct}
     else{progEl.style.display='none'}
-    // Кнопка
     const btn=row.querySelector('.plot-act');
     let btnCls='plot-act',btnText='',btnDisabled=false,btnTitle='',btnClick=null;
     if(!unlocked){btnCls+=' unlock';const cost=PLOT_COSTS[i]||PLOT_COSTS[PLOT_COSTS.length-1]*5;btnText=`${fmt(cost)}💰`;btnDisabled=state.balance<cost;btnClick=()=>unlockPlot(i)}
@@ -1187,11 +1202,9 @@ function spawnStageSparkle(plotIdx){
   const rect=row.querySelector('.plot-svg').getBoundingClientRect();
   const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
   for(let i=0;i<4;i++){
-    const s=document.createElement('div');s.className='sparkle';
-    s.textContent='✨';
+    const s=document.createElement('div');s.className='sparkle';s.textContent='✨';
     s.style.left=cx+'px';s.style.top=cy+'px';
-    const angle=(i/4)*Math.PI*2+Math.random()*0.6;
-    const dist=15+Math.random()*15;
+    const angle=(i/4)*Math.PI*2+Math.random()*0.6,dist=15+Math.random()*15;
     s.style.setProperty('--dx',(Math.cos(angle)*dist)+'px');
     s.style.setProperty('--dy',(Math.sin(angle)*dist)+'px');
     document.body.appendChild(s);
@@ -1214,10 +1227,8 @@ function plantPlot(i){
   if(Math.random()<BOSS_CHANCE){plot.boss=true;toast('👹 Босс-растение!','boss')}
   if(Math.random()<0.15){const ids=Object.keys(EVENTS);plot.event={id:ids[Math.floor(Math.random()*ids.length)]}}
   updStats();renderPlots();
-  // Пыль из грядки
   const row=plotRowCache[i];
   if(row){const r=row.querySelector('.plot-svg').getBoundingClientRect();spawnDust(r.left+r.width/2,r.bottom-2)}
-  // Убрать флаг через 800мс
   setTimeout(()=>{plot.justPlanted=0},850);
   save();
 }
@@ -1253,7 +1264,7 @@ function harvestPlot(i){
   if(plot.stage>state.stats.maxStageReached)state.stats.maxStageReached=plot.stage;
   if(!state.stats.harvestedTypes.includes(plot.plantId))state.stats.harvestedTypes.push(plot.plantId);
   if(plant.rarity==='divine')state.stats.divineHarvested++;
-  if(plot.plantId==='xmastree')state.stats.nyHarvests++;
+  if(plot.plantId==='xmastree'||plot.plantId==='candy')state.stats.nyHarvests++;
   if(mult>state.stats.maxMultiplier)state.stats.maxMultiplier=mult;
   if(Math.random()<getChestChance()){
     state.stats.chestsOpened++;
@@ -1284,7 +1295,20 @@ function toast(msg,type){
   const t=$('toast');t.textContent=msg;
   t.className='toast'+(type?' '+type:'');
   t.classList.add('show');clearTimeout(t._t);
-  t._t=setTimeout(()=>t.classList.remove('show'),2000);
+  t._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+/* ПОЛУЧЕНИЕ ПИТОМЦА ИЗ СУНДУКА */
+function rollPetFromChest(chestRarity){
+  if(Math.random()>PET_CHEST_CHANCE[chestRarity])return null;
+  const allowed=PET_RARITY_MAP[chestRarity]||['common'];
+  const candidates=PETS.filter(p=>allowed.includes(p.rarity));
+  if(!candidates.length)return null;
+  // Вес: редкие питомцы реже
+  const weights=candidates.map(p=>p.rarity==='mythic'?1:p.rarity==='legendary'?2:p.rarity==='epic'?3:p.rarity==='rare'?5:8);
+  const total=weights.reduce((a,b)=>a+b,0);
+  let roll=Math.random()*total;
+  for(let i=0;i<candidates.length;i++){roll-=weights[i];if(roll<=0)return candidates[i]}
+  return candidates[0];
 }
 function openChest(){
   const m=$('chestModal');m.classList.add('show');
@@ -1303,7 +1327,28 @@ function openChest(){
     let txt=`+${fmt(c)}💰\n+${fmt(s)}🌿`;
     if(e)txt+=`\n+${e}✨`;
     if(sh)txt+=`\n+${sh}💎`;
-    if(r.extra)txt+=`\n${r.extra}`;
+    // Питомец!
+    const petDrop=rollPetFromChest(rid);
+    if(petDrop){
+      const lvl=state.pets.owned[petDrop.id]||0;
+      if(lvl<petDrop.max){
+        state.pets.owned[petDrop.id]=lvl+1;
+        if(state.pets.active==='none')state.pets.active=petDrop.id;
+        state.stats.petsDropped++;
+        const rarityEmoji={common:'🟢',rare:'🔵',epic:'🟣',legendary:'🟠',mythic:'🔴'}[petDrop.rarity]||'';
+        txt+=`\n\n${rarityEmoji} ${petDrop.icon} ${petDrop.name} → ур. ${lvl+1}!`;
+        toast(`🐾 ${petDrop.name} из сундука!`,'gold');
+        renderPets();
+        checkAch();
+      }else{
+        const bonus=Math.round(c*2.5);
+        state.balance+=bonus;state.stats.totalEarned+=bonus;
+        txt+=`\n\n${petDrop.icon} ${petDrop.name} уже макс. → +${fmt(bonus)}💰`;
+      }
+      // Показать редкость
+      const rBadge={common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный',mythic:'Мифический'}[petDrop.rarity];
+      txt+=` (${rBadge})`;
+    }
     $('chestText').textContent=txt;
     $('chestBtn').textContent='Забрать';
     $('chestBtn').onclick=()=>{m.classList.remove('show');updStats();renderPlots();save();checkQuests();checkAch()};
@@ -1329,8 +1374,7 @@ function tick(){
         if(state.coinSkills.rush&&Math.random()<state.coinSkills.rush*0.10)skip=2;
         const rawWilt=getStageWilt(plot.plantId,plot.stage);
         const w=rawWilt*getWiltMult(plot);
-        const shield=Date.now()<state.activeBuffs.shieldUntil;
-        if(!shield&&Math.random()<w){
+        if(Math.random()<w){
           if(state.skills.insurance&&!plot.insuranceUsed){plot.insuranceUsed=true;state.stats.insuranceUsed++;toast('🍀 Страховка спасла!')}
           else{plot.wilted=true;state.stats.totalWilted++;toast('🥀 Растение увяло','boss');changed=true;continue}
         }
@@ -1344,6 +1388,7 @@ function tick(){
   if(changed)renderPlots();
   const patience=state.coinSkills.patience*2000;
   if(combo>0&&now-lastHarvestTime>COMBO_WINDOW+patience){combo=0;updCombo()}
+  // Смена сезона
   if(now>state.season.nextChange){
     const idx=SEASON_ORDER.indexOf(state.season.current);
     const next=SEASON_ORDER[(idx+1)%SEASON_ORDER.length];
@@ -1352,7 +1397,25 @@ function tick(){
     toast(`${SEASONS[next].icon} ${SEASONS[next].name}!`,'gold');
     updSeason();save();
   }
-  renderAbilities();updBoost();
+  // Смена ПОГОДЫ
+  if(now>state.weather.nextChange){
+    const ids=Object.keys(WEATHER);
+    const totalW=ids.reduce((s,id)=>s+WEATHER[id].weight,0);
+    let roll=Math.random()*totalW;
+    let picked='clear';
+    for(const id of ids){roll-=WEATHER[id].weight;if(roll<=0){picked=id;break}}
+    state.weather.current=picked;
+    const w=WEATHER[picked];
+    const dur=(w.duration||90)*1000;
+    state.weather.nextChange=now+dur;
+    if(!state.stats.weathersSeen.includes(picked))state.stats.weathersSeen.push(picked);
+    if(picked!=='clear'){
+      const isNeg=w.wilt>1.1;
+      toast(`${w.icon} ${w.name}! ${w.desc}`, isNeg?'boss':'weather');
+    }
+    updWeather();save();checkAch();
+  }
+  updBoost();
   // Прогресс-бары
   for(let i=0;i<state.unlockedPlots;i++){
     const plot=state.plots[i];const row=plotRowCache[i];if(!row)continue;
@@ -1435,13 +1498,17 @@ function buySkill(id){const sk=SKILLS.find(s=>s.id===id),lvl=state.skills[id]||0
 function buyCoinSkill(id){const sk=COIN_SKILLS.find(s=>s.id===id),lvl=state.coinSkills[id]||0;if(lvl>=sk.max||state.balance<sk.costs[lvl])return;state.balance-=sk.costs[lvl];state.coinSkills[id]=lvl+1;state.stats.skillsPurchased++;toast('✅ '+sk.name+' → ур. '+(lvl+1));updStats();renderSkills();save();checkQuests();checkAch()}
 function buyAmulet(id){const a=AMULETS.find(x=>x.id===id),lvl=state.amulets[id]||0;if(lvl>=a.max||state.essence<a.costs[lvl])return;state.essence-=a.costs[lvl];state.amulets[id]=lvl+1;toast('🔮 '+a.name+' → ур. '+(lvl+1),'gold');updStats();renderSkills();save();checkAch()}
 
-// ==================== ПИТОМЦЫ / ЭКСПЕДИЦИИ / КРАФТ ====================
+// ==================== ПИТОМЦЫ / ЭКСПЕДИЦИИ ====================
 function renderPets(){
   const c=$('petsBox');c.innerHTML='';
   PETS.forEach(p=>{
     const lvl=state.pets.owned[p.id]||0,maxed=lvl>=p.max,isActive=state.pets.active===p.id;
-    const card=document.createElement('div');card.className='petcard'+(lvl>0?' owned':'')+(isActive?' active-pet':'');
-    const t=document.createElement('div');t.className='ct';t.innerHTML=`${p.icon} ${p.name}`+(isActive?' <span style="color:var(--go);font-size:9px">✅ АКТИВЕН</span>':'');card.appendChild(t);
+    const rarityCls=p.rarity==='legendary'?' legendary':p.rarity==='mythic'?' mythic':'';
+    const card=document.createElement('div');card.className='petcard'+(lvl>0?' owned':'')+(isActive?' active-pet':'')+rarityCls;
+    const t=document.createElement('div');t.className='ct';
+    const rarNames={common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный',mythic:'Мифический'};
+    t.innerHTML=`${p.icon} ${p.name} <span class="rar r-${p.rarity}">${rarNames[p.rarity]}</span>`+(isActive?' <span style="color:var(--go);font-size:9px">✅ АКТИВЕН</span>':'');
+    card.appendChild(t);
     const d=document.createElement('div');d.className='cd';d.textContent=p.desc;card.appendChild(d);
     const lv=document.createElement('div');lv.className='lvldots';for(let i=0;i<p.max;i++){const dot=document.createElement('div');dot.className='ld'+(i<lvl?' f pet':'');lv.appendChild(dot)}card.appendChild(lv);
     const eff=document.createElement('div');eff.className='seff';eff.textContent=p.eff(lvl);card.appendChild(eff);
@@ -1631,8 +1698,7 @@ function resetRun(){
   state.unlockedPlants=['common'];state.selectedPlant='common';
   state.plots=[];for(let i=0;i<MAX_PLOTS;i++)state.plots.push(defaultPlot());
   SKILLS.forEach(sk=>state.skills[sk.id]=0);
-  state.activeBuffs={rainUntil:0,shieldUntil:0,frostUntil:0,luckUntil:0,prestigeBonus:0,beesNext:false};
-  state.abilityCooldowns={};
+  state.activeBuffs={luckUntil:0,prestigeBonus:0,beesNext:false};
   combo=0;lastHarvestTime=0;
   Object.keys(plotRowCache).forEach(k=>{delete plotRowCache[k]});
   $('plotsBox').innerHTML='';
@@ -1663,7 +1729,7 @@ function renderPrestige(){
   const t=document.createElement('div');t.className='ptitle';t.textContent='⭐ Престиж';box.appendChild(t);
   const info=document.createElement('div');info.className='pinfo';info.textContent='Сбрасывает баланс, семена, обычные навыки, грядки, растения. Сохраняет очки, дерево, амулеты, монетные навыки, питомцев, магазин, достижения, квесты, сезон.';box.appendChild(info);
   const earned=Math.floor(state.runEarnings/PRESTIGE_DIVISOR);
-  const bonusMult=1+state.amulets.prestige*0.05+petLvl('deer')*0.05+(state.activeBuffs.prestigeBonus||0)*0.01;
+  const bonusMult=1+state.amulets.prestige*0.05+petLvl('deer')*0.05+petLvl('unicorn')*0.25+(state.activeBuffs.prestigeBonus||0)*0.01;
   const earnedTotal=Math.floor(earned*bonusMult);
   const num=document.createElement('div');num.className='pnum';num.textContent=earnedTotal;box.appendChild(num);
   const cnt=document.createElement('div');cnt.className='pinfo';cnt.textContent=`Заработано: ${fmt(state.runEarnings)}💰 · Престижей: ${state.prestige} · ×${bonusMult.toFixed(2)}`;box.appendChild(cnt);
@@ -1707,7 +1773,7 @@ function doPrestige(pts){
   checkAch();
 }
 
-// ==================== ЗВУК / СНЕГ / ГИРЛЯНДА ====================
+// ==================== ЗВУК / СНЕГ / ГИРЛЯНДА / ЕЖЕДНЕВНЫЕ ====================
 let audioCtx=null;
 function playSound(type){
   if(!state.soundOn)return;
@@ -1732,15 +1798,10 @@ function spawnSnow(){
   }
 }
 function renderGarland(){
-  const g=$('garland');
-  if(!g||g.children.length>0)return;
+  const g=$('garland');if(!g||g.children.length>0)return;
   const colors=['#ff5252','#ffd54f','#4fc3f7','#ba68c8','#66bb6a','#ffb300','#e53935','#ff80ab'];
   for(let i=0;i<24;i++){
-    const l=document.createElement('div');
-    l.className='light';
-    l.style.setProperty('--c',colors[i%colors.length]);
-    l.style.animationDelay=(i*0.12)+'s';
-    g.appendChild(l);
+    const l=document.createElement('div');l.className='light';l.style.setProperty('--c',colors[i%colors.length]);l.style.animationDelay=(i*0.12)+'s';g.appendChild(l);
   }
 }
 function ensureDaily(){
@@ -1759,31 +1820,35 @@ let resetConfirm=false,resetTimer=null;
 function openSettings(){
   try{
     const raw=localStorage.getItem(SAVE_KEY);
-    if(raw){
-      const size=(raw.length/1024).toFixed(1);
-      const p=JSON.parse(raw);
-      $('saveInfo').textContent=`${size} КБ · ${p.prestige||0} престижей · урожаев: ${p.stats?.totalHarvests||0}`;
-    }else{$('saveInfo').textContent='Нет сохранения'}
+    if(raw){const size=(raw.length/1024).toFixed(1);const p=JSON.parse(raw);$('saveInfo').textContent=`${size} КБ · ${p.prestige||0} престижей · урожаев: ${p.stats?.totalHarvests||0}`}
+    else{$('saveInfo').textContent='Нет сохранения'}
   }catch(e){$('saveInfo').textContent='—'}
   resetConfirm=false;$('resetBtn').textContent='🗑 Сбросить прогресс';$('resetBtn').classList.remove('confirm');
   $('settingsModal').classList.add('show');
 }
 function closeSettings(){$('settingsModal').classList.remove('show');resetConfirm=false;$('resetBtn').textContent='🗑 Сбросить прогресс';$('resetBtn').classList.remove('confirm')}
 function doReset(){
-  try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem('plantMines14');localStorage.removeItem('plantMines13');localStorage.removeItem('plantMines12');localStorage.removeItem('plantMines11_ny');localStorage.removeItem('plantMines10');localStorage.removeItem('plantMines9')}catch(e){}
+  try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem('plantMines15');localStorage.removeItem('plantMines14');localStorage.removeItem('plantMines13');localStorage.removeItem('plantMines12');localStorage.removeItem('plantMines11_ny');localStorage.removeItem('plantMines10');localStorage.removeItem('plantMines9')}catch(e){}
   state=defaultState();combo=0;lastHarvestTime=0;
   Object.keys(plotRowCache).forEach(k=>{delete plotRowCache[k]});
   $('plotsBox').innerHTML='';
-  updStats();updatePlantSelector();updSeason();updCombo();
-  renderPlots();renderAbilities();renderSkills();renderPets();renderExpeditions();renderLB();
-  renderCraft();renderDaily();renderQuests();renderAch();renderPlants();renderChallenges();renderPrestige();
+  updStats();updatePlantSelector();updSeason();updCombo();updWeather();updBoost();
+  renderPlots();renderSkills();renderPets();renderExpeditions();renderLB();renderCraft();
+  renderDaily();renderQuests();renderAch();renderPlants();renderChallenges();renderPrestige();
   closeSettings();toast('🗑 Прогресс сброшен','boss');
 }
 
 // ==================== ОБРАБОТЧИКИ ====================
 document.querySelectorAll('.tab').forEach(tab=>{tab.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tc').forEach(tc=>tc.classList.remove('active'));tab.classList.add('active');$('tab-'+tab.dataset.tab).classList.add('active')}});
 document.querySelectorAll('.stab').forEach(st=>{st.onclick=()=>{document.querySelectorAll('.stab').forEach(x=>x.classList.remove('active'));st.classList.add('active');currentSub=st.dataset.sub;renderSkills()}});
-document.querySelectorAll('.betbar button').forEach(btn=>{btn.onclick=()=>{const d=+btn.dataset.bet;bet=Math.max(MIN_BET,Math.min(MAX_BET,bet+d));updStats();renderPlots()}});
+document.querySelectorAll('.betbar button').forEach(btn=>{
+  btn.onclick=()=>{
+    const v=btn.dataset.bet;
+    if(v==='max'){bet=Math.min(MAX_BET,Math.max(MIN_BET,Math.floor(state.balance)))}
+    else{bet=Math.max(MIN_BET,Math.min(MAX_BET,bet+ +v))}
+    updStats();renderPlots();
+  };
+});
 $('plantAll').onclick=()=>{for(let i=0;i<state.unlockedPlots;i++){if(!state.plots[i].planted)plantPlot(i)}};
 $('harvestAll').onclick=()=>{for(let i=0;i<state.unlockedPlots;i++){const p=state.plots[i];if(p.planted&&!p.wilted&&!p.frozen)harvestPlot(i)}};
 $('soundBtn').onclick=()=>{state.soundOn=!state.soundOn;$('soundBtn').textContent=state.soundOn?'🔊':'🔇';$('soundBtn').classList.toggle('off',!state.soundOn);save()};
@@ -1804,8 +1869,8 @@ function init(){
   $('soundBtn').textContent=state.soundOn?'🔊':'🔇';
   $('soundBtn').classList.toggle('off',!state.soundOn);
   $('snowBtn').classList.toggle('off',!state.snowOn);
-  updStats();updatePlantSelector();updSeason();updCombo();
-  renderPlots();renderAbilities();renderSkills();
+  updStats();updatePlantSelector();updSeason();updCombo();updWeather();
+  renderPlots();renderSkills();
   renderPets();renderExpeditions();renderLB();renderCraft();
   renderDaily();renderQuests();renderAch();renderPlants();
   renderChallenges();renderPrestige();
@@ -1815,7 +1880,7 @@ function init(){
   setInterval(save,5000);
   setInterval(()=>{ensureDaily();renderDaily()},60000);
   setInterval(()=>{if(state.activeChallenge)renderChallenges()},1000);
-  toast('🎄 v'+VERSION+' · Пикер + Анимации + Атмосфера!','ny');
+  toast('🎄 v'+VERSION+' · Стебли + Погода + Питомцы из сундуков!','ny');
 }
 init();
 </script>
