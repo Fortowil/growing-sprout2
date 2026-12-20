@@ -55,8 +55,9 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .betbar button:active{transform:scale(.9)}
 .betbar button.maxbtn{background:linear-gradient(180deg,#ffd76b,#f57c00);color:#fff;border:none;width:40px;font-size:8px;font-weight:800}
 .acts{display:flex;gap:4px;margin-bottom:5px}
-.acts button{flex:1;padding:6px;border-radius:8px;border:none;font-weight:700;font-size:10px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#7ede7e,#43a047 45%,#2e7d32 55%,#1b5e20);transition:filter .25s,transform .15s,box-shadow .25s}
+.acts button{flex:1;padding:6px 4px;border-radius:8px;border:none;font-weight:700;font-size:10px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#7ede7e,#43a047 45%,#2e7d32 55%,#1b5e20);transition:filter .25s,transform .15s,box-shadow .25s}
 .acts button.alt{background:linear-gradient(180deg,#ffd76b,#ffb300 45%,#f57c00 55%,#d84315)}
+.acts button.sell-all{background:linear-gradient(180deg,#ffab91,#e64a19 45%,#bf360c 55%,#8d2a00)}
 .acts button:hover:not(:disabled){filter:brightness(1.1);box-shadow:0 4px 12px rgba(67,160,71,.5)}
 .acts button:active:not(:disabled){transform:scale(.95)}
 .acts button:disabled{opacity:.4;cursor:not-allowed}
@@ -95,6 +96,8 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .picker-item.selected{border-color:var(--go);box-shadow:0 0 14px rgba(255,179,0,.45);background:linear-gradient(180deg,#3d2812,#1c1408)}
 .picker-item.selected::after{content:'✅';position:absolute;top:4px;right:4px;font-size:12px}
 .picker-item.locked{opacity:.35;cursor:not-allowed;filter:grayscale(.6)}
+.picker-item.next-unlock{border-color:var(--god);opacity:1;filter:none;background:linear-gradient(180deg,#3d2812,#1c1408);box-shadow:0 0 12px rgba(255,179,0,.35)}
+.picker-item.next-unlock::before{content:'⭐';position:absolute;top:4px;left:4px;font-size:11px}
 .picker-svg{width:44px;height:44px}
 .picker-svg svg{width:100%;height:100%}
 .picker-name{font-size:9px;font-weight:700;color:#c8e6c9;line-height:1.1}
@@ -153,6 +156,7 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 .pstem.shown{opacity:1;stroke-dashoffset:0}
 .card{background:linear-gradient(180deg,#1a4029,#0e2418);border:1px solid var(--bd);border-radius:11px;padding:9px 11px;margin-bottom:6px;transition:border-color .3s,box-shadow .3s}
 .card:hover{border-color:var(--bdh)}
+.card.next-unlock{border-color:var(--god);box-shadow:0 0 16px rgba(255,179,0,.35);background:linear-gradient(180deg,#3d2812,#1c1408)}
 .ct{font-weight:700;font-size:11px;color:#c8e6c9;margin-bottom:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .cd{font-size:9px;color:var(--txd);margin-bottom:5px;line-height:1.35}
 .stitle{font-size:10px;color:var(--txd);text-transform:uppercase;letter-spacing:1px;margin:8px 0 5px;font-weight:700}
@@ -361,7 +365,7 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
     <button class="tab" data-tab="pets">🐾</button>
     <button class="tab" data-tab="craft">⚗️</button>
     <button class="tab" data-tab="goals">🎯</button>
-    <button class="tab" data-tab="plants">🌸</button>
+    <button class="tab" data-tab="plants">📖</button>
     <button class="tab" data-tab="challenges">⚔️</button>
     <button class="tab" data-tab="prestige">⭐</button>
   </div>
@@ -375,8 +379,9 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
       <button data-bet="max" class="maxbtn">MAX</button>
     </div>
     <div class="acts">
-      <button id="plantAll">🌱 Посадить всё</button>
-      <button id="harvestAll" class="alt">💰 Собрать всё</button>
+      <button id="plantAll">🌱 Посадить</button>
+      <button id="harvestAll" class="alt">💰 Собрать</button>
+      <button id="sellAll" class="sell-all">💸 Продать</button>
     </div>
     <div class="autobar">
       <button class="autotoggle" id="autoPlantToggle"><span class="dot"></span>🌱 Авто-посадка</button>
@@ -455,7 +460,7 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
       <div class="diff-btns" id="diffBtns"></div>
       <div class="diff-desc" id="diffDesc">—</div>
     </div>
-    <div class="settings-row"><div class="lbl">Версия</div><div class="val">v4.3.0 · Уровень сложности + Продажа + Музыка + Авто-контроль</div></div>
+    <div class="settings-row"><div class="lbl">Версия</div><div class="val">v4.4.0 · Продажа ×1.0+ · Энциклопедия · Цепочка растений · Больше прокачки</div></div>
     <div class="settings-row"><div class="lbl">Сохранение</div><div class="val" id="saveInfo">—</div></div>
     <div class="settings-desc">Сброс удалит весь прогресс навсегда.</div>
     <button class="reset-btn" id="resetBtn">🗑 Сбросить прогресс</button>
@@ -464,7 +469,7 @@ h1{margin:0;font-size:13px;color:#a5d6a7;flex:1}
 </div>
 <script>
 // ==================== КОНСТАНТЫ ====================
-const VERSION='4.3.0';
+const VERSION='4.4.0';
 const START_BALANCE=1500,MIN_BET=5,MAX_BET=50000;
 const MAX_PLOTS=5,PLOT_COSTS=[0,800,4000,20000,100000];
 const STAGE_TIME=3.0,BASE_STAGES=8;
@@ -482,43 +487,83 @@ const DIFFICULTIES={
 };
 function getDifficulty(){return DIFFICULTIES[state.difficulty]||DIFFICULTIES.normal}
 
-// ==================== РАСТЕНИЯ (33) ====================
+// ==================== РАСТЕНИЯ (цены ×2.5) ====================
 const PLANTS={
 common:{name:'Обычное',rarity:'common',rarityName:'Обычное',cost:0,mults:[1,1.25,1.6,2.1,2.8,3.8,5.5,8],wilt:[0.08,0.15,0.23,0.30,0.37,0.44,0.52]},
-clover:{name:'Клевер',rarity:'common',rarityName:'Обычное',cost:40,mults:[1,1.25,1.65,2.15,2.85,3.85,5.6,8.2],wilt:[0.06,0.12,0.19,0.26,0.33,0.40,0.47]},
-sunflower:{name:'Подсолнух',rarity:'common',rarityName:'Обычное',cost:80,mults:[1,1.28,1.65,2.2,2.9,4.0,5.8,8.5],wilt:[0.08,0.15,0.23,0.30,0.37,0.44,0.52]},
-tulip:{name:'Тюльпан',rarity:'common',rarityName:'Обычное',cost:60,mults:[1,1.27,1.63,2.15,2.85,3.85,5.6,8.3],wilt:[0.07,0.14,0.21,0.28,0.35,0.42,0.49]},
-berry:{name:'Ягодный куст',rarity:'uncommon',rarityName:'Необычное',cost:160,mults:[1,1.35,1.8,2.5,3.4,4.6,6.5,10],wilt:[0.11,0.18,0.25,0.32,0.39,0.46,0.53]},
-watermelon:{name:'Арбуз',rarity:'uncommon',rarityName:'Необычное',cost:200,mults:[1,1.36,1.82,2.52,3.42,4.65,6.55,10.1],wilt:[0.12,0.19,0.26,0.33,0.40,0.47,0.54]},
-bamboo:{name:'Бамбук',rarity:'uncommon',rarityName:'Необычное',cost:240,mults:[1,1.35,1.85,2.55,3.45,4.7,6.6,10.2],wilt:[0.10,0.17,0.24,0.31,0.38,0.45,0.52]},
-pumpkin:{name:'Тыква',rarity:'uncommon',rarityName:'Необычное',cost:320,mults:[1,1.4,1.9,2.65,3.6,4.9,6.9,10.5],wilt:[0.12,0.19,0.26,0.33,0.40,0.47,0.54]},
-flower:{name:'Цветок',rarity:'rare',rarityName:'Редкое',cost:560,mults:[1,1.5,2.0,2.8,3.8,5.5,7.5,12],wilt:[0.16,0.23,0.30,0.37,0.44,0.51,0.58]},
-grape:{name:'Виноград',rarity:'rare',rarityName:'Редкое',cost:640,mults:[1,1.5,2.0,2.8,3.8,5.5,7.5,12],wilt:[0.16,0.23,0.30,0.37,0.44,0.51,0.58]},
-rose:{name:'Роза',rarity:'rare',rarityName:'Редкое',cost:720,mults:[1,1.52,2.05,2.85,3.9,5.65,7.7,12.3],wilt:[0.15,0.22,0.29,0.36,0.43,0.50,0.57]},
-lotus:{name:'Лотос',rarity:'rare',rarityName:'Редкое',cost:800,mults:[1,1.55,2.1,2.9,4.0,5.8,8.0,12.5],wilt:[0.17,0.24,0.31,0.38,0.45,0.52,0.59]},
-lily:{name:'Лилия',rarity:'rare',rarityName:'Редкое',cost:880,mults:[1,1.56,2.1,2.9,4.0,5.8,8.0,12.6],wilt:[0.17,0.24,0.31,0.38,0.45,0.52,0.59]},
-sakura:{name:'Сакура',rarity:'rare',rarityName:'Редкое',cost:1120,mults:[1,1.6,2.2,3.05,4.2,6.1,8.5,13],wilt:[0.18,0.25,0.32,0.39,0.46,0.53,0.60]},
-iceflower:{name:'Ледяной цветок',rarity:'rare',rarityName:'Редкое',cost:1280,mults:[1,1.6,2.15,3.0,4.1,5.95,8.2,12.8],wilt:[0.13,0.20,0.27,0.34,0.41,0.48,0.55]},
-orchid:{name:'Орхидея',rarity:'rare',rarityName:'Редкое',cost:1440,mults:[1,1.6,2.25,3.1,4.3,6.2,8.7,13.5],wilt:[0.18,0.25,0.32,0.39,0.46,0.53,0.60]},
-tree:{name:'Древо жизни',rarity:'epic',rarityName:'Эпическое',cost:1920,mults:[1,1.7,2.4,3.4,4.8,7.0,10,15],wilt:[0.22,0.29,0.36,0.43,0.50,0.57,0.64]},
-palm:{name:'Пальма',rarity:'epic',rarityName:'Эпическое',cost:2560,mults:[1,1.72,2.45,3.45,4.9,7.1,10.2,15.2],wilt:[0.22,0.29,0.36,0.43,0.50,0.57,0.64]},
-cactus:{name:'Кактус',rarity:'epic',rarityName:'Эпическое',cost:2880,mults:[1,1.75,2.5,3.5,5.0,7.3,10.5,15.5],wilt:[0.23,0.30,0.37,0.44,0.51,0.58,0.65]},
-moonflower:{name:'Лунный цветок',rarity:'epic',rarityName:'Эпическое',cost:3840,mults:[1,1.68,2.35,3.3,4.7,6.8,9.7,14.7],wilt:[0.19,0.26,0.33,0.40,0.47,0.54,0.61]},
-flytrap:{name:'Мухоловка',rarity:'epic',rarityName:'Эпическое',cost:4000,mults:[1,1.55,2.25,3.15,4.55,6.6,9.5,14.5],wilt:[0.21,0.28,0.35,0.42,0.49,0.56,0.63]},
-bonsai:{name:'Бонсай',rarity:'epic',rarityName:'Эпическое',cost:4800,mults:[1,1.65,2.35,3.3,4.7,6.8,9.7,14.5],wilt:[0.20,0.27,0.34,0.41,0.48,0.55,0.62]},
-fern:{name:'Папоротник',rarity:'epic',rarityName:'Эпическое',cost:5600,mults:[1,1.55,2.2,3.15,4.5,6.55,9.35,14.3],wilt:[0.21,0.28,0.35,0.42,0.49,0.56,0.63]},
-mushroom:{name:'Грибница',rarity:'epic',rarityName:'Эпическое',cost:6400,mults:[1,1.4,2.1,3.0,4.5,6.5,9.0,14],wilt:[0.20,0.27,0.34,0.41,0.48,0.55,0.62]},
-baobab:{name:'Баобаб',rarity:'epic',rarityName:'Эпическое',cost:8000,mults:[1,1.75,2.55,3.6,5.15,7.55,10.8,15.8],wilt:[0.20,0.27,0.34,0.41,0.48,0.55,0.62]},
-candy:{name:'🎁 Конфетное дерево',rarity:'ny',rarityName:'Новогоднее',cost:8000,mults:[1,1.7,2.5,3.7,5.4,8.0,11.3,16.8],wilt:[0.13,0.19,0.26,0.33,0.40,0.47,0.54]},
-xmastree:{name:'🎄 Новогодняя ёлка',rarity:'ny',rarityName:'Новогоднее',cost:10000,mults:[1,1.75,2.6,3.8,5.5,8.2,11.5,17],wilt:[0.14,0.20,0.27,0.34,0.41,0.48,0.55]},
-crystal:{name:'Кристальное древо',rarity:'legendary',rarityName:'Легендарное',cost:11200,mults:[1,1.65,2.45,3.55,5.1,7.4,10.8,16],wilt:[0.26,0.33,0.40,0.47,0.54,0.61,0.68]},
-mythic:{name:'Мифическое древо',rarity:'legendary',rarityName:'Легендарное',cost:19200,mults:[1,1.6,2.4,3.6,5.2,7.5,11,17],wilt:[0.27,0.34,0.41,0.48,0.55,0.62,0.69]},
-dragon:{name:'Драконье дерево',rarity:'legendary',rarityName:'Легендарное',cost:24000,mults:[1,1.65,2.45,3.55,5.15,7.5,10.9,16.5],wilt:[0.27,0.34,0.41,0.48,0.55,0.62,0.69]},
-starflower:{name:'Звездоцвет',rarity:'divine',rarityName:'Божественное',cost:40000,mults:[1,1.7,2.5,3.7,5.5,8.2,12,19],wilt:[0.35,0.43,0.51,0.59,0.67,0.74,0.80]},
-phoenix:{name:'Феникс',rarity:'divine',rarityName:'Божественное',cost:64000,mults:[1,1.75,2.6,3.8,5.6,8.4,12.5,20],wilt:[0.37,0.45,0.53,0.61,0.69,0.76,0.82]},
-celestial:{name:'Небесное древо',rarity:'divine',rarityName:'Божественное',cost:96000,mults:[1,1.8,2.7,4.0,6.0,9.0,13.5,22],wilt:[0.40,0.48,0.56,0.64,0.72,0.79,0.85]},
+clover:{name:'Клевер',rarity:'common',rarityName:'Обычное',cost:100,mults:[1,1.25,1.65,2.15,2.85,3.85,5.6,8.2],wilt:[0.06,0.12,0.19,0.26,0.33,0.40,0.47]},
+sunflower:{name:'Подсолнух',rarity:'common',rarityName:'Обычное',cost:200,mults:[1,1.28,1.65,2.2,2.9,4.0,5.8,8.5],wilt:[0.08,0.15,0.23,0.30,0.37,0.44,0.52]},
+tulip:{name:'Тюльпан',rarity:'common',rarityName:'Обычное',cost:150,mults:[1,1.27,1.63,2.15,2.85,3.85,5.6,8.3],wilt:[0.07,0.14,0.21,0.28,0.35,0.42,0.49]},
+berry:{name:'Ягодный куст',rarity:'uncommon',rarityName:'Необычное',cost:400,mults:[1,1.35,1.8,2.5,3.4,4.6,6.5,10],wilt:[0.11,0.18,0.25,0.32,0.39,0.46,0.53]},
+watermelon:{name:'Арбуз',rarity:'uncommon',rarityName:'Необычное',cost:500,mults:[1,1.36,1.82,2.52,3.42,4.65,6.55,10.1],wilt:[0.12,0.19,0.26,0.33,0.40,0.47,0.54]},
+bamboo:{name:'Бамбук',rarity:'uncommon',rarityName:'Необычное',cost:600,mults:[1,1.35,1.85,2.55,3.45,4.7,6.6,10.2],wilt:[0.10,0.17,0.24,0.31,0.38,0.45,0.52]},
+pumpkin:{name:'Тыква',rarity:'uncommon',rarityName:'Необычное',cost:800,mults:[1,1.4,1.9,2.65,3.6,4.9,6.9,10.5],wilt:[0.12,0.19,0.26,0.33,0.40,0.47,0.54]},
+flower:{name:'Цветок',rarity:'rare',rarityName:'Редкое',cost:1400,mults:[1,1.5,2.0,2.8,3.8,5.5,7.5,12],wilt:[0.16,0.23,0.30,0.37,0.44,0.51,0.58]},
+grape:{name:'Виноград',rarity:'rare',rarityName:'Редкое',cost:1600,mults:[1,1.5,2.0,2.8,3.8,5.5,7.5,12],wilt:[0.16,0.23,0.30,0.37,0.44,0.51,0.58]},
+rose:{name:'Роза',rarity:'rare',rarityName:'Редкое',cost:1800,mults:[1,1.52,2.05,2.85,3.9,5.65,7.7,12.3],wilt:[0.15,0.22,0.29,0.36,0.43,0.50,0.57]},
+lotus:{name:'Лотос',rarity:'rare',rarityName:'Редкое',cost:2000,mults:[1,1.55,2.1,2.9,4.0,5.8,8.0,12.5],wilt:[0.17,0.24,0.31,0.38,0.45,0.52,0.59]},
+lily:{name:'Лилия',rarity:'rare',rarityName:'Редкое',cost:2200,mults:[1,1.56,2.1,2.9,4.0,5.8,8.0,12.6],wilt:[0.17,0.24,0.31,0.38,0.45,0.52,0.59]},
+sakura:{name:'Сакура',rarity:'rare',rarityName:'Редкое',cost:2800,mults:[1,1.6,2.2,3.05,4.2,6.1,8.5,13],wilt:[0.18,0.25,0.32,0.39,0.46,0.53,0.60]},
+iceflower:{name:'Ледяной цветок',rarity:'rare',rarityName:'Редкое',cost:3200,mults:[1,1.6,2.15,3.0,4.1,5.95,8.2,12.8],wilt:[0.13,0.20,0.27,0.34,0.41,0.48,0.55]},
+orchid:{name:'Орхидея',rarity:'rare',rarityName:'Редкое',cost:3600,mults:[1,1.6,2.25,3.1,4.3,6.2,8.7,13.5],wilt:[0.18,0.25,0.32,0.39,0.46,0.53,0.60]},
+tree:{name:'Древо жизни',rarity:'epic',rarityName:'Эпическое',cost:4800,mults:[1,1.7,2.4,3.4,4.8,7.0,10,15],wilt:[0.22,0.29,0.36,0.43,0.50,0.57,0.64]},
+palm:{name:'Пальма',rarity:'epic',rarityName:'Эпическое',cost:6400,mults:[1,1.72,2.45,3.45,4.9,7.1,10.2,15.2],wilt:[0.22,0.29,0.36,0.43,0.50,0.57,0.64]},
+cactus:{name:'Кактус',rarity:'epic',rarityName:'Эпическое',cost:7200,mults:[1,1.75,2.5,3.5,5.0,7.3,10.5,15.5],wilt:[0.23,0.30,0.37,0.44,0.51,0.58,0.65]},
+moonflower:{name:'Лунный цветок',rarity:'epic',rarityName:'Эпическое',cost:9600,mults:[1,1.68,2.35,3.3,4.7,6.8,9.7,14.7],wilt:[0.19,0.26,0.33,0.40,0.47,0.54,0.61]},
+flytrap:{name:'Мухоловка',rarity:'epic',rarityName:'Эпическое',cost:10000,mults:[1,1.55,2.25,3.15,4.55,6.6,9.5,14.5],wilt:[0.21,0.28,0.35,0.42,0.49,0.56,0.63]},
+bonsai:{name:'Бонсай',rarity:'epic',rarityName:'Эпическое',cost:12000,mults:[1,1.65,2.35,3.3,4.7,6.8,9.7,14.5],wilt:[0.20,0.27,0.34,0.41,0.48,0.55,0.62]},
+fern:{name:'Папоротник',rarity:'epic',rarityName:'Эпическое',cost:14000,mults:[1,1.55,2.2,3.15,4.5,6.55,9.35,14.3],wilt:[0.21,0.28,0.35,0.42,0.49,0.56,0.63]},
+mushroom:{name:'Грибница',rarity:'epic',rarityName:'Эпическое',cost:16000,mults:[1,1.4,2.1,3.0,4.5,6.5,9.0,14],wilt:[0.20,0.27,0.34,0.41,0.48,0.55,0.62]},
+baobab:{name:'Баобаб',rarity:'epic',rarityName:'Эпическое',cost:20000,mults:[1,1.75,2.55,3.6,5.15,7.55,10.8,15.8],wilt:[0.20,0.27,0.34,0.41,0.48,0.55,0.62]},
+candy:{name:'🎁 Конфетное дерево',rarity:'ny',rarityName:'Новогоднее',cost:20000,mults:[1,1.7,2.5,3.7,5.4,8.0,11.3,16.8],wilt:[0.13,0.19,0.26,0.33,0.40,0.47,0.54]},
+xmastree:{name:'🎄 Новогодняя ёлка',rarity:'ny',rarityName:'Новогоднее',cost:25000,mults:[1,1.75,2.6,3.8,5.5,8.2,11.5,17],wilt:[0.14,0.20,0.27,0.34,0.41,0.48,0.55]},
+crystal:{name:'Кристальное древо',rarity:'legendary',rarityName:'Легендарное',cost:28000,mults:[1,1.65,2.45,3.55,5.1,7.4,10.8,16],wilt:[0.26,0.33,0.40,0.47,0.54,0.61,0.68]},
+mythic:{name:'Мифическое древо',rarity:'legendary',rarityName:'Легендарное',cost:48000,mults:[1,1.6,2.4,3.6,5.2,7.5,11,17],wilt:[0.27,0.34,0.41,0.48,0.55,0.62,0.69]},
+dragon:{name:'Драконье дерево',rarity:'legendary',rarityName:'Легендарное',cost:60000,mults:[1,1.65,2.45,3.55,5.15,7.5,10.9,16.5],wilt:[0.27,0.34,0.41,0.48,0.55,0.62,0.69]},
+starflower:{name:'Звездоцвет',rarity:'divine',rarityName:'Божественное',cost:100000,mults:[1,1.7,2.5,3.7,5.5,8.2,12,19],wilt:[0.35,0.43,0.51,0.59,0.67,0.74,0.80]},
+phoenix:{name:'Феникс',rarity:'divine',rarityName:'Божественное',cost:160000,mults:[1,1.75,2.6,3.8,5.6,8.4,12.5,20],wilt:[0.37,0.45,0.53,0.61,0.69,0.76,0.82]},
+celestial:{name:'Небесное древо',rarity:'divine',rarityName:'Божественное',cost:240000,mults:[1,1.8,2.7,4.0,6.0,9.0,13.5,22],wilt:[0.40,0.48,0.56,0.64,0.72,0.79,0.85]},
 };
 const TOTAL_PLANTS=Object.keys(PLANTS).length;
+// Порядок открытия по возрастанию цены (common всегда открыт)
+const PLANT_ORDER=Object.entries(PLANTS).filter(([id])=>id!=='common').sort((a,b)=>a[1].cost-b[1].cost).map(([id])=>id);
+// Порядок отображения: common первым, потом по цене
+const DISPLAY_ORDER=['common',...PLANT_ORDER];
+// Энциклопедия — описания
+const PLANT_DESCRIPTIONS={
+common:'Простое растение, начало пути. Неприхотливо, но и не даёт больших чудес.',
+clover:'Клевер-четырёхлистник приносит удачу в сад. Быстро растёт и радует глаз.',
+sunflower:'Подсолнух тянется к солнцу. Даёт много монет на средней стадии.',
+tulip:'Тюльпан — весенний вестник. Один из первых цветов в саду.',
+berry:'Ягодный куст — источник вкусных ягод и стабильного дохода.',
+watermelon:'Арбуз растёт долго, но приносит огромную прибыль на финале.',
+bamboo:'Бамбук растёт с невероятной скоростью. Идеален для быстрых циклов.',
+pumpkin:'Тыква-гигант. Требует терпения, но награждает щедро.',
+flower:'Цветок — классика сада. Стабильный доход и приятный вид.',
+grape:'Виноград вьётся вверх, давая богатый урожай гроздей.',
+rose:'Роза прекрасна, но имеет шипы. Повышенный шанс увядания.',
+lotus:'Лотос — символ чистоты. Растёт в воде и приносит эссенцию.',
+lily:'Лилия — нежный цветок. Даёт повышенный шанс редкого сундука.',
+sakura:'Сакура цветёт весной. Её лепестки приносят удачу в комбо.',
+iceflower:'Ледяной цветок не боится холода. Устойчив к увяданию.',
+orchid:'Орхидея — капризная красавица. Требует ухода, но богата на эссенцию.',
+tree:'Древо жизни — мощное растение. Даёт большие множители на финале.',
+palm:'Пальма растёт в жарких странах. Даёт монеты и тень для других растений.',
+cactus:'Кактус не боится засухи. Устойчив к увяданию, но медленно растёт.',
+moonflower:'Лунный цветок цветёт только ночью. Даёт ×2 эссенции.',
+flytrap:'Мухоловка — хищное растение. Поедает вредителей, снижая увядание.',
+bonsai:'Бонсай — искусство терпения. Медленно растёт, но даёт стабильный доход.',
+fern:'Папоротник — древнее растение. Любит влагу и даёт много семян.',
+mushroom:'Грибница растёт под землёй. Даёт эссенцию и семена.',
+baobab:'Баобаб — гигантское дерево. Даёт огромные множители на финале.',
+candy:'Конфетное дерево — новогоднее чудо. Даёт монеты и семена в изобилии.',
+xmastree:'Новогодняя ёлка — символ праздника. Даёт ×2 сундуков.',
+crystal:'Кристальное древо — легендарное растение. Даёт осколки и эссенцию.',
+mythic:'Мифическое древо — из легенд. Даёт всё сразу: монеты, семена, эссенцию.',
+dragon:'Драконье дерево — могущественное растение. Даёт бонус ко всему.',
+starflower:'Звездоцвет — божественное растение. Даёт ×2 эссенции и осколки.',
+phoenix:'Феникс — возрождается из пепла. При увядании может возродиться.',
+celestial:'Небесное древо — высшее растение. Даёт максимальные награды.',
+};
 const UNLOCKABLE_PLANTS=TOTAL_PLANTS-1;
 const STAGE_NAMES={
 common:['Семечко','Росток','Проросток','Кустик','Цветение','Плод','Деревце','Легенда'],
@@ -557,15 +602,19 @@ celestial:['Семя','Росток','Проросток','Саженец','Зв
 };
 
 // ==================== ДАННЫЕ ====================
+// РАСШИРЕННЫЕ НАВЫКИ (больше прокачки!)
 const SKILLS=[
-{id:'hardiness',name:'Стойкость',icon:'🛡️',desc:'-5% к увяданию за ур.',max:8,costs:[20,50,100,200,400,800,1600,3200],eff:l=>`-${l*5}% к увяданию`},
-{id:'yield',name:'Урожайность',icon:'📈',desc:'+8% к множителю за ур.',max:10,costs:[30,60,120,240,480,900,1700,3200,6000,11000],eff:l=>`+${l*8}% к множителю`},
-{id:'selection',name:'Селекция',icon:'🧬',desc:'+10% к семенам за ур.',max:10,costs:[15,35,70,140,280,560,1100,2200,4400,8800],eff:l=>`+${l*10}% к семенам`},
+{id:'hardiness',name:'Стойкость',icon:'🛡️',desc:'-5% к увяданию за ур.',max:12,costs:[20,50,100,200,400,800,1600,3200,6400,12800,25600,51200],eff:l=>`-${l*5}% к увяданию`},
+{id:'yield',name:'Урожайность',icon:'📈',desc:'+8% к множителю за ур.',max:15,costs:[30,60,120,240,480,900,1700,3200,6000,11000,22000,44000,88000,176000,352000],eff:l=>`+${l*8}% к множителю`},
+{id:'selection',name:'Селекция',icon:'🧬',desc:'+10% к семенам за ур.',max:15,costs:[15,35,70,140,280,560,1100,2200,4400,8800,17600,35200,70400,140800,281600],eff:l=>`+${l*10}% к семенам`},
 {id:'insurance',name:'Страховка',icon:'🍀',desc:'1 раз за забег спасает от увядания',max:1,costs:[150],eff:l=>l?'✅ Активна':'❌ Нет'},
 {id:'intuition',name:'Интуиция',icon:'👁️',desc:'Показывает шанс увядания',max:1,costs:[100],eff:l=>l?'✅ Активна':'❌ Нет'},
-{id:'speed',name:'Скорость роста',icon:'⚡',desc:'-8% ко времени роста за ур.',max:5,costs:[60,150,350,800,1800],eff:l=>`-${l*8}% времени`},
+{id:'speed',name:'Скорость роста',icon:'⚡',desc:'-8% ко времени роста за ур.',max:8,costs:[60,150,350,800,1800,4000,9000,20000],eff:l=>`-${l*8}% времени`},
 {id:'autoHarvest',name:'Автосбор',icon:'⚙️',desc:'Автосбор на макс. стадии',max:1,costs:[200],eff:l=>l?'✅ Активен':'❌ Нет'},
 {id:'autoPlant',name:'Автопосадка',icon:'🤖',desc:'Автопосадка после сбора',max:1,costs:[400],eff:l=>l?'✅ Активна':'❌ Нет'},
+{id:'photosynthesis',name:'Фотосинтез',icon:'☀️',desc:'+10% ко ВСЕМ наградам за ур.',max:10,costs:[100,250,600,1500,3500,8000,18000,40000,90000,200000],eff:l=>`+${l*10}% ко всему`},
+{id:'leafShield',name:'Листовой щит',icon:'🍃',desc:'3% шанс игнорировать увядание за ур.',max:10,costs:[50,120,300,700,1600,3600,8000,18000,40000,90000],eff:l=>`${l*3}% шанс щита`},
+{id:'leafChest',name:'Листовой сундук',icon:'🍂',desc:'+2% к шансу сундука за ур.',max:8,costs:[40,100,250,600,1500,3500,8000,18000],eff:l=>`+${l*2}% к сундукам`},
 ];
 const COIN_SKILLS=[
 {id:'wallet',name:'Кошелёк',icon:'💵',desc:'+500 к старту за ур.',max:10,costs:[500,1500,3000,6000,12000,24000,48000,96000,192000,384000],eff:l=>`Старт: ${getDifficulty().start+l*500}💰`},
@@ -575,27 +624,32 @@ const COIN_SKILLS=[
 {id:'patience',name:'Терпение',icon:'⏱️',desc:'+2 сек к окну комбо за ур.',max:5,costs:[600,2000,5000,12000,25000],eff:l=>`Окно: ${(COMBO_WINDOW+l*2000)/1000}с`},
 {id:'rush',name:'Рывок',icon:'🚀',desc:'10% шанс пропустить стадию за ур.',max:5,costs:[2000,5000,12000,25000,50000],eff:l=>`Шанс: ${l*10}%`},
 ];
+// РАСШИРЕННЫЕ АМУЛЕТЫ (больше прокачки!)
 const AMULETS=[
-{id:'fertility',name:'Плодородие',icon:'🌿',desc:'+3% к семенам',max:10,costs:[5,10,20,40,80,160,320,640,1280,2560],eff:l=>`+${l*3}% к семенам`},
-{id:'wealth',name:'Богатство',icon:'💰',desc:'+3% к монетам',max:10,costs:[5,10,20,40,80,160,320,640,1280,2560],eff:l=>`+${l*3}% к монетам`},
-{id:'resilience',name:'Стойкость',icon:'🛡️',desc:'-2% к увяданию',max:10,costs:[5,10,20,40,80,160,320,640,1280,2560],eff:l=>`-${l*2}% к увяданию`},
-{id:'haste',name:'Спешка',icon:'⚡',desc:'-2% ко времени роста',max:10,costs:[5,10,20,40,80,160,320,640,1280,2560],eff:l=>`-${l*2}% времени`},
-{id:'luck',name:'Удача',icon:'🎯',desc:'+1% к криту',max:10,costs:[5,10,20,40,80,160,320,640,1280,2560],eff:l=>`+${l}% к криту`},
-{id:'treasure',name:'Кладоискатель',icon:'🎁',desc:'+1.5% к шансу сундука',max:10,costs:[5,10,20,40,80,160,320,640,1280,2560],eff:l=>`+${(l*1.5).toFixed(1)}% к сундуку`},
-{id:'golden',name:'Золото',icon:'🌟',desc:'+0.5% к шансу золотого',max:10,costs:[10,20,40,80,160,320,640,1280,2560,5120],eff:l=>`+${(l*0.5).toFixed(1)}% к золоту`},
-{id:'prestige',name:'Престиж',icon:'⭐',desc:'+5% к очкам престижа',max:5,costs:[20,50,120,300,750],eff:l=>`+${l*5}% к очкам`},
-{id:'wisdom',name:'Мудрость',icon:'🧠',desc:'+5% к эссенции',max:10,costs:[8,16,32,64,128,256,512,1024,2048,4096],eff:l=>`+${l*5}% к эссенции`},
-{id:'combo',name:'Комбо',icon:'🔥',desc:'+1 сек к окну комбо',max:5,costs:[15,40,100,250,600],eff:l=>`+${l} сек к комбо`},
-{id:'shards',name:'Осколки',icon:'💎',desc:'+2% к шансу осколков',max:5,costs:[20,60,150,400,1000],eff:l=>`+${l*2}% к осколкам`},
-{id:'multiplier',name:'Множитель',icon:'📈',desc:'+2% к базовому множителю',max:10,costs:[10,25,60,150,380,950,2400,6000,15000,38000],eff:l=>`+${l*2}% к множителю`},
-{id:'critPower',name:'Сила крита',icon:'💥',desc:'+5% к силе крита',max:10,costs:[12,30,75,190,480,1200,3000,7500,19000,48000],eff:l=>`+${l*5}% к криту`},
-{id:'chestLuck',name:'Удача сундуков',icon:'🍀',desc:'+2% к редким сундукам',max:5,costs:[25,70,180,450,1100],eff:l=>`+${l*2}% к редкости`},
-{id:'seasonal',name:'Сезонность',icon:'🌸',desc:'+5% к сезонному бонусу',max:5,costs:[30,80,200,500,1250],eff:l=>`+${l*5}% к сезону`},
-{id:'weatherPower',name:'Сила погоды',icon:'🌤️',desc:'+5% к эффекту погоды',max:5,costs:[25,65,165,410,1025],eff:l=>`+${l*5}% к погоде`},
-{id:'autoSpeed',name:'Автоскорость',icon:'🤖',desc:'+3% к скорости роста',max:5,costs:[40,100,250,600,1500],eff:l=>`+${l*3}% к росту`},
-{id:'goldenFind',name:'Золотоискатель',icon:'🥇',desc:'+0.5% к шансу золотого',max:5,costs:[50,130,330,820,2050],eff:l=>`+${(l*0.5).toFixed(1)}% к золоту`},
-{id:'refund',name:'Возврат',icon:'↩️',desc:'+5% возврат при увядании',max:5,costs:[30,80,200,500,1250],eff:l=>`+${l*5}% возврат`},
-{id:'essenceBoost',name:'Эссенция',icon:'✨',desc:'+10% к эссенции',max:5,costs:[40,110,280,700,1750],eff:l=>`+${l*10}% к эссенции`},
+{id:'fertility',name:'Плодородие',icon:'🌿',desc:'+3% к семенам',max:15,costs:[5,10,20,40,80,160,320,640,1280,2560,5120,10240,20480,40960,81920],eff:l=>`+${l*3}% к семенам`},
+{id:'wealth',name:'Богатство',icon:'💰',desc:'+3% к монетам',max:15,costs:[5,10,20,40,80,160,320,640,1280,2560,5120,10240,20480,40960,81920],eff:l=>`+${l*3}% к монетам`},
+{id:'resilience',name:'Стойкость',icon:'🛡️',desc:'-2% к увяданию',max:15,costs:[5,10,20,40,80,160,320,640,1280,2560,5120,10240,20480,40960,81920],eff:l=>`-${l*2}% к увяданию`},
+{id:'haste',name:'Спешка',icon:'⚡',desc:'-2% ко времени роста',max:15,costs:[5,10,20,40,80,160,320,640,1280,2560,5120,10240,20480,40960,81920],eff:l=>`-${l*2}% времени`},
+{id:'luck',name:'Удача',icon:'🎯',desc:'+1% к криту',max:15,costs:[5,10,20,40,80,160,320,640,1280,2560,5120,10240,20480,40960,81920],eff:l=>`+${l}% к криту`},
+{id:'treasure',name:'Кладоискатель',icon:'🎁',desc:'+1.5% к шансу сундука',max:15,costs:[5,10,20,40,80,160,320,640,1280,2560,5120,10240,20480,40960,81920],eff:l=>`+${(l*1.5).toFixed(1)}% к сундуку`},
+{id:'golden',name:'Золото',icon:'🌟',desc:'+0.5% к шансу золотого',max:15,costs:[10,20,40,80,160,320,640,1280,2560,5120,10240,20480,40960,81920,163840],eff:l=>`+${(l*0.5).toFixed(1)}% к золоту`},
+{id:'prestige',name:'Престиж',icon:'⭐',desc:'+5% к очкам престижа',max:8,costs:[20,50,120,300,750,1800,4200,9800],eff:l=>`+${l*5}% к очкам`},
+{id:'wisdom',name:'Мудрость',icon:'🧠',desc:'+5% к эссенции',max:15,costs:[8,16,32,64,128,256,512,1024,2048,4096,8192,16384,32768,65536,131072],eff:l=>`+${l*5}% к эссенции`},
+{id:'combo',name:'Комбо',icon:'🔥',desc:'+1 сек к окну комбо',max:8,costs:[15,40,100,250,600,1400,3200,7500],eff:l=>`+${l} сек к комбо`},
+{id:'shards',name:'Осколки',icon:'💎',desc:'+2% к шансу осколков',max:8,costs:[20,60,150,400,1000,2500,6000,14000],eff:l=>`+${l*2}% к осколкам`},
+{id:'multiplier',name:'Множитель',icon:'📈',desc:'+2% к базовому множителю',max:15,costs:[10,25,60,150,380,950,2400,6000,15000,38000,90000,220000,520000,1200000,2800000],eff:l=>`+${l*2}% к множителю`},
+{id:'critPower',name:'Сила крита',icon:'💥',desc:'+5% к силе крита',max:15,costs:[12,30,75,190,480,1200,3000,7500,19000,48000,120000,300000,750000,1800000,4500000],eff:l=>`+${l*5}% к криту`},
+{id:'chestLuck',name:'Удача сундуков',icon:'🍀',desc:'+2% к редким сундукам',max:8,costs:[25,70,180,450,1100,2600,6200,14500],eff:l=>`+${l*2}% к редкости`},
+{id:'seasonal',name:'Сезонность',icon:'🌸',desc:'+5% к сезонному бонусу',max:8,costs:[30,80,200,500,1250,3000,7200,17000],eff:l=>`+${l*5}% к сезону`},
+{id:'weatherPower',name:'Сила погоды',icon:'🌤️',desc:'+5% к эффекту погоды',max:8,costs:[25,65,165,410,1025,2500,6000,14500],eff:l=>`+${l*5}% к погоде`},
+{id:'autoSpeed',name:'Автоскорость',icon:'🤖',desc:'+3% к скорости роста',max:8,costs:[40,100,250,600,1500,3600,8600,20500],eff:l=>`+${l*3}% к росту`},
+{id:'goldenFind',name:'Золотоискатель',icon:'🥇',desc:'+0.5% к шансу золотого',max:8,costs:[50,130,330,820,2050,5000,12000,28500],eff:l=>`+${(l*0.5).toFixed(1)}% к золоту`},
+{id:'refund',name:'Возврат',icon:'↩️',desc:'+5% возврат при увядании',max:8,costs:[30,80,200,500,1250,3000,7200,17000],eff:l=>`+${l*5}% возврат`},
+{id:'essenceBoost',name:'Эссенция',icon:'✨',desc:'+10% к эссенции',max:8,costs:[40,110,280,700,1750,4200,10000,24000],eff:l=>`+${l*10}% к эссенции`},
+// НОВЫЕ АМУЛЕТЫ
+{id:'leafPower',name:'Сила листьев',icon:'🍃',desc:'+3% к множителю',max:10,costs:[10,25,60,150,380,950,2400,6000,15000,38000],eff:l=>`+${l*3}% к множителю`},
+{id:'leafGold',name:'Золотые листья',icon:'🍂',desc:'+5% к монетам',max:10,costs:[8,20,50,125,310,780,1950,4900,12250,30625],eff:l=>`+${l*5}% к монетам`},
+{id:'leafEssence',name:'Эссенция листьев',icon:'🌱',desc:'+8% к эссенции',max:10,costs:[12,30,75,190,475,1190,2975,7440,18600,46500],eff:l=>`+${l*8}% к эссенции`},
 ];
 const PETS=[
 {id:'snail',name:'Улитка',icon:'🐌',rarity:'common',desc:'+10% к семенам, но -3% к скорости',max:3,costs:[100,500,2500],eff:l=>`+${l*10}% семян / -${l*3}% роста`},
@@ -795,6 +849,8 @@ const ACHIEVEMENTS=[
 {id:'a70',icon:'💀',name:'Хардкорщик',desc:'Играете на Хардкоре',check:s=>s.difficulty==='hardcore'},
 {id:'a71',icon:'🔥',name:'Сложный путь',desc:'Играете на Сложной',check:s=>s.difficulty==='hard'||s.difficulty==='hardcore'},
 {id:'a72',icon:'🌿',name:'Лёгкая прогулка',desc:'Играете на Лёгкой',check:s=>s.difficulty==='easy'},
+{id:'a73',icon:'🍃',name:'Листовой щит',desc:'Прокачайте Листовой щит',check:s=>(s.skills.leafShield||0)>=1},
+{id:'a74',icon:'☀️',name:'Фотосинтез',desc:'Прокачайте Фотосинтез',check:s=>(s.skills.photosynthesis||0)>=1},
 ];
 const PET_CHEST_CHANCE={common:0.05,rare:0.08,epic:0.14,legendary:0.28,mythic:0.45,divine:0.60,ny:0.20};
 const PET_RARITY_MAP={common:['common'],rare:['common','rare'],epic:['common','rare','epic'],legendary:['common','rare','epic','legendary'],mythic:['rare','epic','legendary','mythic'],divine:['epic','legendary','mythic'],ny:['common','rare','epic']};
@@ -899,6 +955,14 @@ function load(){
     const p=JSON.parse(raw);
     state=sanitizeState({...defaultState(),...p});
   }catch(e){console.warn('load err:',e);state=sanitizeState(defaultState())}
+}
+
+// ==================== ПОСЛЕДОВАТЕЛЬНОЕ ОТКРЫТИЕ ====================
+function getNextUnlockablePlantId(){
+  for(const id of PLANT_ORDER){
+    if(!state.unlockedPlants.includes(id))return id;
+  }
+  return null;
 }
 
 // ==================== SVG ====================
@@ -1644,6 +1708,9 @@ function getActivePetBonus(){
   if(lv<=0)return{};
   return{id:active,lv};
 }
+function getPhotosynthesisMult(){
+  return 1+getSkill('photosynthesis')*0.10;
+}
 function getGrowthTime(){
   const season=getSeason(),weather=getWeather();
   let t=STAGE_TIME;
@@ -1672,12 +1739,14 @@ function getWiltChance(plot){
   let base=plant.wilt[idx]||0.1;
   const weather=getWeather(),season=getSeason();
   base*=weather.wilt*season.wilt;
-  // СЛОЖНОСТЬ: множитель увядания
   base*=getDifficulty().wilt;
   const hard=getSkill('hardiness');
   base*=(1-hard*0.05);
   const res=getAmulet('resilience');
   base*=(1-res*0.02);
+  // Листовой щит — шанс игнорировать увядание
+  const leafShield=getSkill('leafShield')*0.03;
+  base*=(1-leafShield);
   const pet=getActivePetBonus();
   if(pet.id==='ladybug')base*=(1-pet.lv*0.10);
   const pRes=(state.prestigeTree.p10?1:0)+(state.prestigeTree.p11?1:0);
@@ -1694,12 +1763,14 @@ function getCoinMultiplier(plot){
   if(!plant)return 1;
   const stage=Math.min(plot.stage,plant.mults.length-1);
   let mult=plant.mults[stage];
-  // СЛОЖНОСТЬ: множитель наград
   mult*=getDifficulty().reward;
   const y=getSkill('yield');
   mult*=(1+y*0.08);
   const am=getAmulet('multiplier');
   mult*=(1+am*0.02);
+  // Новые амулеты
+  mult*=(1+getAmulet('leafPower')*0.03);
+  mult*=(1+getAmulet('leafGold')*0.05);
   const season=getSeason();
   mult*=season.coins;
   const seasBoost=getAmulet('seasonal');
@@ -1723,11 +1794,11 @@ function getCoinMultiplier(plot){
     const ch=CHALLENGES.find(c=>c.id===state.activeChallenge);
     if(ch&&ch.mod.reward)mult*=ch.mod.reward;
   }
+  mult*=getPhotosynthesisMult();
   return mult;
 }
 function getSeedMultiplier(){
   let m=1;
-  // СЛОЖНОСТЬ: множитель наград
   m*=getDifficulty().reward;
   const sel=getSkill('selection');
   m*=(1+sel*0.10);
@@ -1741,6 +1812,7 @@ function getSeedMultiplier(){
   if(pet.id==='snail')m*=(1+pet.lv*0.10);
   if(pet.id==='dragon')m*=(1+pet.lv*0.15);
   if(state.activeBuffs.seedsUntil>Date.now())m*=2;
+  m*=getPhotosynthesisMult();
   return m;
 }
 function getEssenceMultiplier(){
@@ -1749,6 +1821,7 @@ function getEssenceMultiplier(){
   m*=(1+w*0.05);
   const eb=getAmulet('essenceBoost');
   m*=(1+eb*0.10);
+  m*=(1+getAmulet('leafEssence')*0.08);
   const season=getSeason();
   m*=season.essence;
   const weather=getWeather();
@@ -1757,6 +1830,7 @@ function getEssenceMultiplier(){
   if(pet.id==='snowman')m*=(1+pet.lv*0.15);
   if(pet.id==='dragon')m*=(1+pet.lv*0.15);
   if(state.activeBuffs.essenceUntil>Date.now())m*=2;
+  m*=getPhotosynthesisMult();
   return m;
 }
 function getChestChance(){
@@ -1765,11 +1839,12 @@ function getChestChance(){
   c+=hunter*0.03;
   const tr=getAmulet('treasure');
   c+=tr*0.015;
+  const leafChest=getSkill('leafChest')*0.02;
+  c+=leafChest;
   const season=getSeason();
   c*=season.chest;
   const weather=getWeather();
   c*=weather.chest;
-  // СЛОЖНОСТЬ: множитель сундуков
   c*=getDifficulty().chest;
   const pet=getActivePetBonus();
   if(pet.id==='owl')c*=(1+pet.lv*0.05);
@@ -1824,12 +1899,16 @@ function getPrestigeGain(){
   return Math.max(0,points);
 }
 
-// ==================== ПРОДАЖА РАСТУЩЕГО РАСТЕНИЯ ====================
+// ==================== ПРОДАЖА ====================
+// Возврат от 100% до 150% (было 50%-100%)
+function getSellRefund(p){
+  const totalProgress=(p.stage+p.progress)/7;
+  return Math.floor(p.bet*(1.0+totalProgress*0.5));
+}
 function sellPlant(i){
   const p=state.plots[i];
   if(!p.planted||p.wilted||p.stage>=7)return;
-  const totalProgress=(p.stage+p.progress)/7;
-  const refund=Math.floor(p.bet*(0.5+totalProgress*0.5));
+  const refund=getSellRefund(p);
   if(refund>0){
     state.balance+=refund;
   }
@@ -1848,6 +1927,35 @@ function sellPlant(i){
   p.svgBuilt=false;
   SFX.sell();
   updateUI();save();
+}
+function sellAll(){
+  let total=0;
+  let count=0;
+  for(let i=0;i<state.unlockedPlots;i++){
+    const p=state.plots[i];
+    if(p.planted&&!p.wilted&&p.stage<7){
+      const refund=getSellRefund(p);
+      total+=refund;
+      p.planted=false;
+      p.stage=0;
+      p.progress=0;
+      p.golden=false;
+      p.boss=false;
+      p.wilted=false;
+      p.insuranceUsed=false;
+      p.svgBuilt=false;
+      count++;
+    }
+  }
+  if(total>0){
+    state.balance+=total;
+    SFX.sell();
+    toast('💸 Продано '+count+' раст. на +'+fmt(total)+'💰','');
+    updateUI();save();
+  }else{
+    SFX.error();
+    toast('Нечего продавать','');
+  }
 }
 
 // ==================== ТИК ====================
@@ -2246,7 +2354,6 @@ function updateBadges(){
   const weather=getWeather();
   const wb=$('weatherB');
   wb.textContent=weather.icon+' '+weather.name;
-  // Бейдж сложности
   const hb=$('hcBadge');
   if(hb){
     const d=getDifficulty();
@@ -2791,22 +2898,62 @@ function claimQuest(qid){
   toast('Квест выполнен: '+q.name,'gold');
   updateUI();save();
 }
-// ==================== PLANTS TAB ====================
+// ==================== ЭНЦИКЛОПЕДИЯ РАСТЕНИЙ ====================
 function renderPlantsTab(){
   const box=$('plantsBox');
-  let html='<div class="stitle">🌸 Растения ('+state.unlockedPlants.length+'/'+TOTAL_PLANTS+')</div>';
-  Object.entries(PLANTS).forEach(([id,p])=>{
+  const nextId=getNextUnlockablePlantId();
+  const unlockedCount=state.unlockedPlants.length;
+  const totalCount=TOTAL_PLANTS;
+  const rarNames={common:'Обычное',uncommon:'Необычное',rare:'Редкое',epic:'Эпическое',legendary:'Легендарное',divine:'Божественное',ny:'Новогоднее'};
+  let html='<div class="stitle">📖 Энциклопедия растений</div>';
+  // Прогресс-бар
+  html+=`<div class="card" style="text-align:center">
+    <div class="ct" style="justify-content:center">📚 Открыто ${unlockedCount}/${totalCount}</div>
+    <div class="cd">Цепочка открытий: ${nextId?'следующее — <b style="color:#ffd54f">'+PLANTS[nextId].name+'</b>':'все открыты! 🎉'}</div>
+    <div class="qprog"><div style="width:${Math.round(unlockedCount/totalCount*100)}%"></div></div>
+  </div>`;
+  // Все растения в порядке цепочки
+  DISPLAY_ORDER.forEach((id,idx)=>{
+    const p=PLANTS[id];
+    if(!p)return;
     const unlocked=state.unlockedPlants.includes(id);
     const isSelected=state.selectedPlant===id;
-    const rarNames={common:'Обычное',uncommon:'Необычное',rare:'Редкое',epic:'Эпическое',legendary:'Легендарное',divine:'Божественное',ny:'Новогоднее'};
-    html+=`<div class="card" style="${isSelected?'border-color:#ffd54f;box-shadow:0 0 12px rgba(255,213,79,.3)':''}">
-      <div class="ct">${p.name} <span class="rar r-${p.rarity}">${rarNames[p.rarity]||p.rarityName}</span></div>
-      <div class="cd">Макс. множитель: ×${p.mults[7]} · Увядание: ${Math.round(p.wilt[p.wilt.length-1]*100)}%</div>
-      <div class="srow">
-        ${unlocked
-          ? `<button class="sbtn ${isSelected?'':'buy'}" data-select="${id}" ${isSelected?'disabled':''}>${isSelected?'✅ Выбрано':'Выбрать'}</button>`
-          : `<button class="sbtn buy" data-unlock="${id}" ${state.balance<p.cost?'disabled':''}>Открыть: ${fmt(p.cost)}💰</button>`
-        }
+    const isNext=id===nextId;
+    const desc=PLANT_DESCRIPTIONS[id]||'';
+    const previewSvg=buildPlantSVG(id,7,true);
+    // Определяем, что показать в кнопке
+    let btnHtml='';
+    if(unlocked){
+      btnHtml=`<button class="sbtn ${isSelected?'':'buy'}" data-select="${id}" ${isSelected?'disabled':''}>${isSelected?'✅ Выбрано':'Выбрать'}</button>`;
+    }else if(isNext){
+      btnHtml=`<button class="sbtn buy" data-unlock="${id}" ${state.balance<p.cost?'disabled':''}>Открыть: ${fmt(p.cost)}💰</button>`;
+    }else{
+      btnHtml=`<button class="sbtn" disabled>🔒 Сначала откройте ${PLANTS[nextId]?.name||'—'}</button>`;
+    }
+    html+=`<div class="card ${isNext?'next-unlock':''}">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">
+        <div style="width:52px;height:52px;flex-shrink:0">${previewSvg.outerHTML}</div>
+        <div style="flex:1;min-width:0">
+          <div class="ct">${p.name} <span class="rar r-${p.rarity}">${rarNames[p.rarity]||p.rarityName}</span>${isNext?' <span style="color:#ffd54f;font-size:8px">⭐ СЛЕДУЮЩЕЕ</span>':''}</div>
+          <div class="cd">${desc}</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:8px;margin-top:4px">
+        <div style="background:#0e2618;padding:4px;border-radius:6px;text-align:center">
+          <div style="color:#6aa17a;font-size:7px">МАКС. МНОЖ.</div>
+          <div style="color:#ffd54f;font-weight:800;font-size:10px">×${p.mults[7]}</div>
+        </div>
+        <div style="background:#0e2618;padding:4px;border-radius:6px;text-align:center">
+          <div style="color:#6aa17a;font-size:7px">УВЯДАНИЕ</div>
+          <div style="color:#ef9a9a;font-weight:800;font-size:10px">${Math.round(p.wilt[p.wilt.length-1]*100)}%</div>
+        </div>
+        <div style="background:#0e2618;padding:4px;border-radius:6px;text-align:center">
+          <div style="color:#6aa17a;font-size:7px">ЦЕНА</div>
+          <div style="color:#ffd54f;font-weight:800;font-size:10px">${p.cost===0?'—':fmt(p.cost)+'💰'}</div>
+        </div>
+      </div>
+      <div class="srow" style="margin-top:6px;justify-content:center">
+        ${btnHtml}
       </div>
     </div>`;
   });
@@ -2818,13 +2965,24 @@ function unlockPlant(id){
   const p=PLANTS[id];
   if(!p)return;
   if(state.unlockedPlants.includes(id))return;
-  if(state.balance<p.cost)return;
+  // ПОСЛЕДОВАТЕЛЬНОЕ ОТКРЫТИЕ: только следующее в цепочке
+  const nextId=getNextUnlockablePlantId();
+  if(id!==nextId){
+    SFX.error();
+    toast('🔒 Сначала откройте: '+(nextId?PLANTS[nextId].name:'—'),'');
+    return;
+  }
+  if(state.balance<p.cost){
+    SFX.error();
+    toast('Недостаточно монет','');
+    return;
+  }
   state.balance-=p.cost;
   state.unlockedPlants.push(id);
   state.stats.plantUnlocks=state.unlockedPlants.length-1;
   state.selectedPlant=id;
   SFX.buy();
-  toast('Открыто растение: '+p.name,'gold');
+  toast('🌱 Открыто: '+p.name,'gold');
   updateUI();save();
 }
 // ==================== CHALLENGES TAB ====================
@@ -2912,7 +3070,6 @@ function doPrestige(){
   state.prestige++;
   state.prestigeShards+=Math.floor(gain/2);
   state.runEarnings=0;
-  // Старт с учётом сложности
   state.balance=getDifficulty().start+getCoinSkill('wallet')*500+(state.shop.fastStart?500:0);
   state.unlockedPlots=Math.max(1,state.unlockedPlots);
   state.selectedPlant='common';
@@ -2936,16 +3093,23 @@ function buyPrestigeNode(id){
 // ==================== PLANT PICKER ====================
 function openPlantPicker(){
   const grid=$('pickerGrid');
+  const nextId=getNextUnlockablePlantId();
   let html='';
-  Object.entries(PLANTS).forEach(([id,p])=>{
+  DISPLAY_ORDER.forEach(id=>{
+    const p=PLANTS[id];
+    if(!p)return;
     const unlocked=state.unlockedPlants.includes(id);
     const selected=state.selectedPlant===id;
-    const rarNames={common:'Обычное',uncommon:'Необычное',rare:'Редкое',epic:'Эпическое',legendary:'Легендарное',divine:'Божественное',ny:'Новогоднее'};
-    html+=`<div class="picker-item ${selected?'selected':''} ${unlocked?'':'locked'}" data-pick="${id}">
+    const isNext=id===nextId;
+    let cls='picker-item';
+    if(selected)cls+=' selected';
+    if(!unlocked&&!isNext)cls+=' locked';
+    if(isNext)cls+=' next-unlock';
+    html+=`<div class="${cls}" data-pick="${id}">
       <div class="picker-svg" data-svg="${id}"></div>
       <div class="picker-name">${p.name}</div>
       <div class="picker-mult">×${p.mults[7]}</div>
-      ${unlocked?'':`<div class="picker-mult" style="color:#ff8a80">${fmt(p.cost)}💰</div>`}
+      ${unlocked?'':(isNext?`<div class="picker-mult" style="color:#ffd54f">${fmt(p.cost)}💰</div>`:`<div class="picker-mult" style="color:#ff8a80">🔒</div>`)}
     </div>`;
   });
   grid.innerHTML=html;
@@ -2956,6 +3120,12 @@ function openPlantPicker(){
     item.onclick=()=>{
       const p=PLANTS[id];
       if(!state.unlockedPlants.includes(id)){
+        const nextId2=getNextUnlockablePlantId();
+        if(id!==nextId2){
+          SFX.error();
+          toast('🔒 Сначала откройте: '+(nextId2?PLANTS[nextId2].name:'—'),'');
+          return;
+        }
         if(state.balance>=p.cost){
           if(confirm('Открыть '+p.name+' за '+fmt(p.cost)+'💰?')){
             unlockPlant(id);
@@ -2963,6 +3133,7 @@ function openPlantPicker(){
           }
         }else{
           SFX.error();
+          toast('Недостаточно монет','');
         }
         return;
       }
@@ -3075,6 +3246,7 @@ function bindEvents(){
   });
   $('plantAll').onclick=()=>plantAll();
   $('harvestAll').onclick=()=>harvestAll();
+  $('sellAll').onclick=()=>sellAll();
   $('autoPlantToggle').onclick=()=>{
     if(!getSkill('autoPlant'))return;
     state.autoPlantOn=!state.autoPlantOn;
