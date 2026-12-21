@@ -10,22 +10,35 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%231e3a2b'/%3E%3Ctext x='96' y='140' font-size='120' text-anchor='middle'%3E🌱%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg1:#0a1a10;--bg2:#1e3a2b;--bd:#1f4a33;--bdh:#2e7d52;--gr:#66bb6a;--go:#ffd54f;--god:#ffb300;--rd:#ef9a9a;--tx:#e8f5e9;--txd:#81c784;--txm:#6aa17a;--pu:#ba68c8;--ice:#4fc3f7}
+/* ТЕМЫ */
+body[data-theme="blue"]{--bg1:#0a1a30;--bg2:#1e2b4a;--bd:#1f3a55;--bdh:#2e527d;--gr:#66b3ff;--tx:#e3f2fd;--txd:#81b8e8;--txm:#6a8ea1}
+body[data-theme="pink"]{--bg1:#2a0a1a;--bg2:#4a1e34;--bd:#551f3a;--bdh:#7d2e5a;--gr:#ff80b0;--tx:#fce4ec;--txd:#f8bbd0;--txm:#a17a88}
+body[data-theme="dark"]{--bg1:#000;--bg2:#0a0a0a;--bd:#1a1a1a;--bdh:#2a2a2a;--gr:#4caf50;--tx:#e0e0e0;--txd:#9e9e9e;--txm:#616161}
+body[data-theme="orange"]{--bg1:#2a1508;--bg2:#4a2a15;--bd:#552a10;--bdh:#7d4d1f;--gr:#ffab40;--tx:#fff3e0;--txd:#ffcc80;--txm:#a17a5a}
 *{box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 html,body{margin:0;padding:0;min-height:100vh}
-body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 10%,var(--bg2),var(--bg1) 80%);color:var(--tx);padding:8px;overflow-x:hidden;font-size:14px}
+body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 10%,var(--bg2),var(--bg1) 80%);color:var(--tx);padding:8px;overflow-x:hidden;font-size:14px;transition:background .5s}
 .garland{position:fixed;top:0;left:0;right:0;height:14px;display:flex;justify-content:space-around;z-index:2;pointer-events:none}
 .light{width:6px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c),0 0 16px var(--c);animation:lf 2.5s ease-in-out infinite}
 @keyframes lf{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
 .snow{position:fixed;top:-20px;pointer-events:none;z-index:0;color:#fff;opacity:0;animation:fall linear infinite}
 @keyframes fall{0%{transform:translateY(-5vh);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(105vh) translateX(40px) rotate(720deg);opacity:0}}
-.app{position:relative;z-index:1;background:linear-gradient(160deg,rgba(22,52,34,.96),rgba(12,30,20,.96));border:1px solid var(--bdh);border-radius:18px;padding:12px;width:min(680px,100%);box-shadow:0 20px 50px rgba(0,0,0,.7);max-height:98vh;display:flex;flex-direction:column}
+.app{position:relative;z-index:1;background:linear-gradient(160deg,rgba(22,52,34,.96),rgba(12,30,20,.96));border:1px solid var(--bdh);border-radius:18px;padding:12px;width:min(680px,100%);box-shadow:0 20px 50px rgba(0,0,0,.7);max-height:98vh;display:flex;flex-direction:column;transition:background .5s,border-color .5s}
+body[data-theme="blue"] .app{background:linear-gradient(160deg,rgba(30,43,74,.96),rgba(10,26,48,.96))}
+body[data-theme="pink"] .app{background:linear-gradient(160deg,rgba(74,30,52,.96),rgba(42,10,26,.96))}
+body[data-theme="dark"] .app{background:linear-gradient(160deg,rgba(20,20,20,.98),rgba(0,0,0,.98))}
+body[data-theme="orange"] .app{background:linear-gradient(160deg,rgba(74,42,21,.96),rgba(42,21,8,.96))}
 .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
 h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
 .hbtns{display:flex;gap:5px}
 .ibtn{background:#234c34;border:1px solid var(--bdh);border-radius:7px;padding:5px 8px;font-size:15px;cursor:pointer;color:var(--tx)}
 .ibtn:active{transform:scale(.92)}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:6px}
-.chip{border-radius:8px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;background:linear-gradient(180deg,#234c34,#102a1c);border:1px solid var(--bdh);font-size:9px}
+.chip{border-radius:8px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;background:linear-gradient(180deg,#234c34,#102a1c);border:1px solid var(--bdh);font-size:9px;transition:background .5s}
+body[data-theme="blue"] .chip{background:linear-gradient(180deg,#234c60,#101a2a)}
+body[data-theme="pink"] .chip{background:linear-gradient(180deg,#60234a,#2a101a)}
+body[data-theme="dark"] .chip{background:linear-gradient(180deg,#222,#111)}
+body[data-theme="orange"] .chip{background:linear-gradient(180deg,#603a23,#2a1a10)}
 .chip .v{font-size:11px;color:#c8e6c9;font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:7px}
 .tab{padding:6px 2px;border-radius:7px;border:1px solid var(--bdh);color:var(--txd);font-size:16px;cursor:pointer;background:linear-gradient(180deg,#234c34,#143221);transition:all .3s}
@@ -34,6 +47,10 @@ h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
 .tc.active{display:block}
 .tc::-webkit-scrollbar{width:6px}.tc::-webkit-scrollbar-thumb{background:var(--bdh);border-radius:3px}
 .betbar{display:flex;align-items:center;gap:4px;background:#0e2618;border:1px solid var(--bd);border-radius:9px;padding:5px 6px;margin-bottom:6px;flex-wrap:wrap}
+body[data-theme="blue"] .betbar{background:#0e1e30}
+body[data-theme="pink"] .betbar{background:#2a0e1a}
+body[data-theme="dark"] .betbar{background:#0a0a0a}
+body[data-theme="orange"] .betbar{background:#2a1508}
 .betbar .v{font-size:14px;font-weight:700;color:#c8e6c9;flex:1;text-align:center;font-variant-numeric:tabular-nums;min-width:55px}
 .betbar button{width:40px;padding:5px 0;border-radius:6px;border:1px solid var(--bdh);background:#2f5f40;color:var(--txd);font-weight:700;font-size:10px;cursor:pointer;flex-shrink:0}
 .betbar button.maxbtn{background:linear-gradient(180deg,#ffd76b,#f57c00);color:#fff;border:none;width:46px}
@@ -50,7 +67,11 @@ h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
 .weather{background:linear-gradient(180deg,#b39ddb,#673ab7);display:inline-flex}
 .diff{background:linear-gradient(180deg,#ffab91,#d84315);display:inline-flex}
 .plots-grid{display:flex;flex-direction:column;gap:5px}
-.plot-row{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#1a4029,#0e2418);border:1px solid var(--bd);border-radius:10px;padding:6px 8px;min-height:56px;position:relative}
+.plot-row{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#1a4029,#0e2418);border:1px solid var(--bd);border-radius:10px;padding:6px 8px;min-height:56px;position:relative;transition:background .5s,border-color .5s}
+body[data-theme="blue"] .plot-row{background:linear-gradient(90deg,#1a2c40,#0e1824)}
+body[data-theme="pink"] .plot-row{background:linear-gradient(90deg,#40222f,#240e18)}
+body[data-theme="dark"] .plot-row{background:linear-gradient(90deg,#1a1a1a,#0e0e0e)}
+body[data-theme="orange"] .plot-row{background:linear-gradient(90deg,#40251a,#24120e)}
 .plot-row.active{border-color:var(--gr);box-shadow:0 0 14px rgba(102,187,106,.3)}
 .plot-row.golden{border-color:var(--god);box-shadow:0 0 16px rgba(255,179,0,.4)}
 .plot-row.boss{border-color:#c62828}
@@ -95,6 +116,10 @@ h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
 .pstem{opacity:0;stroke-dasharray:100;stroke-dashoffset:100;transition:opacity .3s,stroke-dashoffset .7s}
 .pstem.shown{opacity:1;stroke-dashoffset:0}
 .card{background:linear-gradient(180deg,#1a4029,#0e2418);border:1px solid var(--bd);border-radius:11px;padding:10px 13px;margin-bottom:7px}
+body[data-theme="blue"] .card{background:linear-gradient(180deg,#1a2c40,#0e1824)}
+body[data-theme="pink"] .card{background:linear-gradient(180deg,#40222f,#240e18)}
+body[data-theme="dark"] .card{background:linear-gradient(180deg,#1a1a1a,#0e0e0e)}
+body[data-theme="orange"] .card{background:linear-gradient(180deg,#40251a,#24120e)}
 .ct{font-weight:700;font-size:12px;color:#c8e6c9;margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .cd{font-size:10px;color:var(--txd);margin-bottom:6px;line-height:1.4}
 .stitle{font-size:11px;color:var(--txd);text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px;font-weight:700}
@@ -150,6 +175,9 @@ h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
 .diff-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:6px}
 .diff-btn{padding:8px;border-radius:8px;border:1px solid var(--bdh);background:#1a3a26;color:var(--txd);font-weight:700;font-size:11px;cursor:pointer;text-align:center}
 .diff-btn.active{background:linear-gradient(180deg,#7ede7e,#2e7d32);color:#fff;border-color:#4caf50}
+.theme-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:6px}
+.theme-btn{padding:8px;border-radius:8px;border:1px solid var(--bdh);background:#1a3a26;color:var(--txd);font-weight:700;font-size:11px;cursor:pointer;text-align:center}
+.theme-btn.active{background:linear-gradient(180deg,#7ede7e,#2e7d32);color:#fff;border-color:#4caf50}
 .test-gift-btn{width:100%;padding:10px;border-radius:9px;border:none;font-weight:800;font-size:12px;cursor:pointer;color:#3e2723;background:linear-gradient(180deg,#ffe082,#ffb300 50%,#f57c00);margin-bottom:9px}
 .reset-btn{width:100%;padding:12px;border-radius:10px;border:none;font-weight:800;font-size:14px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#ff8a80,#c62828 60%,#8e0000);margin-bottom:9px}
 .close-btn{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bdh);font-weight:700;font-size:13px;cursor:pointer;color:var(--txd);background:#1a3a26}
@@ -187,6 +215,9 @@ h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
 <radialGradient id="g-crystal-gold" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff9c4"/><stop offset="50%" stop-color="#ffd54f"/><stop offset="100%" stop-color="#b7950b"/></radialGradient>
 <radialGradient id="g-ny-tree" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#43a047"/><stop offset="100%" stop-color="#0d3d0d"/></radialGradient>
 <radialGradient id="g-star" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#fff9c4"/><stop offset="50%" stop-color="#ffd54f"/><stop offset="100%" stop-color="#ffb300"/></radialGradient>
+<linearGradient id="g-moon" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f3e5f5"/><stop offset="50%" stop-color="#ce93d8"/><stop offset="100%" stop-color="#6a1b9a"/></linearGradient>
+<radialGradient id="g-fire" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#fff9c4"/><stop offset="30%" stop-color="#ffb300"/><stop offset="70%" stop-color="#ff5722"/><stop offset="100%" stop-color="#b71c1c"/></radialGradient>
+<linearGradient id="g-bamboo" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#81c784"/><stop offset="50%" stop-color="#43a047"/><stop offset="100%" stop-color="#1b5e20"/></linearGradient>
 </defs>
 </svg>
 
@@ -291,10 +322,14 @@ h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
       <div class="lbl">Уровень сложности</div>
       <div class="diff-btns" id="diffBtns"></div>
     </div>
+    <div class="settings-row">
+      <div class="lbl">Внешний вид</div>
+      <div class="theme-btns" id="themeBtns"></div>
+    </div>
     <div class="settings-row"><div class="lbl">Подарков открыто</div><div class="val" id="giftCount">0</div></div>
     <div class="settings-row"><div class="lbl">Текущий шанс подарка</div><div class="val" id="giftChanceInfo">15%</div></div>
     <button class="test-gift-btn" id="testGiftBtn">🎁 Тест: открыть подарок</button>
-    <div class="settings-row"><div class="lbl">Версия</div><div class="val">v6.1 · Подарки 15%+ + Дрессировка + Последовательные растения</div></div>
+    <div class="settings-row"><div class="lbl">Версия</div><div class="val">v6.2 · Подарки при продаже + 3 новых растения + Темы</div></div>
     <div class="settings-row"><div class="lbl">Сохранение</div><div class="val" id="saveInfo">—</div></div>
     <div style="font-size:10px;color:var(--txd);text-align:center;margin-bottom:10px">Сброс удалит весь прогресс навсегда</div>
     <button class="reset-btn" id="resetBtn">🗑 Сбросить прогресс</button>
@@ -317,6 +352,15 @@ hard:{name:'Сложно',icon:'😰',coinMult:0.8,seedMult:0.8,wiltMult:1.25,gi
 hardcore:{name:'Хардкор',icon:'💀',coinMult:0.6,seedMult:0.6,wiltMult:1.5,giftMult:0.6,essenceMult:0.6,startBalance:500,desc:'Настоящее испытание!'},
 };
 
+// ==================== ТЕМЫ ====================
+const THEMES={
+default:{name:'Зелёная',icon:'🌿'},
+blue:{name:'Синяя',icon:'🌊'},
+pink:{name:'Розовая',icon:'🌸'},
+dark:{name:'Тёмная',icon:'🌑'},
+orange:{name:'Осенняя',icon:'🍂'},
+};
+
 // ==================== РАСТЕНИЯ ====================
 const PLANTS={
 common:{name:'Обычное',rarity:'common',cost:0,mults:[1,1.25,1.6,2.1,2.8,3.8,5.5,8],wilt:[0.08,0.15,0.23,0.30,0.37,0.44,0.52]},
@@ -325,6 +369,7 @@ sunflower:{name:'Подсолнух',rarity:'common',cost:200,mults:[1,1.28,1.65
 tulip:{name:'Тюльпан',rarity:'common',cost:150,mults:[1,1.27,1.63,2.15,2.85,3.85,5.6,8.3],wilt:[0.07,0.14,0.21,0.28,0.35,0.42,0.49]},
 berry:{name:'Ягодный куст',rarity:'uncommon',cost:400,mults:[1,1.35,1.8,2.5,3.4,4.6,6.5,10],wilt:[0.11,0.18,0.25,0.32,0.39,0.46,0.53]},
 pumpkin:{name:'Тыква',rarity:'uncommon',cost:800,mults:[1,1.4,1.9,2.65,3.6,4.9,6.9,10.5],wilt:[0.12,0.19,0.26,0.33,0.40,0.47,0.54]},
+bamboo:{name:'Бамбук',rarity:'uncommon',cost:1000,mults:[1,1.4,1.95,2.75,3.75,5.1,7.2,10.8],wilt:[0.10,0.17,0.24,0.31,0.38,0.45,0.52]},
 flower:{name:'Цветок',rarity:'rare',cost:1400,mults:[1,1.5,2.0,2.8,3.8,5.5,7.5,12],wilt:[0.16,0.23,0.30,0.37,0.44,0.51,0.58]},
 rose:{name:'Роза',rarity:'rare',cost:1800,mults:[1,1.52,2.05,2.85,3.9,5.65,7.7,12.3],wilt:[0.15,0.22,0.29,0.36,0.43,0.50,0.57]},
 lotus:{name:'Лотос',rarity:'rare',cost:2500,mults:[1,1.55,2.1,2.9,4.0,5.8,8.0,12.5],wilt:[0.17,0.24,0.31,0.38,0.45,0.52,0.59]},
@@ -332,9 +377,11 @@ sakura:{name:'Сакура',rarity:'rare',cost:3500,mults:[1,1.6,2.2,3.05,4.2,6.
 tree:{name:'Древо жизни',rarity:'epic',cost:6000,mults:[1,1.7,2.4,3.4,4.8,7.0,10,15],wilt:[0.22,0.29,0.36,0.43,0.50,0.57,0.64]},
 cactus:{name:'Кактус',rarity:'epic',cost:8000,mults:[1,1.75,2.5,3.5,5.0,7.3,10.5,15.5],wilt:[0.23,0.30,0.37,0.44,0.51,0.58,0.65]},
 xmastree:{name:'🎄 Новогодняя ёлка',rarity:'epic',cost:15000,mults:[1,1.75,2.6,3.8,5.5,8.2,11.5,17],wilt:[0.14,0.20,0.27,0.34,0.41,0.48,0.55]},
+moonflower:{name:'🌙 Лунный цветок',rarity:'epic',cost:20000,mults:[1,1.72,2.48,3.55,5.05,7.55,10.5,15.8],wilt:[0.20,0.27,0.34,0.41,0.48,0.55,0.62]},
 crystal:{name:'Кристальное древо',rarity:'legendary',cost:30000,mults:[1,1.65,2.45,3.55,5.1,7.4,10.8,16],wilt:[0.26,0.33,0.40,0.47,0.54,0.61,0.68]},
 dragon:{name:'Драконье дерево',rarity:'legendary',cost:60000,mults:[1,1.65,2.45,3.55,5.15,7.5,10.9,16.5],wilt:[0.27,0.34,0.41,0.48,0.55,0.62,0.69]},
 starflower:{name:'Звездоцвет',rarity:'divine',cost:120000,mults:[1,1.7,2.5,3.7,5.5,8.2,12,19],wilt:[0.35,0.43,0.51,0.59,0.67,0.74,0.80]},
+phoenix:{name:'🔥 Феникс',rarity:'divine',cost:180000,mults:[1,1.78,2.65,3.9,5.8,8.7,12.8,20.5],wilt:[0.36,0.44,0.52,0.60,0.68,0.75,0.81]},
 celestial:{name:'Небесное древо',rarity:'divine',cost:250000,mults:[1,1.8,2.7,4.0,6.0,9.0,13.5,22],wilt:[0.40,0.48,0.56,0.64,0.72,0.79,0.85]},
 };
 const PLANT_ORDER=Object.keys(PLANTS).sort((a,b)=>PLANTS[a].cost-PLANTS[b].cost);
@@ -516,6 +563,7 @@ function defaultState(){
     season:{current:'spring',nextChange:Date.now()+180000},
     weather:{current:'clear',nextChange:Date.now()+90000},
     difficulty:'normal',
+    theme:'default',
     leaderboard:{bestHarvest:0,maxCombo:0},
     stats:{totalHarvests:0,totalEarned:0,totalWilted:0,giftsOpened:0,crits:0,legendsHarvested:0,harvestedTypes:[],maxCombo:0,mutations:0,bossesBeaten:0},
     soundOn:true,snowOn:true,
@@ -529,11 +577,11 @@ let snowEnabled=true;
 const $=id=>document.getElementById(id);
 
 // ==================== СОХРАНЕНИЕ ====================
-const SAVE_KEY='plantGame_v6_1';
+const SAVE_KEY='plantGame_v6_2';
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){}}
 function load(){
   try{
-    const raw=localStorage.getItem(SAVE_KEY)||localStorage.getItem('plantGame_v6');
+    const raw=localStorage.getItem(SAVE_KEY)||localStorage.getItem('plantGame_v6_1')||localStorage.getItem('plantGame_v6');
     if(!raw)return;
     const p=JSON.parse(raw),def=defaultState();
     state={...def,...p,
@@ -554,6 +602,7 @@ function load(){
         return{...d,...pl,justPlanted:0,boss:pl.boss||null,mutation:pl.mutation||(pl.golden?'rainbow':'none')};
       }):def.plots,
       unlockedPlants:Array.isArray(p.unlockedPlants)&&p.unlockedPlants.length?p.unlockedPlants:['common'],
+      theme:p.theme||'default',
     };
   }catch(e){console.warn('load err',e)}
 }
@@ -780,6 +829,54 @@ function buildPlant(plantId){
     sway.appendChild(p);
     addFruit(sway,70,86,9,'url(#g-fruit-yellow)',5);
     addFruit(sway,30,86,8,'url(#g-fruit-yellow)',6);
+  }else if(plantId==='bamboo'){
+    addStem(sway,'M 50 92 L 50 25','url(#g-bamboo)',9,1);
+    const nodes=el('g',{class:'pelem'});nodes.dataset.minStage=3;
+    for(let y=84;y>30;y-=12){
+      nodes.appendChild(el('line',{x1:44,y1:y,x2:56,y2:y,stroke:'#1b5e20','stroke-width':1.5}));
+    }
+    sway.appendChild(nodes);
+    addLeaf(sway,40,70,9,4,'url(#g-leaf)',4);
+    addLeaf(sway,60,60,9,4,'url(#g-leaf)',4);
+    addLeaf(sway,38,52,8,3.5,'url(#g-leaf)',5);
+    addLeaf(sway,62,42,8,3.5,'url(#g-leaf)',5);
+    addLeaf(sway,46,32,7,3,'url(#g-leaf)',6);
+    addLeaf(sway,54,26,7,3,'url(#g-leaf)',6);
+  }else if(plantId==='moonflower'){
+    addStem(sway,'M 50 92 Q 48 70 50 50','url(#g-stem)',3,1);
+    addLeaf(sway,38,78,8,4,'url(#g-leaf)',2);
+    addLeaf(sway,62,72,8,4,'url(#g-leaf)',2);
+    addLeaf(sway,38,64,7,3.5,'url(#g-leaf)',3);
+    addLeaf(sway,62,58,7,3.5,'url(#g-leaf)',3);
+    // Луна за цветком
+    const moon=el('g',{class:'pelem'});moon.dataset.minStage=5;
+    moon.appendChild(el('circle',{cx:50,cy:32,r:14,fill:'url(#g-moon)',opacity:'0.4'}));
+    moon.appendChild(el('circle',{cx:53,cy:30,r:11,fill:'#1a0d2e'}));
+    sway.appendChild(moon);
+    addFlower(sway,50,44,1.3,'url(#g-flower-pink)','#fff9c4',7,4);
+  }else if(plantId==='phoenix'){
+    addStem(sway,'M 50 92 Q 48 70 50 48','url(#g-stem)',3,1);
+    addLeaf(sway,38,78,8,4,'#ff8a65',2);
+    addLeaf(sway,62,72,8,4,'#ff8a65',2);
+    addLeaf(sway,38,64,7,3.5,'#ff5722',3);
+    addLeaf(sway,62,58,7,3.5,'#ff5722',3);
+    // Огненный цветок
+    const fire=el('g',{class:'pelem'});fire.dataset.minStage=4;
+    for(let i=0;i<9;i++){
+      const a=(i/9)*Math.PI*2;
+      const px=50+Math.cos(a)*8,py=44+Math.sin(a)*8;
+      fire.appendChild(el('ellipse',{cx:px,cy:py,rx:5,ry:7,fill:'url(#g-fire)',transform:`rotate(${i*40} ${px} ${py})`}));
+    }
+    fire.appendChild(el('circle',{cx:50,cy:44,r:5,fill:'#fff9c4'}));
+    sway.appendChild(fire);
+    // Перья вокруг
+    const feathers=el('g',{class:'pelem'});feathers.dataset.minStage=6;
+    for(let i=0;i<6;i++){
+      const a=(i/6)*Math.PI*2;
+      const px=50+Math.cos(a)*18,py=40+Math.sin(a)*14;
+      feathers.appendChild(el('ellipse',{cx:px,cy:py,rx:3,ry:7,fill:'#ff6b35',transform:`rotate(${i*60} ${px} ${py})`}));
+    }
+    sway.appendChild(feathers);
   }else if(plantId==='cactus'){
     addStem(sway,'M 50 92 L 50 50','#388e3c',10,1);
     const a1=el('path',{d:'M 50 70 Q 38 70 38 60',fill:'none',stroke:'#388e3c','stroke-width':7,'stroke-linecap':'round',class:'pelem'});a1.dataset.minStage=3;sway.appendChild(a1);
@@ -1038,7 +1135,6 @@ function harvestPlot(i){
   if(getPrestigeNode('p_boss1'))coins=Math.floor(coins*1.5);
   if(getPrestigeNode('p_boss2'))coins=Math.floor(coins*2);
 
-  // УВЕЛИЧЕНО: 0.22 вместо 0.15
   let seeds=Math.floor(p.bet*mult*0.22*getSeedMult());
   if(seeds<1)seeds=1;
   seeds=Math.floor(seeds*mut.seedMult);
@@ -1086,7 +1182,7 @@ function harvestPlot(i){
   showFloat(coins,isCrit,seeds,essence,shards,stars);
   if(amuletDrop)toast(`🔮 Амулет: ${amuletDrop.name}!`,'gold');
 
-  // ПОДАРОК: с зависимостью от ставки
+  // ПОДАРОК при сборе
   const gc=getGiftChance(p)*diff().giftMult;
   if(Math.random()<gc){
     state.stats.giftsOpened++;
@@ -1096,6 +1192,7 @@ function harvestPlot(i){
   p.planted=false;p.stage=0;p.progress=0;p.wilted=false;p.mutation='none';p.boss=null;
   updateStats();updateCombo();renderPlots();save();checkAchievements();
 }
+// ==================== ПРОДАЖА (ФИКС — теперь с подарками) ====================
 function sellPlot(i){
   const p=state.plots[i];
   if(!p.planted)return;
@@ -1109,8 +1206,14 @@ function sellPlot(i){
   state.runEarnings+=coins;
   state.stats.totalEarned+=coins;
   showFloat(coins,false,seeds);
+  // ПОДАРОК при продаже (как и при сборе)
+  const gc=getGiftChance(p)*diff().giftMult;
+  if(Math.random()<gc){
+    state.stats.giftsOpened++;
+    openGift();
+  }
   p.planted=false;p.stage=0;p.progress=0;p.wilted=false;p.mutation='none';p.boss=null;
-  updateStats();renderPlots();save();
+  updateStats();renderPlots();save();checkAchievements();
 }
 
 // ==================== ПОДАРКИ ====================
@@ -1132,7 +1235,6 @@ function openGift(){
     $('giftEmoji').classList.add('open');
     const baseCoins=Math.floor(50*(1+state.stats.totalEarned/10000));
     const coins=Math.floor(baseCoins*r.coinMult);
-    // УВЕЛИЧЕНО: 40 вместо 30
     const seeds=Math.floor(40*r.seedMult);
     let essence=0;
     if(Math.random()<r.essChance)essence=1+Math.floor(Math.random()*3);
@@ -1579,6 +1681,28 @@ function renderDiffBtns(){
     c.appendChild(b);
   });
 }
+function renderThemeBtns(){
+  const c=$('themeBtns');c.innerHTML='';
+  Object.entries(THEMES).forEach(([id,t])=>{
+    const b=document.createElement('button');
+    b.className='theme-btn'+(state.theme===id?' active':'');
+    b.textContent=`${t.icon} ${t.name}`;
+    b.onclick=()=>{
+      state.theme=id;
+      applyTheme(id);
+      toast(`Тема: ${t.name}`,'gold');
+      renderThemeBtns();save();
+    };
+    c.appendChild(b);
+  });
+}
+function applyTheme(id){
+  if(id==='default'){
+    document.body.removeAttribute('data-theme');
+  }else{
+    document.body.setAttribute('data-theme',id);
+  }
+}
 $('settingsBtn').onclick=()=>{
   try{
     const raw=localStorage.getItem(SAVE_KEY);
@@ -1588,6 +1712,7 @@ $('settingsBtn').onclick=()=>{
   $('giftCount').textContent=state.stats.giftsOpened;
   $('giftChanceInfo').textContent=Math.round(getGiftChance()*100)+'%';
   renderDiffBtns();
+  renderThemeBtns();
   $('settingsModal').classList.add('show');
 };
 $('closeSettings').onclick=()=>$('settingsModal').classList.remove('show');
@@ -1604,9 +1729,10 @@ $('resetBtn').onclick=()=>{
     $('resetBtn').textContent='⚠️ Точно? Нажми ещё раз';
     setTimeout(()=>{resetConfirm=false;$('resetBtn').textContent='🗑 Сбросить прогресс'},3000);
   }else{
-    try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem('plantGame_v6')}catch(e){}
+    try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem('plantGame_v6_1');localStorage.removeItem('plantGame_v6')}catch(e){}
     state=defaultState();combo=0;
-    updateStats();renderPlots();renderSkills();renderDiffBtns();
+    applyTheme('default');
+    updateStats();renderPlots();renderSkills();renderDiffBtns();renderThemeBtns();
     $('settingsModal').classList.remove('show');
     $('resetBtn').textContent='🗑 Сбросить прогресс';
     resetConfirm=false;
@@ -1651,6 +1777,7 @@ function init(){
   renderGarland();
   spawnSnow();
   $('snowBtn').classList.toggle('off',!snowEnabled);
+  if(state.theme&&state.theme!=='default')applyTheme(state.theme);
   updateStats();updateCombo();renderPlots();
   const names={spring:'Весна',summer:'Лето',autumn:'Осень',winter:'Зима',newyear:'🎄 Новый год'};
   const icons={spring:'🌸',summer:'☀️',autumn:'🍂',winter:'❄️',newyear:'🎄'};
@@ -1660,7 +1787,7 @@ function init(){
   lastTick=Date.now();
   setInterval(tick,TICK_MS);
   setInterval(save,5000);
-  toast('🌱 Игра загружена! v6.1','gold');
+  toast('🌱 Игра загружена! v6.2','gold');
 }
 init();
 </script>
