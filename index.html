@@ -2132,6 +2132,8 @@ function harvestPlot(i){
   if(Math.random()<essChance){
     essence=Math.max(1,Math.floor((p.golden||p.boss?2:1)*getEssenceMultiplier()));
   }
+    state.seeds+=seeds;
+  state.essence+=essence;
   if(Math.random()<getChestChance()){
     const rarity=rollChest();
     chestPending=rarity;
