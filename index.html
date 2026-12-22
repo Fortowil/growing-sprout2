@@ -99,6 +99,22 @@ h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
 .pelem.shown{opacity:1;transform:scale(1)}
 .pstem{opacity:0;stroke-dasharray:100;stroke-dashoffset:100;transition:opacity .3s,stroke-dashoffset .7s}
 .pstem.shown{opacity:1;stroke-dashoffset:0}
+/* ===== АНИМАЦИИ РАСТЕНИЙ (как у сундуков) ===== */
+.pglow{transform-box:fill-box;transform-origin:center;animation:pglowPulse 3.2s ease-in-out infinite}
+@keyframes pglowPulse{0%,100%{opacity:.45;transform:scale(.94)}50%{opacity:.95;transform:scale(1.08)}}
+.pbloom{transform-box:fill-box;transform-origin:center;animation:pbloomPulse 3s ease-in-out infinite}
+@keyframes pbloomPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.pflut{transform-box:fill-box;transform-origin:center;animation:pflutAnim 2.8s ease-in-out infinite}
+@keyframes pflutAnim{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.pbob{transform-box:fill-box;transform-origin:center;animation:pbobAnim 2.4s ease-in-out infinite}
+@keyframes pbobAnim{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.6px) scale(1.05)}}
+.ptw{transform-box:fill-box;transform-origin:center;animation:ptwAnim 1.9s ease-in-out infinite}
+@keyframes ptwAnim{0%,100%{opacity:.12;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+.ppetal{transform-box:fill-box;transform-origin:center;animation:ppetalAnim 3.8s linear infinite}
+@keyframes ppetalAnim{0%{transform:translate(0,0) rotate(0);opacity:0}12%{opacity:.95}100%{transform:translate(9px,30px) rotate(200deg);opacity:0}}
+.pflick{transform-box:fill-box;transform-origin:center bottom;animation:pflickAnim 1.6s ease-in-out infinite}
+@keyframes pflickAnim{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.16)}}
+.noanim *{animation:none!important}
 .card{background:linear-gradient(180deg,#1a4029,#0e2418);border:1px solid var(--bd);border-radius:11px;padding:10px 13px;margin-bottom:7px}
 .ct{font-weight:700;font-size:12px;color:#c8e6c9;margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .cd{font-size:10px;color:var(--txd);margin-bottom:6px;line-height:1.4}
@@ -141,6 +157,7 @@ h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
 .mcontent.r-mythic{border-color:#ff4081;background:#4a1540;box-shadow:0 0 50px rgba(255,64,129,.7)}
 @keyframes mpop{0%{transform:scale(.4) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 .memoji{font-size:68px;margin-bottom:8px;display:inline-block;animation:mshake .9s ease-in-out infinite}
+.memoji svg{width:96px;height:96px;display:block;margin:0 auto;filter:drop-shadow(0 0 14px rgba(255,215,80,.5))}
 @keyframes mshake{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 .memoji.open{animation:mopen .7s}
 @keyframes mopen{0%{transform:scale(1)}50%{transform:scale(1.6) rotate(18deg)}100%{transform:scale(1)}}
@@ -172,7 +189,24 @@ h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
 .install-step{background:#0e2618;border:1px solid var(--bd);border-radius:9px;padding:10px 12px;margin-bottom:8px;font-size:12px;color:var(--txd);line-height:1.6}
 .install-step b{color:var(--go)}
 .install-step .num{display:inline-block;background:var(--gr);color:#0a1a10;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-weight:800;margin-right:6px;font-size:11px}
-@media(max-width:520px){.app{padding:9px}h1{font-size:13px}.tab{font-size:14px}.plot-act{min-width:74px;font-size:10px}.plot-svg{width:44px;height:44px}.betbar button{width:34px;font-size:9px}}
+.plant-prev{width:58px;height:58px;min-width:58px;display:flex;align-items:center;justify-content:center}
+.plant-prev svg{width:100%;height:100%;overflow:visible}
+.plant-row{display:flex;align-items:center;gap:9px}
+
+/* ===== ЭФФЕКТЫ ПАДЕНИЯ СУНДУКОВ ===== */
+.chest-drop-layer{position:fixed;inset:0;z-index:2500;pointer-events:none;display:none;align-items:center;justify-content:center;overflow:hidden}
+.chest-drop-layer.show{display:flex}
+.chest-drop{position:relative;width:140px;height:140px;animation:chestFall .95s cubic-bezier(.2,.9,.3,1.15) both}
+.chest-drop svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 22px rgba(255,215,80,.55))}
+@keyframes chestFall{0%{transform:translateY(-90vh) scale(.5) rotate(-25deg);opacity:0}50%{transform:translateY(0) scale(1.18) rotate(5deg);opacity:1}68%{transform:translateY(-18px) scale(.92) rotate(-3deg)}84%{transform:translateY(0) scale(1.06) rotate(2deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+.chest-spark{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);opacity:0;animation:sparkFly .95s ease-out forwards;transform-origin:center}
+@keyframes sparkFly{0%{transform:translate(-50%,-50%) rotate(var(--a)) translateX(0) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(-50%,-50%) rotate(var(--a)) translateX(var(--d)) scale(1.15);opacity:0}}
+.chest-flash{position:absolute;inset:0;opacity:0;animation:flashPulse .8s ease-out forwards}
+@keyframes flashPulse{0%{opacity:0}18%{opacity:.9}100%{opacity:0}}
+.chest-drop-label{position:absolute;left:50%;top:calc(50% + 80px);transform:translateX(-50%);font-weight:800;font-size:13px;letter-spacing:.5px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.95);white-space:nowrap;animation:labelIn .5s ease-out both .45s;opacity:0}
+@keyframes labelIn{0%{opacity:0;transform:translateX(-50%) translateY(8px)}100%{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+@media(max-width:520px){.app{padding:9px}h1{font-size:13px}.tab{font-size:14px}.plot-act{min-width:74px;font-size:10px}.plot-svg{width:44px;height:44px}.betbar button{width:34px;font-size:9px}.chest-drop{width:120px;height:120px}.chest-drop-label{top:calc(50% + 68px)}}
 </style>
 </head>
 <body>
@@ -305,7 +339,7 @@ h1{margin:0;font-size:15px;color:#a5d6a7;flex:1}
     <div class="settings-row"><div class="lbl">Подарков открыто</div><div class="val" id="giftCount">0</div></div>
     <div class="settings-row"><div class="lbl">Текущий шанс подарка</div><div class="val" id="giftChanceInfo">7%</div></div>
     <button class="test-gift-btn" id="testGiftBtn">🎁 Тест: открыть подарок</button>
-    <div class="settings-row"><div class="lbl">Версия</div><div class="val">v6.5 · Полностью офлайн</div></div>
+    <div class="settings-row"><div class="lbl">Версия</div><div class="val">v6.7 · Растения в стиле сундуков</div></div>
     <div class="settings-row"><div class="lbl">Сохранение</div><div class="val" id="saveInfo">—</div></div>
     <div style="font-size:10px;color:var(--txd);text-align:center;margin-bottom:10px">Сброс удалит весь прогресс навсегда</div>
     <button class="reset-btn" id="resetBtn">🗑 Сбросить прогресс</button>
@@ -554,10 +588,13 @@ var lastTick=Date.now();
 var deferredPrompt=null;
 var snowFlakes=[];
 var snowEnabled=true;
+var giftQueue=[];
+var giftBusy=false;
+var _plantUid=0;
 
 function $(id){return document.getElementById(id)}
 
-/* ==================== ХРАНИЛИЩЕ (работает и офлайн) ==================== */
+/* ==================== ХРАНИЛИЩЕ ==================== */
 var SAVE_KEY='plantGame_v6_1';
 var MEM={};
 var storageOk=true;
@@ -753,120 +790,422 @@ function getMutationChance(){
   return Math.min(0.5,c);
 }
 function getBossChance(){return 0.025}
-function getNextPlantId(){
-  for(var i=0;i<PLANT_ORDER.length;i++){
-    if(state.unlockedPlants.indexOf(PLANT_ORDER[i])===-1)return PLANT_ORDER[i];
-  }
-  return null;
-}
 
-/* ==================== SVG ==================== */
+/* ==================== SVG: ОБЩИЕ ХЕЛПЕРЫ (СТИЛЬ СУНДУКОВ) ==================== */
 var NS='http://www.w3.org/2000/svg';
+var OUT='#26160c';              /* тёмная обводка, как у сундуков */
+var GLOW_COLORS={common:'#aed581',uncommon:'#66bb6a',rare:'#4fc3f7',epic:'#ba68c8',legendary:'#ffd54f',divine:'#ff80ab'};
+
 function el(tag,attrs){
   var e=document.createElementNS(NS,tag);
   for(var k in attrs)e.setAttribute(k,attrs[k]);
   return e;
 }
-function addStem(sway,d,color,w,minStage){
-  var s=el('path',{d:d,fill:'none',stroke:color,'stroke-width':w,'stroke-linecap':'round',pathLength:100,'class':'pstem'});
-  s.dataset.minStage=minStage;sway.appendChild(s);return s;
+/* Группа-элемент растения (появляется на определённой стадии) */
+function pgroup(parent,minStage,maxStage){
+  var g=el('g',{'class':'pelem'});
+  g.dataset.minStage=minStage;
+  if(maxStage!==undefined&&maxStage!==null)g.dataset.maxStage=maxStage;
+  parent.appendChild(g);
+  return g;
 }
-function addLeaf(sway,cx,cy,rx,ry,fill,minStage){
-  var g=el('g',{'class':'pelem'});g.dataset.minStage=minStage;
-  g.appendChild(el('ellipse',{cx:cx,cy:cy,rx:rx,ry:ry,fill:fill}));
-  g.appendChild(el('ellipse',{cx:cx-rx*0.3,cy:cy-ry*0.3,rx:rx*0.35,ry:ry*0.3,fill:'rgba(255,255,255,.3)'}));
-  sway.appendChild(g);
-}
-function addFlower(sway,cx,cy,size,color,center,petals,minStage){
-  var g=el('g',{'class':'pelem'});g.dataset.minStage=minStage;
-  for(var i=0;i<petals;i++){
-    var a=(i/petals)*Math.PI*2;
-    var px=cx+Math.cos(a)*size*6,py=cy+Math.sin(a)*size*6;
-    g.appendChild(el('circle',{cx:px,cy:py,r:size*4,fill:color}));
+/* 4-лучевая звезда-искра */
+function starPath(cx,cy,r){
+  var pts=[];
+  for(var i=0;i<8;i++){
+    var a=(Math.PI/4)*i - Math.PI/2;
+    var rr=(i%2===0)?r:r*0.36;
+    pts.push((cx+Math.cos(a)*rr).toFixed(1)+','+(cy+Math.sin(a)*rr).toFixed(1));
   }
-  g.appendChild(el('circle',{cx:cx,cy:cy,r:size*3.5,fill:center}));
-  sway.appendChild(g);
+  return 'M'+pts.join(' L')+' Z';
 }
-function addFruit(sway,cx,cy,r,color,minStage){
-  var g=el('g',{'class':'pelem'});g.dataset.minStage=minStage;
-  g.appendChild(el('circle',{cx:cx,cy:cy,r:r,fill:color}));
-  g.appendChild(el('circle',{cx:cx-r*0.35,cy:cy-r*0.35,r:r*0.4,fill:'rgba(255,255,255,.5)'}));
-  sway.appendChild(g);
+/* Стебель: тёмная обводка + цветной штрих сверху (как контур у сундука) */
+function addStem(sway,d,color,w,minStage){
+  var o=el('path',{d:d,fill:'none',stroke:OUT,'stroke-width':(w+3.2),'stroke-linecap':'round','stroke-linejoin':'round',pathLength:100,'class':'pstem'});
+  o.dataset.minStage=minStage;
+  var s=el('path',{d:d,fill:'none',stroke:color,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:100,'class':'pstem'});
+  s.dataset.minStage=minStage;
+  sway.appendChild(o);sway.appendChild(s);
 }
+/* Лист: обводка + прожилка + блик, лёгкое покачивание */
+function addLeaf(parent,cx,cy,rx,ry,fill,rot,minStage,flutter){
+  var g=pgroup(parent,minStage);
+  var rotG=el('g');
+  rotG.setAttribute('transform','rotate('+(rot||0)+' '+cx+' '+cy+')');
+  var anim=el('g',{'class':flutter?'pflut':''});
+  anim.appendChild(el('ellipse',{cx:cx,cy:cy,rx:rx,ry:ry,fill:fill,stroke:OUT,'stroke-width':1.8}));
+  anim.appendChild(el('path',{d:'M '+(cx-rx*0.78)+' '+cy+' L '+(cx+rx*0.78)+' '+cy,fill:'none',stroke:'rgba(0,0,0,.28)','stroke-width':1.1,'stroke-linecap':'round'}));
+  anim.appendChild(el('ellipse',{cx:cx-rx*0.25,cy:cy-ry*0.35,rx:rx*0.42,ry:ry*0.32,fill:'rgba(255,255,255,.45)'}));
+  rotG.appendChild(anim);
+  g.appendChild(rotG);
+  return g;
+}
+/* Цветок: лепестки-эллипсы с обводкой + сердцевина + блик */
+function addFlower(parent,cx,cy,r,petalFill,centerFill,petals,minStage){
+  var g=pgroup(parent,minStage);
+  var anim=el('g',{'class':'pbloom'});
+  for(var i=0;i<petals;i++){
+    var a=(360/petals)*i;
+    var pg=el('g');
+    pg.setAttribute('transform','rotate('+a+' '+cx+' '+cy+')');
+    pg.appendChild(el('ellipse',{cx:cx,cy:cy-r*1.05,rx:r*0.56,ry:r*1.0,fill:petalFill,stroke:OUT,'stroke-width':1.6}));
+    pg.appendChild(el('ellipse',{cx:cx-r*0.18,cy:cy-r*1.35,rx:r*0.2,ry:r*0.35,fill:'rgba(255,255,255,.4)'}));
+    anim.appendChild(pg);
+  }
+  anim.appendChild(el('circle',{cx:cx,cy:cy,r:r*0.58,fill:centerFill,stroke:OUT,'stroke-width':1.6}));
+  anim.appendChild(el('circle',{cx:cx-r*0.2,cy:cy-r*0.22,r:r*0.2,fill:'rgba(255,255,255,.65)'}));
+  g.appendChild(anim);
+  return g;
+}
+/* Плод / ягода */
+function addFruit(parent,cx,cy,r,fill,minStage){
+  var g=pgroup(parent,minStage);
+  var anim=el('g',{'class':'pbob'});
+  anim.appendChild(el('circle',{cx:cx,cy:cy,r:r,fill:fill,stroke:OUT,'stroke-width':1.8}));
+  anim.appendChild(el('circle',{cx:cx-r*0.32,cy:cy-r*0.34,r:r*0.32,fill:'rgba(255,255,255,.6)'}));
+  g.appendChild(anim);
+  return g;
+}
+/* Искра-звёздочка */
+function addSparkle(parent,cx,cy,size,color,minStage,delay){
+  var g=pgroup(parent,minStage);
+  var anim=el('g',{'class':'ptw'});
+  anim.style.animationDelay=(delay||0)+'s';
+  anim.appendChild(el('path',{d:starPath(cx,cy,size),fill:color}));
+  g.appendChild(anim);
+  return g;
+}
+/* Крона дерева: несколько шаров с обводкой и бликами */
+function addCanopy(sway,minStageBase,blobs,fill){
+  for(var i=0;i<blobs.length;i++){
+    var b=blobs[i];
+    var g=pgroup(sway,minStageBase+i*0.4);
+    var anim=el('g',{'class':'pbloom'});
+    anim.style.animationDelay=(i*0.22)+'s';
+    anim.appendChild(el('circle',{cx:b[0],cy:b[1],r:b[2],fill:fill,stroke:OUT,'stroke-width':2}));
+    anim.appendChild(el('circle',{cx:b[0]-b[2]*0.32,cy:b[1]-b[2]*0.34,r:b[2]*0.34,fill:'rgba(255,255,255,.3)'}));
+    anim.appendChild(el('ellipse',{cx:b[0]+b[2]*0.36,cy:b[1]+b[2]*0.34,rx:b[2]*0.3,ry:b[2]*0.18,fill:'rgba(0,0,0,.14)'}));
+    g.appendChild(anim);
+  }
+}
+/* Падающие лепестки / листья */
+function addPetals(sway,minStage,points,color){
+  for(var i=0;i<points.length;i++){
+    var g=pgroup(sway,minStage);
+    var anim=el('g',{'class':'ppetal'});
+    anim.style.animationDelay=(i*0.65)+'s';
+    anim.appendChild(el('ellipse',{cx:points[i][0],cy:points[i][1],rx:2.7,ry:1.8,fill:color,stroke:'rgba(0,0,0,.18)','stroke-width':0.6,transform:'rotate('+((i*37)%70-35)+' '+points[i][0]+' '+points[i][1]+')'}));
+    g.appendChild(anim);
+  }
+}
+/* Огонёк / свечение */
+function addFlame(parent,cx,cy,size,color,minStage,delay){
+  var g=pgroup(parent,minStage);
+  var anim=el('g',{'class':'pflick'});
+  anim.style.animationDelay=(delay||0)+'s';
+  anim.appendChild(el('path',{d:'M '+cx+' '+(cy-size)+' Q '+(cx+size*0.8)+' '+cy+' '+cx+' '+(cy+size*0.6)+' Q '+(cx-size*0.8)+' '+cy+' '+cx+' '+(cy-size)+' Z',fill:color,stroke:OUT,'stroke-width':1.2}));
+  anim.appendChild(el('path',{d:'M '+cx+' '+(cy-size*0.35)+' Q '+(cx+size*0.4)+' '+cy+' '+cx+' '+(cy+size*0.45)+' Q '+(cx-size*0.4)+' '+cy+' '+cx+' '+(cy-size*0.35)+' Z',fill:'#fff9c4'}));
+  g.appendChild(anim);
+  return g;
+}
+
+/* ==================== SVG РАСТЕНИЙ ==================== */
 function buildPlant(plantId){
+  var pdata=PLANTS[plantId]||PLANTS.common;
   var svg=el('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'xMidYMid meet'});
+  _plantUid++;
+  var gid='pg_'+_plantUid;
+  var glowCol=GLOW_COLORS[pdata.rarity]||'#aed581';
+
+  /* Свечение (как у сундуков) */
+  var defs=el('defs');
+  var rg=el('radialGradient',{id:gid,cx:'50%',cy:'45%',r:'55%'});
+  rg.appendChild(el('stop',{offset:'0%','stop-color':glowCol,'stop-opacity':'0.6'}));
+  rg.appendChild(el('stop',{offset:'100%','stop-color':glowCol,'stop-opacity':'0'}));
+  defs.appendChild(rg);
+  svg.appendChild(defs);
+  svg.appendChild(el('circle',{cx:50,cy:54,r:46,fill:'url(#'+gid+')','class':'pglow'}));
+
   var sway=el('g',{'class':'sway'});
   svg.appendChild(sway);
-  sway.appendChild(el('ellipse',{cx:50,cy:92,rx:22,ry:4.5,fill:'url(#g-soil)'}));
-  if(plantId==='tree'||plantId==='sakura'||plantId==='crystal'||plantId==='dragon'||plantId==='celestial'){
-    var trunkColor=plantId==='crystal'?'url(#g-crystal)':plantId==='dragon'?'#8b0000':plantId==='celestial'?'url(#g-crystal-gold)':'url(#g-trunk)';
-    var canopyColor=plantId==='sakura'?'url(#g-canopy-pink)':plantId==='crystal'?'url(#g-crystal)':plantId==='dragon'?'#c62828':plantId==='celestial'?'url(#g-crystal-gold)':'url(#g-canopy-green)';
-    addStem(sway,'M 50 92 L 50 65',trunkColor,7,1);
-    var b1=el('path',{d:'M 50 65 L 38 55',fill:'none',stroke:trunkColor,'stroke-width':4,'stroke-linecap':'round','class':'pelem'});b1.dataset.minStage=2;sway.appendChild(b1);
-    var b2=el('path',{d:'M 50 65 L 62 55',fill:'none',stroke:trunkColor,'stroke-width':4,'stroke-linecap':'round','class':'pelem'});b2.dataset.minStage=2;sway.appendChild(b2);
-    var cx=[50,36,64,50,32,68],cy=[44,50,50,32,38,38],rr=[16,12,12,11,9,9];
-    for(var i=0;i<6;i++){
-      var c=el('circle',{cx:cx[i],cy:cy[i],r:rr[i],fill:canopyColor,'class':'pelem'});
-      c.dataset.minStage=3+i*0.5;sway.appendChild(c);
+
+  /* Земля */
+  var soil=el('g');
+  soil.appendChild(el('ellipse',{cx:50,cy:93,rx:25,ry:6,fill:'url(#g-soil)',stroke:OUT,'stroke-width':2}));
+  soil.appendChild(el('ellipse',{cx:43,cy:91,rx:8,ry:1.8,fill:'rgba(255,255,255,.13)'}));
+  sway.appendChild(soil);
+
+  switch(plantId){
+    case 'clover':{
+      addStem(sway,'M 50 92 Q 48 76 50 62','url(#g-stem)',3,1);
+      var lp=[[37,56],[63,56],[50,44]];
+      for(var i=0;i<3;i++){
+        var g=pgroup(sway,3);
+        var an=el('g',{'class':'pbloom'});
+        an.style.animationDelay=(i*0.3)+'s';
+        an.appendChild(el('circle',{cx:lp[i][0],cy:lp[i][1],r:10,fill:'url(#g-leaf)',stroke:OUT,'stroke-width':2}));
+        an.appendChild(el('circle',{cx:lp[i][0]-3,cy:lp[i][1]-3.2,r:3.4,fill:'rgba(255,255,255,.36)'}));
+        an.appendChild(el('path',{d:'M '+lp[i][0]+' '+lp[i][1]+' l 0 6',stroke:'rgba(0,0,0,.25)','stroke-width':1.2,'stroke-linecap':'round',fill:'none'}));
+        g.appendChild(an);
+      }
+      addFlower(sway,50,60,3.4,'url(#g-flower-pink)','#fff59d',5,5);
+      break;
     }
-  }else if(plantId==='common'||plantId==='sunflower'||plantId==='flower'||plantId==='rose'||plantId==='tulip'||plantId==='clover'||plantId==='starflower'){
-    var size=plantId==='sunflower'?1.7:1.4;
-    var petals=plantId==='sunflower'?12:plantId==='clover'?4:6;
-    var flowerColor=plantId==='sunflower'?'url(#g-flower-yellow)':plantId==='tulip'?'url(#g-flower-pink)':'url(#g-flower-red)';
-    var centerColor=plantId==='sunflower'?'#8b4513':'#ffa502';
-    addStem(sway,'M 50 92 Q 48 70 50 48','url(#g-stem)',3,1);
-    addLeaf(sway,38,78,8,4,'url(#g-leaf)',2);
-    addLeaf(sway,62,72,8,4,'url(#g-leaf)',2);
-    addLeaf(sway,38,64,7,3.5,'url(#g-leaf)',3);
-    addLeaf(sway,62,58,7,3.5,'url(#g-leaf)',3);
-    addFlower(sway,50,44,size,flowerColor,centerColor,petals,4);
-    addFruit(sway,50,36,4,'url(#g-fruit-red)',6);
-  }else if(plantId==='berry'){
-    addStem(sway,'M 50 92 Q 48 70 50 48','url(#g-stem)',3,1);
-    addLeaf(sway,38,78,8,4,'url(#g-leaf)',2);
-    addLeaf(sway,62,72,8,4,'url(#g-leaf)',2);
-    addFlower(sway,50,44,0.7,'url(#g-flower-pink)','#ffe0f0',4,4);
-    addFruit(sway,50,36,5,'url(#g-fruit-red)',6);
-    addFruit(sway,62,42,4,'#8e44ad',6);
-    addFruit(sway,38,42,4,'url(#g-fruit-red)',6);
-  }else if(plantId==='pumpkin'){
-    addStem(sway,'M 50 92 Q 42 80 50 68','url(#g-stem)',3,1);
-    addLeaf(sway,64,80,9,5,'url(#g-leaf)',2);
-    addLeaf(sway,36,84,9,5,'url(#g-leaf)',2);
-    var p=el('g',{'class':'pelem'});p.dataset.minStage=4;
-    p.appendChild(el('ellipse',{cx:50,cy:80,rx:20,ry:15,fill:'url(#g-fruit-yellow)'}));
-    p.appendChild(el('ellipse',{cx:46,cy:74,rx:5,ry:4,fill:'rgba(255,255,255,.35)'}));
-    p.appendChild(el('path',{d:'M 50 65 L 50 60',stroke:'#27ae60','stroke-width':2.5,'stroke-linecap':'round',fill:'none'}));
-    sway.appendChild(p);
-    addFruit(sway,70,86,9,'url(#g-fruit-yellow)',5);
-    addFruit(sway,30,86,8,'url(#g-fruit-yellow)',6);
-  }else if(plantId==='cactus'){
-    addStem(sway,'M 50 92 L 50 50','#388e3c',10,1);
-    var a1=el('path',{d:'M 50 70 Q 38 70 38 60',fill:'none',stroke:'#388e3c','stroke-width':7,'stroke-linecap':'round','class':'pelem'});a1.dataset.minStage=3;sway.appendChild(a1);
-    var a2=el('path',{d:'M 50 60 Q 62 60 62 50',fill:'none',stroke:'#388e3c','stroke-width':7,'stroke-linecap':'round','class':'pelem'});a2.dataset.minStage=4;sway.appendChild(a2);
-    addFlower(sway,50,46,1.0,'url(#g-flower-pink)','#fff59d',6,5);
-  }else if(plantId==='xmastree'){
-    addStem(sway,'M 50 92 L 50 75','url(#g-trunk)',5,1);
-    for(var j=0;j<4;j++){
-      var g=el('g',{'class':'pelem'});g.dataset.minStage=2+j;
-      var y=75-j*14,w=18+j*2;
-      g.appendChild(el('polygon',{points:'50,'+(y-18)+' '+(50-w)+','+(y+6)+' '+(50+w)+','+(y+6),fill:'url(#g-ny-tree)'}));
-      sway.appendChild(g);
+    case 'sunflower':{
+      addStem(sway,'M 50 92 Q 47 74 50 58','url(#g-stem)',4.5,1);
+      addLeaf(sway,35,80,11,5.5,'url(#g-leaf)',-25,2,true);
+      addLeaf(sway,65,74,11,5.5,'url(#g-leaf)',25,2,true);
+      addLeaf(sway,38,64,9,4.5,'url(#g-leaf)',-20,3,true);
+      addLeaf(sway,62,58,9,4.5,'url(#g-leaf)',20,3,true);
+      addFlower(sway,50,44,9,'url(#g-flower-yellow)','#6d4c41',12,4);
+      addSparkle(sway,50,44,3.2,'#fff9c4',6,0);
+      break;
     }
-    var star=el('g',{'class':'pelem'});star.dataset.minStage=6;
-    star.appendChild(el('polygon',{points:'50,8 53,16 62,16 55,21 58,29 50,24 42,29 45,21 38,16 47,16',fill:'url(#g-star)'}));
-    sway.appendChild(star);
-  }else{
-    addStem(sway,'M 50 92 Q 48 70 50 48','url(#g-stem)',3,1);
-    addLeaf(sway,38,78,8,4,'url(#g-leaf)',2);
-    addLeaf(sway,62,72,8,4,'url(#g-leaf)',2);
-    addFlower(sway,50,44,1.4,'url(#g-flower-pink)','#f1c40f',6,4);
+    case 'tulip':{
+      addStem(sway,'M 50 92 Q 48 76 50 60','url(#g-stem)',3.5,1);
+      addLeaf(sway,37,80,10,4,'url(#g-leaf)',-58,2,true);
+      addLeaf(sway,63,78,10,4,'url(#g-leaf)',58,2,true);
+      var tb=pgroup(sway,3);
+      var tbA=el('g',{'class':'pbloom'});
+      tbA.appendChild(el('path',{d:'M 50 32 Q 63 48 63 58 Q 63 67 50 67 Q 37 67 37 58 Q 37 48 50 32 Z',fill:'url(#g-flower-pink)',stroke:OUT,'stroke-width':2,'stroke-linejoin':'round'}));
+      tbA.appendChild(el('path',{d:'M 50 35 Q 50 52 50 64',fill:'none',stroke:'rgba(0,0,0,.28)','stroke-width':1.4}));
+      tbA.appendChild(el('path',{d:'M 43 50 Q 44 58 47 63',fill:'none',stroke:'rgba(0,0,0,.18)','stroke-width':1.1}));
+      tbA.appendChild(el('path',{d:'M 57 50 Q 56 58 53 63',fill:'none',stroke:'rgba(0,0,0,.18)','stroke-width':1.1}));
+      tbA.appendChild(el('ellipse',{cx:44.5,cy:50,rx:2.4,ry:5,fill:'rgba(255,255,255,.38)',transform:'rotate(-15 44.5 50)'}));
+      tb.appendChild(tbA);
+      break;
+    }
+    case 'berry':{
+      addStem(sway,'M 50 92 Q 48 78 50 66','url(#g-stem)',3.5,1);
+      var blobs=[[50,66,15],[37,74,12],[63,74,12]];
+      for(var b=0;b<blobs.length;b++){
+        var bg=pgroup(sway,2+b*0.3);
+        var bA=el('g',{'class':'pbloom'});
+        bA.style.animationDelay=(b*0.25)+'s';
+        bA.appendChild(el('circle',{cx:blobs[b][0],cy:blobs[b][1],r:blobs[b][2],fill:'url(#g-leaf)',stroke:OUT,'stroke-width':2}));
+        bA.appendChild(el('circle',{cx:blobs[b][0]-blobs[b][2]*0.3,cy:blobs[b][1]-blobs[b][2]*0.32,r:blobs[b][2]*0.32,fill:'rgba(255,255,255,.3)'}));
+        bg.appendChild(bA);
+      }
+      addFruit(sway,41,59,5,'url(#g-fruit-red)',4);
+      addFruit(sway,59,63,5,'#8e44ad',4);
+      addFruit(sway,50,50,5,'url(#g-fruit-red)',5);
+      addFruit(sway,66,76,4.5,'url(#g-fruit-red)',5);
+      addFruit(sway,34,78,4.5,'#8e44ad',6);
+      break;
+    }
+    case 'pumpkin':{
+      addStem(sway,'M 50 92 Q 47 84 50 76','url(#g-stem)',3.5,1);
+      addLeaf(sway,69,83,11,5.5,'url(#g-leaf)',22,2,true);
+      addLeaf(sway,31,85,11,5.5,'url(#g-leaf)',-22,2,true);
+      var pG=pgroup(sway,3);
+      var pA=el('g',{'class':'pbloom'});
+      pA.appendChild(el('ellipse',{cx:50,cy:80,rx:22,ry:15,fill:'url(#g-fruit-yellow)',stroke:OUT,'stroke-width':2.2}));
+      pA.appendChild(el('path',{d:'M 50 65 Q 43 80 50 95',fill:'none',stroke:'rgba(0,0,0,.22)','stroke-width':1.8}));
+      pA.appendChild(el('path',{d:'M 50 65 Q 57 80 50 95',fill:'none',stroke:'rgba(0,0,0,.22)','stroke-width':1.8}));
+      pA.appendChild(el('ellipse',{cx:41,cy:74,rx:5,ry:3,fill:'rgba(255,255,255,.38)'}));
+      pA.appendChild(el('path',{d:'M 50 65 L 50 58',stroke:'#2e7d32','stroke-width':3.2,'stroke-linecap':'round',fill:'none'}));
+      pG.appendChild(pA);
+      break;
+    }
+    case 'flower':{
+      addStem(sway,'M 50 92 Q 48 76 50 58','url(#g-stem)',3.5,1);
+      addLeaf(sway,37,78,10,4.5,'url(#g-leaf)',-25,2,true);
+      addLeaf(sway,63,72,10,4.5,'url(#g-leaf)',25,2,true);
+      addLeaf(sway,38,62,8,4,'url(#g-leaf)',-20,3,true);
+      addFlower(sway,50,48,7,'url(#g-flower-pink)','#ffd54f',6,4);
+      addSparkle(sway,66,40,2.4,'#fff9c4',6,0.4);
+      break;
+    }
+    case 'rose':{
+      addStem(sway,'M 50 92 Q 48 76 50 58','url(#g-stem)',3.5,1);
+      /* шипы */
+      var th=[[44,74,-1],[56,66,1]];
+      for(var t=0;t<th.length;t++){
+        var tg=pgroup(sway,2);
+        var tA=el('g',{'class':'pflut'});
+        tA.appendChild(el('path',{d:'M '+th[t][0]+' '+th[t][1]+' l '+(6*th[t][2])+' -4 l 0 6 Z',fill:'#2e7d32',stroke:OUT,'stroke-width':1.2,'stroke-linejoin':'round'}));
+        tg.appendChild(tA);
+      }
+      addLeaf(sway,36,80,10,4,'url(#g-leaf)',-30,2,true);
+      addLeaf(sway,64,74,10,4,'url(#g-leaf)',30,2,true);
+      var rG=pgroup(sway,4);
+      var rA=el('g',{'class':'pbloom'});
+      rA.appendChild(el('circle',{cx:50,cy:48,r:13.5,fill:'url(#g-flower-red)',stroke:OUT,'stroke-width':2}));
+      rA.appendChild(el('circle',{cx:50,cy:48,r:9.5,fill:'#e53935',stroke:'rgba(0,0,0,.28)','stroke-width':1.3}));
+      rA.appendChild(el('circle',{cx:50,cy:48,r:5.8,fill:'#ff6b6b',stroke:'rgba(0,0,0,.28)','stroke-width':1.1}));
+      rA.appendChild(el('circle',{cx:50,cy:48,r:2.4,fill:'#ffcdd2'}));
+      rA.appendChild(el('ellipse',{cx:44.5,cy:42.5,rx:3.2,ry:2,fill:'rgba(255,255,255,.45)'}));
+      rG.appendChild(rA);
+      break;
+    }
+    case 'lotus':{
+      var pad=pgroup(sway,1);
+      var padA=el('g',{'class':'pbloom'});
+      padA.appendChild(el('ellipse',{cx:50,cy:88,rx:26,ry:7,fill:'#2e7d32',stroke:OUT,'stroke-width':2}));
+      padA.appendChild(el('ellipse',{cx:43,cy:86,rx:8,ry:1.8,fill:'rgba(255,255,255,.2)'}));
+      padA.appendChild(el('path',{d:'M 50 88 L 62 84',stroke:'rgba(0,0,0,.25)','stroke-width':1.2,fill:'none'}));
+      pad.appendChild(padA);
+      addStem(sway,'M 50 88 L 50 70','url(#g-stem)',3.5,2);
+      var lG=pgroup(sway,3);
+      var lA=el('g',{'class':'pbloom'});
+      for(var li=0;li<5;li++){
+        var ang=-60+li*30;
+        var lpg=el('g');
+        lpg.setAttribute('transform','rotate('+ang+' 50 66)');
+        lpg.appendChild(el('ellipse',{cx:50,cy:53,rx:4.6,ry:12,fill:'url(#g-flower-pink)',stroke:OUT,'stroke-width':1.8}));
+        lpg.appendChild(el('ellipse',{cx:48.2,cy:50,rx:1.4,ry:4,fill:'rgba(255,255,255,.45)'}));
+        lA.appendChild(lpg);
+      }
+      lA.appendChild(el('circle',{cx:50,cy:64,r:4,fill:'#ffd54f',stroke:OUT,'stroke-width':1.5}));
+      lG.appendChild(lA);
+      addSparkle(sway,72,50,2.4,'#fff9c4',6,0.5);
+      break;
+    }
+    case 'sakura':{
+      addStem(sway,'M 50 92 L 50 68','url(#g-trunk)',7,1);
+      addStem(sway,'M 50 70 L 37 60','url(#g-trunk)',3.5,2);
+      addStem(sway,'M 50 70 L 63 60','url(#g-trunk)',3.5,2);
+      addCanopy(sway,3,[[50,44,16],[36,52,12],[64,52,12],[50,31,11],[33,40,9],[67,40,9]],'url(#g-canopy-pink)');
+      addPetals(sway,6,[[38,48],[62,50],[50,36],[44,58],[58,58]],'#ffb0c8');
+      break;
+    }
+    case 'tree':{
+      addStem(sway,'M 50 92 L 50 68','url(#g-trunk)',7,1);
+      addStem(sway,'M 50 70 L 37 60','url(#g-trunk)',3.5,2);
+      addStem(sway,'M 50 70 L 63 60','url(#g-trunk)',3.5,2);
+      addCanopy(sway,3,[[50,44,17],[36,52,13],[64,52,13],[50,31,12],[33,40,10],[67,40,10]],'url(#g-canopy-green)');
+      addSparkle(sway,50,28,3,'#e8f5e9',6,0);
+      addSparkle(sway,72,46,2.4,'#e8f5e9',6,0.6);
+      break;
+    }
+    case 'cactus':{
+      addStem(sway,'M 50 92 L 50 52','#388e3c',10,1);
+      addStem(sway,'M 50 72 Q 37 72 37 61','#388e3c',7,3);
+      addStem(sway,'M 50 62 Q 63 62 63 51','#388e3c',7,4);
+      /* рёбра */
+      var rib=pgroup(sway,3);
+      rib.appendChild(el('path',{d:'M 46 88 L 46 58',stroke:'rgba(0,0,0,.22)','stroke-width':1.4,fill:'none'}));
+      rib.appendChild(el('path',{d:'M 54 88 L 54 58',stroke:'rgba(0,0,0,.22)','stroke-width':1.4,fill:'none'}));
+      /* иголки */
+      var sp=pgroup(sway,4);
+      var spA=el('g',{'class':'pflut'});
+      var spd=[[34,82,1],[66,78,-1],[34,66,1],[66,62,-1],[34,50,1]];
+      for(var si=0;si<spd.length;si++){
+        spA.appendChild(el('path',{d:'M '+spd[si][0]+' '+spd[si][1]+' l '+(4*spd[si][2])+' -3',stroke:'#c8e6c9','stroke-width':1.4,'stroke-linecap':'round',fill:'none'}));
+      }
+      sp.appendChild(spA);
+      addFlower(sway,50,48,5.5,'url(#g-flower-pink)','#fff59d',6,5);
+      break;
+    }
+    case 'xmastree':{
+      addStem(sway,'M 50 92 L 50 78','url(#g-trunk)',5,1);
+      for(var ti=0;ti<4;ti++){
+        var ty=78-ti*14, tw=16+ti*4;
+        var tg2=pgroup(sway,2+ti*0.6);
+        var tA2=el('g',{'class':'pbloom'});
+        tA2.style.animationDelay=(ti*0.2)+'s';
+        tA2.appendChild(el('polygon',{points:'50,'+(ty-20)+' '+(50-tw)+','+(ty+6)+' '+(50+tw)+','+(ty+6),fill:'url(#g-ny-tree)',stroke:OUT,'stroke-width':2,'stroke-linejoin':'round'}));
+        tA2.appendChild(el('polygon',{points:'50,'+(ty-16)+' '+(50-tw*0.55)+','+(ty+2)+' '+(50-tw*0.15)+','+(ty+2),fill:'rgba(255,255,255,.16)'}));
+        tg2.appendChild(tA2);
+      }
+      /* игрушки */
+      var toys=[[42,70,'#ff5252'],[58,68,'#ffd54f'],[46,56,'#4fc3f7'],[56,52,'#ff80ab'],[50,40,'#ffd54f']];
+      for(var oi=0;oi<toys.length;oi++){
+        var og=pgroup(sway,4+oi*0.2);
+        var oA=el('g',{'class':'pbob'});
+        oA.style.animationDelay=(oi*0.3)+'s';
+        oA.appendChild(el('circle',{cx:toys[oi][0],cy:toys[oi][1],r:3.2,fill:toys[oi][2],stroke:OUT,'stroke-width':1.3}));
+        oA.appendChild(el('circle',{cx:toys[oi][0]-1,cy:toys[oi][1]-1.1,r:1.1,fill:'rgba(255,255,255,.75)'}));
+        og.appendChild(oA);
+      }
+      var sg2=pgroup(sway,6);
+      var sgA=el('g',{'class':'ptw'});
+      sgA.appendChild(el('path',{d:starPath(50,14,7),fill:'url(#g-star)',stroke:OUT,'stroke-width':1.2}));
+      sg2.appendChild(sgA);
+      break;
+    }
+    case 'crystal':{
+      addStem(sway,'M 50 92 L 50 70','url(#g-crystal)',6,1);
+      addStem(sway,'M 50 72 L 38 62','url(#g-crystal)',3,2);
+      addStem(sway,'M 50 72 L 62 62','url(#g-crystal)',3,2);
+      /* кристаллы-крона */
+      var cr=[[50,44,10,'url(#g-crystal)'],[38,54,8,'url(#g-crystal)'],[62,54,8,'url(#g-crystal)'],[50,30,8,'url(#g-crystal)'],[32,42,6,'url(#g-crystal)'],[68,42,6,'url(#g-crystal)']];
+      for(var ci=0;ci<cr.length;ci++){
+        var cg=pgroup(sway,3+ci*0.35);
+        var cA=el('g',{'class':'pbloom'});
+        cA.style.animationDelay=(ci*0.2)+'s';
+        var cxx=cr[ci][0],cyy=cr[ci][1],cR=cr[ci][2];
+        cA.appendChild(el('polygon',{points:cxx+','+(cyy-cR)+' '+(cxx+cR*0.75)+','+cyy+' '+cxx+','+(cyy+cR)+' '+(cxx-cR*0.75)+','+cyy,fill:cr[ci][3],stroke:OUT,'stroke-width':1.8,'stroke-linejoin':'round'}));
+        cA.appendChild(el('polygon',{points:cxx+','+(cyy-cR)+' '+(cxx+cR*0.2)+','+cyy+' '+(cxx-cR*0.2)+','+cyy,fill:'rgba(255,255,255,.35)'}));
+        cg.appendChild(cA);
+      }
+      addSparkle(sway,72,34,3,'#e1bee7',6,0);
+      addSparkle(sway,28,36,2.4,'#e1bee7',6,0.7);
+      break;
+    }
+    case 'dragon':{
+      addStem(sway,'M 50 92 L 50 66','#5d1010',7,1);
+      addStem(sway,'M 50 68 L 36 58','#5d1010',3.5,2);
+      addStem(sway,'M 50 68 L 64 58','#5d1010',3.5,2);
+      addCanopy(sway,3,[[50,42,17],[35,52,12],[65,52,12],[50,29,11],[32,39,9],[68,39,9]],'#c62828');
+      /* огоньки */
+      addFlame(sway,38,40,5,'#ff9800',6,0);
+      addFlame(sway,62,42,4.5,'#ff5722',6,0.5);
+      addFlame(sway,50,26,4,'#ffc107',6,0.9);
+      addSparkle(sway,72,48,2.6,'#ffcc80',6,0.3);
+      break;
+    }
+    case 'starflower':{
+      addStem(sway,'M 50 92 Q 48 76 50 60','url(#g-stem)',3.5,1);
+      addLeaf(sway,37,78,10,4.5,'url(#g-leaf)',-25,2,true);
+      addLeaf(sway,63,72,10,4.5,'url(#g-leaf)',25,2,true);
+      var sfG=pgroup(sway,4);
+      var sfA=el('g',{'class':'pbloom'});
+      sfA.appendChild(el('path',{d:starPath(50,46,16),fill:'url(#g-star)',stroke:OUT,'stroke-width':2,'stroke-linejoin':'round'}));
+      sfA.appendChild(el('path',{d:starPath(50,46,8),fill:'#fffde7',stroke:'rgba(0,0,0,.2)','stroke-width':1}));
+      sfA.appendChild(el('circle',{cx:50,cy:46,r:3.2,fill:'#ffb300',stroke:OUT,'stroke-width':1.2}));
+      sfG.appendChild(sfA);
+      addSparkle(sway,70,38,3,'#fff59d',5,0);
+      addSparkle(sway,30,40,2.6,'#fff59d',5,0.5);
+      addSparkle(sway,66,56,2.2,'#fff59d',6,0.9);
+      break;
+    }
+    case 'celestial':{
+      addStem(sway,'M 50 92 L 50 68','url(#g-crystal-gold)',7,1);
+      addStem(sway,'M 50 70 L 36 60','url(#g-crystal-gold)',3.5,2);
+      addStem(sway,'M 50 70 L 64 60','url(#g-crystal-gold)',3.5,2);
+      addCanopy(sway,3,[[50,42,17],[35,52,13],[65,52,13],[50,28,12],[31,39,9],[69,39,9]],'url(#g-crystal-gold)');
+      /* звёзды */
+      var st=[[44,34,3.4],[58,38,3],[50,22,3.8],[36,48,2.6],[64,48,2.6],[50,48,2.4]];
+      for(var sti=0;sti<st.length;sti++){
+        var stg=pgroup(sway,5+sti*0.15);
+        var stA=el('g',{'class':'ptw'});
+        stA.style.animationDelay=(sti*0.35)+'s';
+        stA.appendChild(el('path',{d:starPath(st[sti][0],st[sti][1],st[sti][2]),fill:'#fffde7',stroke:'rgba(180,140,0,.5)','stroke-width':0.6}));
+        stg.appendChild(stA);
+      }
+      break;
+    }
+    default:{ /* common */
+      addStem(sway,'M 50 92 Q 48 76 50 56','url(#g-stem)',3.5,1);
+      addLeaf(sway,38,80,9.5,4.6,'url(#g-leaf)',-25,2,true);
+      addLeaf(sway,62,74,9.5,4.6,'url(#g-leaf)',25,2,true);
+      addLeaf(sway,39,64,8,4,'url(#g-leaf)',-20,3,true);
+      addLeaf(sway,61,58,8,4,'url(#g-leaf)',20,3,true);
+      addFlower(sway,50,46,6.5,'url(#g-flower-red)','#ffb300',6,4);
+      addSparkle(sway,68,40,2.2,'#fff9c4',6,0.4);
+      break;
+    }
   }
-  var seed=el('g',{'class':'pelem'});
-  seed.dataset.minStage=0;seed.dataset.maxStage=0;
-  seed.appendChild(el('ellipse',{cx:50,cy:88,rx:8,ry:5,fill:'url(#g-seed)'}));
-  seed.appendChild(el('path',{d:'M 50 83 Q 48 77 55 75',fill:'none',stroke:'#66bb6a','stroke-width':3,'stroke-linecap':'round'}));
-  sway.appendChild(seed);
+
+  /* Стадия 0 — семечко */
+  var seedG=pgroup(sway,0,0);
+  var sg=el('g',{'class':'pbob'});
+  sg.appendChild(el('ellipse',{cx:50,cy:88,rx:8,ry:5,fill:'url(#g-seed)',stroke:OUT,'stroke-width':1.8}));
+  sg.appendChild(el('ellipse',{cx:47.5,cy:86.5,rx:3,ry:1.7,fill:'rgba(255,255,255,.42)'}));
+  sg.appendChild(el('path',{d:'M 50 83 Q 48 77 55 75',fill:'none',stroke:'#66bb6a','stroke-width':2.6,'stroke-linecap':'round'}));
+  seedG.appendChild(sg);
+
   return svg;
 }
 function setStage(svg,stage){
@@ -877,6 +1216,113 @@ function setStage(svg,stage){
     var max=e.dataset.maxStage?+e.dataset.maxStage:99;
     if(stage>=min&&stage<=max)e.classList.add('shown');
     else e.classList.remove('shown');
+  }
+}
+
+/* ==================== SVG СУНДУКОВ ==================== */
+var CHEST_STYLES={
+  common:{body:'#7a5540',lid:'#5d4037',band:'#c8a06a',trim:'#e0b878',glow:'rgba(200,160,120,0.55)',stroke:'#3e2723',gem:null},
+  rare:{body:'#1565c0',lid:'#0d47a1',band:'#4fc3f7',trim:'#bbdefb',glow:'rgba(79,195,247,0.75)',stroke:'#0a2a5c',gem:'#bbdefb'},
+  epic:{body:'#6a1b9a',lid:'#4a148c',band:'#e040fb',trim:'#ffd54f',glow:'rgba(224,64,251,0.90)',stroke:'#2e0a4a',gem:'#ff4081'},
+  legendary:{body:'#b71c1c',lid:'#7f0000',band:'#ffd54f',trim:'#fff59d',glow:'rgba(255,213,79,0.95)',stroke:'#4a0a0a',gem:'#ffd54f'},
+  mythic:{body:'#ad1457',lid:'#6a1b9a',band:'#ff80ab',trim:'#ffffff',glow:'rgba(255,64,129,0.95)',stroke:'#3a0a2a',gem:'#7b1fa2'}
+};
+var _chestId=0;
+function chestSVG(rarity){
+  _chestId++;
+  var c=CHEST_STYLES[rarity]||CHEST_STYLES.common;
+  var id='cg_'+rarity+'_'+_chestId;
+  var s='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">';
+  s+='<defs><radialGradient id="'+id+'" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="'+c.glow+'"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></radialGradient></defs>';
+  s+='<circle cx="50" cy="52" r="48" fill="url(#'+id+')"/>';
+  s+='<path d="M17 48 Q17 26 33 23 L67 23 Q83 26 83 48 Z" fill="'+c.lid+'" stroke="'+c.stroke+'" stroke-width="2.5" stroke-linejoin="round"/>';
+  s+='<rect x="30" y="23" width="7" height="25" fill="'+c.band+'" opacity="0.75"/>';
+  s+='<rect x="63" y="23" width="7" height="25" fill="'+c.band+'" opacity="0.75"/>';
+  s+='<rect x="17" y="48" width="66" height="34" rx="6" fill="'+c.body+'" stroke="'+c.stroke+'" stroke-width="2.5"/>';
+  s+='<rect x="30" y="48" width="7" height="34" fill="'+c.band+'" opacity="0.75"/>';
+  s+='<rect x="63" y="48" width="7" height="34" fill="'+c.band+'" opacity="0.75"/>';
+  s+='<rect x="17" y="46" width="66" height="5" fill="'+c.band+'"/>';
+  s+='<circle cx="50" cy="60" r="7.5" fill="'+c.trim+'" stroke="'+c.stroke+'" stroke-width="2"/>';
+  s+='<path d="M50 56 L50 62" stroke="'+c.stroke+'" stroke-width="2.5" stroke-linecap="round"/>';
+  s+='<circle cx="50" cy="63.5" r="1.8" fill="'+c.stroke+'"/>';
+  if(c.gem){
+    s+='<circle cx="50" cy="33" r="5" fill="'+c.gem+'" stroke="'+c.stroke+'" stroke-width="1.5"/>';
+    s+='<circle cx="48.3" cy="31.3" r="1.7" fill="rgba(255,255,255,0.9)"/>';
+    if(rarity==='epic'){
+      s+='<circle cx="24" cy="60" r="3.2" fill="'+c.gem+'"/><circle cx="76" cy="60" r="3.2" fill="'+c.gem+'"/>';
+      s+='<circle cx="24" cy="72" r="3.2" fill="'+c.gem+'"/><circle cx="76" cy="72" r="3.2" fill="'+c.gem+'"/>';
+      s+='<circle cx="50" cy="76" r="3.2" fill="'+c.gem+'"/>';
+      s+='<rect x="17" y="48" width="66" height="34" rx="6" fill="none" stroke="'+c.trim+'" stroke-width="1.2" opacity="0.9"/>';
+    }
+    if(rarity==='legendary'){
+      s+='<path d="M38 23 L42 14 L46 20 L50 11 L54 20 L58 14 L62 23 Z" fill="'+c.band+'" stroke="'+c.stroke+'" stroke-width="1.2" stroke-linejoin="round"/>';
+    }
+    if(rarity==='mythic'){
+      s+='<circle cx="26" cy="30" r="2" fill="#fff"/><circle cx="74" cy="34" r="2" fill="#fff"/><circle cx="50" cy="14" r="2.5" fill="#fff"/>';
+      s+='<circle cx="36" cy="18" r="1.4" fill="#fff" opacity="0.8"/><circle cx="64" cy="18" r="1.4" fill="#fff" opacity="0.8"/>';
+    }
+  }
+  s+='</svg>';
+  return s;
+}
+
+/* ==================== ЭФФЕКТ ПАДЕНИЯ СУНДУКА ==================== */
+function playChestDrop(rarity, cb){
+  var done=false;
+  function finish(){
+    if(done)return;done=true;
+    try{
+      var layer=document.getElementById('chestDropLayer');
+      if(layer){layer.classList.remove('show');layer.innerHTML='';}
+    }catch(e){}
+    if(cb)cb();
+  }
+  try{
+    var layer=document.getElementById('chestDropLayer');
+    if(!layer){
+      layer=document.createElement('div');
+      layer.id='chestDropLayer';
+      layer.className='chest-drop-layer';
+      document.body.appendChild(layer);
+    }
+    layer.innerHTML='';
+    layer.classList.add('show');
+
+    var r=GIFT_RARITIES[rarity]||GIFT_RARITIES.common;
+    var colors={common:'#c8a06a',rare:'#4fc3f7',epic:'#e040fb',legendary:'#ffd54f',mythic:'#ff4081'};
+    var col=colors[rarity]||'#ffd54f';
+
+    if(rarity==='legendary'||rarity==='mythic'){
+      var fl=document.createElement('div');
+      fl.className='chest-flash';
+      fl.style.background='radial-gradient(circle, '+col+'88, transparent 70%)';
+      layer.appendChild(fl);
+    }
+
+    var wrap=document.createElement('div');
+    wrap.className='chest-drop chest-drop-'+rarity;
+    wrap.innerHTML=chestSVG(rarity);
+    layer.appendChild(wrap);
+
+    for(var i=0;i<16;i++){
+      var sp=document.createElement('div');
+      sp.className='chest-spark';
+      sp.style.setProperty('--a',(Math.random()*360)+'deg');
+      sp.style.setProperty('--d',(55+Math.random()*90)+'px');
+      sp.style.setProperty('--c',col);
+      sp.style.animationDelay=(0.10+Math.random()*0.25)+'s';
+      layer.appendChild(sp);
+    }
+
+    var label=document.createElement('div');
+    label.className='chest-drop-label';
+    label.textContent=r.name;
+    label.style.color=col;
+    layer.appendChild(label);
+
+    setTimeout(finish, 1300);
+  }catch(e){
+    finish();
   }
 }
 
@@ -1171,8 +1617,7 @@ function harvestPlot(i){
 
   var gc=getGiftChance(p)*diff().giftMult;
   if(Math.random()<gc){
-    state.stats.giftsOpened++;
-    openGift();
+    triggerGift(p.bet);
   }
 
   p.planted=false;p.stage=0;p.progress=0;p.wilted=false;p.mutation='none';p.boss=null;
@@ -1192,27 +1637,41 @@ function sellPlot(i){
   state.stats.totalEarned+=coins;
   showFloat(coins,false,seeds);
 
-  /* === ИСПРАВЛЕНИЕ: шанс подарка (сундука) при продаже === */
   var gc=getGiftChance(p)*diff().giftMult;
   if(Math.random()<gc){
-    state.stats.giftsOpened++;
-    openGift();
+    triggerGift(p.bet);
   }
 
   p.planted=false;p.stage=0;p.progress=0;p.wilted=false;p.mutation='none';p.boss=null;
   updateStats();renderPlots();save();checkAchievements();
 }
 
-/* ==================== ПОДАРКИ ==================== */
-function openGift(){
+/* ==================== ОЧЕРЕДЬ СУНДУКОВ + ПАДЕНИЕ ==================== */
+function triggerGift(betAmt){
+  giftQueue.push(betAmt||50);
+  if(!giftBusy)processGiftQueue();
+}
+function processGiftQueue(){
+  if(!giftQueue.length){giftBusy=false;return;}
+  giftBusy=true;
+  var betAmt=giftQueue.shift();
+  state.stats.giftsOpened++;
   var rid=rollGift();
+  playChestDrop(rid, function(){
+    openGift(betAmt, rid);
+  });
+}
+
+/* ==================== ПОДАРКИ ==================== */
+function openGift(betAmt, presetRarity){
+  var rid=presetRarity||rollGift();
   var r=GIFT_RARITIES[rid];
-  currentGift={rarity:rid};
+  currentGift={rarity:rid, bet:betAmt||0};
   var m=$('giftModal');
-  if(!m)return;
+  if(!m){giftBusy=false;return;}
   m.classList.add('show');
   $('giftContent').className='mcontent r-'+rid;
-  $('giftEmoji').textContent=r.emoji;
+  $('giftEmoji').innerHTML=chestSVG(rid);
   $('giftEmoji').classList.remove('open');
   $('giftRar').textContent=r.name;
   $('giftRar').style.color='#fff';
@@ -1221,11 +1680,16 @@ function openGift(){
   $('giftBtn').disabled=false;
   $('giftBtn').onclick=function(){
     $('giftEmoji').classList.add('open');
-    var baseCoins=Math.floor(50*(1+state.stats.totalEarned/10000));
-    var coins=Math.floor(baseCoins*r.coinMult);
-    var seeds=Math.floor(40*r.seedMult);
+
+    var b=Math.max(5,currentGift.bet||50);
+    var infl=1+Math.min(1,state.stats.totalEarned/1000000);
+    var coins=Math.floor((30+b*1.2)*infl*r.coinMult);
+    var seeds=Math.floor((20+b*0.35)*r.seedMult);
+
     var essence=0;
-    if(Math.random()<r.essChance)essence=1+Math.floor(Math.random()*3);
+    if(Math.random()<r.essChance){
+      essence=1+Math.floor(Math.random()*3)+Math.floor(b/10000);
+    }
     var shards=0;
     if(Math.random()<0.1)shards=1;
 
@@ -1266,6 +1730,7 @@ function openGift(){
     $('giftBtn').onclick=function(){
       m.classList.remove('show');
       updateStats();renderPlots();save();checkAchievements();
+      setTimeout(processGiftQueue, 200);
     };
     updateStats();
   };
@@ -1401,601 +1866,550 @@ function renderSkills(){
   }
 }
 function buySkill(id){
-  var sk=null;for(var i=0;i<SKILLS.length;i++)if(SKILLS[i].id===id)sk=SKILLS[i];
+  var sk=null;
+  for(var i=0;i<SKILLS.length;i++)if(SKILLS[i].id===id)sk=SKILLS[i];
   if(!sk)return;
   var lvl=state.skills[id]||0;
-  if(lvl>=sk.max||state.seeds<sk.costs[lvl])return;
-  state.seeds-=sk.costs[lvl];state.skills[id]=lvl+1;
-  toast('✅ '+sk.name+' → ур.'+(lvl+1));
+  if(lvl>=sk.max)return;
+  var cost=sk.costs[lvl];
+  if(state.seeds<cost)return;
+  state.seeds-=cost;
+  state.skills[id]=lvl+1;
+  toast('🌿 '+sk.name+' · ур.'+(lvl+1));
   updateStats();renderSkills();save();
 }
 function buyCoinSkill(id){
-  var sk=null;for(var i=0;i<COIN_SKILLS.length;i++)if(COIN_SKILLS[i].id===id)sk=COIN_SKILLS[i];
+  var sk=null;
+  for(var i=0;i<COIN_SKILLS.length;i++)if(COIN_SKILLS[i].id===id)sk=COIN_SKILLS[i];
   if(!sk)return;
   var lvl=state.coinSkills[id]||0;
-  if(lvl>=sk.max||state.balance<sk.costs[lvl])return;
-  state.balance-=sk.costs[lvl];state.coinSkills[id]=lvl+1;
-  toast('✅ '+sk.name+' → ур.'+(lvl+1));
+  if(lvl>=sk.max)return;
+  var cost=sk.costs[lvl];
+  if(state.balance<cost)return;
+  state.balance-=cost;
+  state.coinSkills[id]=lvl+1;
+  toast('💰 '+sk.name+' · ур.'+(lvl+1));
   updateStats();renderSkills();save();
 }
 function buyAmulet(id){
-  var a=null;for(var i=0;i<AMULETS.length;i++)if(AMULETS[i].id===id)a=AMULETS[i];
-  if(!a)return;
+  var am=null;
+  for(var i=0;i<AMULETS.length;i++)if(AMULETS[i].id===id)am=AMULETS[i];
+  if(!am)return;
   var lvl=state.amulets[id]||0;
-  if(lvl>=a.max||state.essence<a.costs[lvl])return;
-  state.essence-=a.costs[lvl];state.amulets[id]=lvl+1;
-  toast('🔮 '+a.name+' → ур.'+(lvl+1),'gold');
+  if(lvl>=am.max)return;
+  var cost=am.costs[lvl];
+  if(state.essence<cost)return;
+  state.essence-=cost;
+  state.amulets[id]=lvl+1;
+  toast('🔮 '+am.name+' · ур.'+(lvl+1),'gold');
   updateStats();renderSkills();save();
 }
 
 /* ==================== ПИТОМЦЫ ==================== */
 function renderPets(){
-  var c=$('petsBox');
-  if(!c)return;
-  c.innerHTML='';
+  var box=$('petsBox');
+  if(!box)return;
+  box.innerHTML='';
+  var owned=0;
+  PETS.forEach(function(p){if((state.pets[p.id]||0)>0)owned++});
+
+  var head=document.createElement('div');
+  head.className='card';
+  head.innerHTML='<div class="ct">🐾 Активный питомец</div><div class="cd">Питомцы выпадают из подарков. Эффект зависит от уровня питомца.</div><div class="seff">'+(state.activePet==='none'?'— нет —':((function(){var f=null;for(var i=0;i<PETS.length;i++)if(PETS[i].id===state.activePet)f=PETS[i];return f?f.icon+' '+f.name+' (ур.'+(state.pets[f.id]||0)+')':'—'})()))+'</div><div class="seff">Всего питомцев: '+owned+' / '+PETS.length+'</div>';
+  box.appendChild(head);
+
   PETS.forEach(function(p){
     var lvl=state.pets[p.id]||0;
-    var isActive=state.activePet===p.id;
     var card=document.createElement('div');
-    card.className='petcard'+(lvl>0?' owned':'')+(isActive?' active-pet':'');
-    var rarClass={common:'r-common',rare:'r-rare',epic:'r-epic',legendary:'r-legendary',mythic:'r-mythic'}[p.rarity];
-    var rarName={common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный',mythic:'Мифический'}[p.rarity];
-    card.innerHTML='<div class="ct">'+p.icon+' '+p.name+' <span class="rar '+rarClass+'">'+rarName+'</span>'+(isActive?' <span style="color:var(--go);font-size:9px">✅ АКТИВЕН</span>':'')+'</div><div class="cd">'+p.desc+'</div><div class="srow"><span style="font-size:11px;font-weight:700;color:'+(lvl>0?'var(--gr)':'var(--txm)')+'">Ур. '+lvl+'</span>'+((lvl>0&&!isActive)?'<button class="sbtn" data-pet="'+p.id+'" data-act="activate">Активировать</button>':'')+((lvl===0)?'<button class="sbtn buy pet" data-pet="'+p.id+'" data-act="buy" '+(state.balance<p.cost?'disabled':'')+'>Купить ('+fmt(p.cost)+'💰)</button>':'')+'</div>';
-    c.appendChild(card);
+    card.className='petcard'+(lvl>0?' owned':'')+(state.activePet===p.id?' active-pet':'');
+    var html='<div class="ct">'+p.icon+' '+p.name+' <span class="rar r-'+(p.rarity==='mythic'?'mythic':p.rarity==='legendary'?'legendary':p.rarity==='epic'?'epic':p.rarity==='rare'?'rare':'common')+'">'+RARITY_NAMES[p.rarity]+'</span>'+(lvl>0?'<span style="margin-left:auto;color:var(--go)">×'+lvl+'</span>':'')+'</div>';
+    html+='<div class="cd">'+p.desc+'</div>';
+    if(lvl>0){
+      html+='<div class="srow"><span class="seff">'+(state.activePet===p.id?'✅ Активен':'')+'</span>'+(state.activePet===p.id?'':'<button class="sbtn buy pet" data-pet="'+p.id+'">Выбрать</button>')+'</div>';
+    }else{
+      html+='<div class="cd" style="color:var(--txm)">🔒 Получите из подарка</div>';
+    }
+    card.innerHTML=html;
+    box.appendChild(card);
   });
-  var btns=document.querySelectorAll('[data-pet]');
+
+  var btns=box.querySelectorAll('[data-pet]');
   for(var i=0;i<btns.length;i++){
     btns[i].onclick=function(){
-      var id=this.dataset.pet;
-      if(this.dataset.act==='buy'){
-        var p=null;for(var k=0;k<PETS.length;k++)if(PETS[k].id===id)p=PETS[k];
-        if(!p||state.balance<p.cost)return;
-        state.balance-=p.cost;
-        state.pets[id]=(state.pets[id]||0)+1;
-        if(state.activePet==='none')state.activePet=id;
-        toast(p.icon+' '+p.name+'!','gold');
-        updateStats();renderPets();save();
-      }else{
-        state.activePet=id;
-        var pp=null;for(var k2=0;k2<PETS.length;k2++)if(PETS[k2].id===id)pp=PETS[k2];
-        if(pp)toast(pp.icon+' '+pp.name+' активен');
-        renderPets();save();
-      }
+      state.activePet=this.dataset.pet;
+      toast('🐾 Активен: '+this.dataset.pet);
+      renderPets();save();
     };
   }
 }
 
-/* ==================== КВЕСТЫ ==================== */
-function getQuestProgress(q){
+/* ==================== КВЕСТЫ / ДОСТИЖЕНИЯ ==================== */
+function questProgress(q){
   switch(q.type){
     case 'harvests':return state.stats.totalHarvests;
     case 'earned':return state.stats.totalEarned;
     case 'plants':return state.unlockedPlants.length;
     case 'gifts':return state.stats.giftsOpened;
     case 'prestige':return state.prestige;
-    default:return 0;
   }
+  return 0;
 }
-function renderQuests(){
-  var c=$('questsBox');
-  if(!c)return;
-  c.innerHTML='';
-  QUESTS.forEach(function(q){
-    var prog=getQuestProgress(q);
-    var done=prog>=q.target;
-    var claimed=state.questClaimed[q.id];
-    var pct=Math.min(100,Math.round(prog/q.target*100));
-    var card=document.createElement('div');card.className='card';
-    var rewardStr='';
-    if(q.reward.coins)rewardStr+='+'+fmt(q.reward.coins)+'💰 ';
-    if(q.reward.seeds)rewardStr+='+'+fmt(q.reward.seeds)+'🌿 ';
-    if(q.reward.essence)rewardStr+='+'+q.reward.essence+'✨ ';
-    if(q.reward.prestigeShards)rewardStr+='+'+q.reward.prestigeShards+'💎';
-    card.innerHTML='<div class="ct">'+q.name+' <span class="rar r-common" style="margin-left:auto">'+prog+'/'+q.target+'</span></div><div class="cd">'+q.desc+'</div><div class="qprog'+(done?' done':'')+'"><div style="width:'+pct+'%"></div></div><div class="srow"><span style="font-size:10px;color:var(--go)">'+rewardStr+'</span>'+(claimed?'<span style="font-size:10px;color:var(--gr)">✅ Получено</span>':(done?'<button class="sbtn claim" data-quest="'+q.id+'">Забрать</button>':'<span style="font-size:10px;color:var(--txm)">В процессе</span>'))+'</div>';
-    c.appendChild(card);
-  });
-  var btns=document.querySelectorAll('[data-quest]');
-  for(var i=0;i<btns.length;i++){
-    btns[i].onclick=function(){claimQuest(this.dataset.quest)};
+function renderGoals(){
+  var qb=$('questsBox');
+  if(qb){
+    qb.innerHTML='';
+    QUESTS.forEach(function(q){
+      var pr=Math.min(questProgress(q),q.target);
+      var done=pr>=q.target;
+      var claimed=!!state.questClaimed[q.id];
+      var pct=Math.round(pr/q.target*100);
+      var card=document.createElement('div');card.className='card';
+      var rw='';
+      var r=q.reward||{};
+      if(r.coins)rw+=' '+fmt(r.coins)+'💰';
+      if(r.seeds)rw+=' '+fmt(r.seeds)+'🌿';
+      if(r.essence)rw+=' '+r.essence+'✨';
+      if(r.prestigeShards)rw+=' '+r.prestigeShards+'💎';
+      card.innerHTML='<div class="ct">'+q.name+(claimed?' <span style="margin-left:auto;color:var(--gr)">✅</span>':'')+'</div>'
+        +'<div class="cd">'+q.desc+'</div>'
+        +'<div class="qprog'+(done?' done':'')+'"><div style="width:'+pct+'%"></div></div>'
+        +'<div class="srow"><span class="seff" style="margin:0">'+fmt(pr)+' / '+fmt(q.target)+' · Награда:'+rw+'</span>'
+        +(claimed?'':'<button class="sbtn '+(done?'claim':'')+'" data-quest="'+q.id+'" '+(done?'':'disabled')+'>'+(done?'Забрать':'—')+'</button>')+'</div>';
+      qb.appendChild(card);
+    });
+    var qbts=qb.querySelectorAll('[data-quest]');
+    for(var i=0;i<qbts.length;i++){
+      qbts[i].onclick=function(){
+        var id=this.dataset.quest;
+        for(var j=0;j<QUESTS.length;j++)if(QUESTS[j].id===id)claimQuest(QUESTS[j]);
+      };
+    }
   }
-}
-function claimQuest(id){
-  var q=null;for(var i=0;i<QUESTS.length;i++)if(QUESTS[i].id===id)q=QUESTS[i];
-  if(!q||state.questClaimed[id])return;
-  if(getQuestProgress(q)<q.target)return;
-  if(q.reward.coins)state.balance+=q.reward.coins;
-  if(q.reward.seeds)state.seeds+=q.reward.seeds;
-  if(q.reward.essence)state.essence+=q.reward.essence;
-  if(q.reward.prestigeShards)state.prestigeShards+=q.reward.prestigeShards;
-  state.questClaimed[id]=true;
-  toast('✅ Квест: '+q.name,'gold');
-  updateStats();renderQuests();save();
-}
 
-/* ==================== ДОСТИЖЕНИЯ ==================== */
+  var ab=$('achBox');
+  if(ab){
+    ab.innerHTML='';
+    var doneN=0;
+    ACHIEVEMENTS.forEach(function(a){
+      var got=!!state.achievements[a.id];
+      if(got)doneN++;
+      var card=document.createElement('div');card.className='card';
+      card.style.opacity=got?'1':'.55';
+      card.innerHTML='<div class="ct">'+a.icon+' '+a.name+(got?' <span style="margin-left:auto;color:var(--gr)">✅</span>':' <span style="margin-left:auto;color:var(--txm)">🔒</span>')+'</div>';
+      ab.appendChild(card);
+    });
+    var st=document.createElement('div');
+    st.className='seff';
+    st.style.textAlign='center';
+    st.textContent='Открыто: '+doneN+' / '+ACHIEVEMENTS.length;
+    ab.appendChild(st);
+  }
+}
+function claimQuest(q){
+  if(state.questClaimed[q.id])return;
+  if(questProgress(q)<q.target)return;
+  state.questClaimed[q.id]=true;
+  var r=q.reward||{};
+  if(r.coins)state.balance+=r.coins;
+  if(r.seeds)state.seeds+=r.seeds;
+  if(r.essence)state.essence+=r.essence;
+  if(r.prestigeShards)state.prestigeShards+=r.prestigeShards;
+  toast('🎯 Квест: '+q.name,'gold');
+  updateStats();renderGoals();save();
+}
 function checkAchievements(){
-  ACHIEVEMENTS.forEach(function(a){
-    if(state.achievements[a.id])return;
+  var changed=false;
+  for(var i=0;i<ACHIEVEMENTS.length;i++){
+    var a=ACHIEVEMENTS[i];
+    if(state.achievements[a.id])continue;
     try{
       if(a.check(state)){
         state.achievements[a.id]=true;
-        state.prestigeShards+=2;
-        toast('🏆 '+a.name+' (+2💎)','gold');
+        state.prestigeShards+=1;
+        changed=true;
+        toast('🏆 Достижение: '+a.name,'gold');
       }
     }catch(e){}
-  });
-}
-function renderAchievements(){
-  var c=$('achBox');
-  if(!c)return;
-  c.innerHTML='';
-  ACHIEVEMENTS.forEach(function(a){
-    var unlocked=state.achievements[a.id];
-    var card=document.createElement('div');card.className='card';
-    card.style.opacity=unlocked?'1':'0.5';
-    card.innerHTML='<div class="ct">'+a.icon+' '+a.name+(unlocked?' <span style="color:var(--gr)">✅</span>':'')+'</div>';
-    c.appendChild(card);
-  });
+  }
+  if(changed){save();renderGoals();updateStats();}
 }
 
-/* ==================== РАСТЕНИЯ ==================== */
+/* ==================== КОЛЛЕКЦИЯ РАСТЕНИЙ ==================== */
 function renderPlants(){
-  var c=$('plantsBox');
-  if(!c)return;
-  c.innerHTML='';
-  var nextId=getNextPlantId();
+  var box=$('plantsBox');
+  if(!box)return;
+  box.innerHTML='';
   PLANT_ORDER.forEach(function(id){
     var p=PLANTS[id];
-    var unlocked=state.unlockedPlants.indexOf(id)!==-1;
-    var isNext=id===nextId;
+    var owned=state.unlockedPlants.indexOf(id)!==-1;
     var card=document.createElement('div');card.className='card';
-    card.style.opacity=unlocked?'1':(isNext?'0.85':'0.4');
-    var rarClass={common:'r-common',uncommon:'r-common',rare:'r-rare',epic:'r-epic',legendary:'r-legendary',divine:'r-mythic'}[p.rarity];
-    card.innerHTML='<div class="ct">'+p.name+' <span class="rar '+rarClass+'">'+RARITY_NAMES[p.rarity]+'</span></div>';
-    var preview=document.createElement('div');
-    preview.style.cssText='display:flex;gap:10px;align-items:center;margin:5px 0';
-    var svgWrap=document.createElement('div');
-    svgWrap.style.cssText='width:48px;height:48px;flex-shrink:0';
-    try{
-      var svg=buildPlant(id);setStage(svg,7);svgWrap.appendChild(svg);
-    }catch(e){}
-    preview.appendChild(svgWrap);
-    var info=document.createElement('div');
-    info.innerHTML='<div><b style="color:var(--go)">×'+p.mults[7]+'</b> макс. множитель</div><div style="font-size:10px;color:var(--txd)">Увядание '+Math.round(p.wilt[0]*100)+'% → '+Math.round(p.wilt[6]*100)+'%</div>';
-    preview.appendChild(info);
-    card.appendChild(preview);
-    if(unlocked){
-      var d1=document.createElement('div');d1.style.cssText='font-size:10px;color:var(--gr)';d1.textContent='✅ Открыто';
-      card.appendChild(d1);
-    }else if(isNext){
-      var row=document.createElement('div');row.className='srow';
-      row.innerHTML='<span style="font-size:10px;color:var(--go);font-weight:700">Цена: '+fmt(p.cost)+'💰</span><button class="sbtn buy" data-plant="'+id+'" '+(state.balance<p.cost?'disabled':'')+'>Купить</button>';
-      card.appendChild(row);
+    var row=document.createElement('div');row.className='plant-row';
+
+    var prev=document.createElement('div');
+    prev.className='plant-prev noanim';
+    var svg=buildPlant(id);
+    setStage(svg,MAX_STAGE);
+    svg.style.animation='none';
+    prev.appendChild(svg);
+
+    var inf=document.createElement('div');
+    inf.style.flex='1';
+    inf.style.minWidth='0';
+    var html='<div class="ct">'+p.name+' <span class="rar r-'+(p.rarity==='divine'?'mythic':p.rarity==='legendary'?'legendary':p.rarity==='epic'?'epic':p.rarity==='rare'?'rare':p.rarity==='uncommon'?'common':'common')+'">'+RARITY_NAMES[p.rarity]+'</span></div>';
+    html+='<div class="cd" style="margin-bottom:4px">Макс. ×'+p.mults[MAX_STAGE].toFixed(2)+' · увядание до '+Math.round(p.wilt[MAX_STAGE-1]*100)+'%</div>';
+    if(owned){
+      html+='<div class="seff" style="margin:0">✅ Открыто</div>';
     }else{
-      var d2=document.createElement('div');
-      d2.style.cssText='font-size:10px;color:var(--txm)';
-      d2.textContent='🔒 Сначала откройте предыдущее растение';
-      card.appendChild(d2);
+      html+='<div class="srow"><span style="font-size:10px;color:var(--txm)">'+fmt(p.cost)+'💰</span><button class="sbtn buy coin" data-plant="'+id+'" '+(state.balance<p.cost?'disabled':'')+'>Открыть</button></div>';
     }
-    c.appendChild(card);
+    inf.innerHTML=html;
+
+    row.appendChild(prev);
+    row.appendChild(inf);
+    card.appendChild(row);
+    box.appendChild(card);
   });
-  var btns=document.querySelectorAll('[data-plant]');
+  var btns=box.querySelectorAll('[data-plant]');
   for(var i=0;i<btns.length;i++){
-    btns[i].onclick=function(){
-      var id=this.dataset.plant;
-      var p=PLANTS[id];
-      if(!p||state.balance<p.cost)return;
-      state.balance-=p.cost;
-      state.unlockedPlants.push(id);
-      toast('🌸 Открыто: '+p.name);
-      updateStats();renderPlants();save();
-    };
+    btns[i].onclick=function(){buyPlant(this.dataset.plant)};
   }
+}
+function buyPlant(id){
+  var p=PLANTS[id];
+  if(!p)return;
+  if(state.unlockedPlants.indexOf(id)!==-1)return;
+  if(state.balance<p.cost)return;
+  state.balance-=p.cost;
+  state.unlockedPlants.push(id);
+  state.unlockedPlants.sort(function(a,b){return PLANTS[a].cost-PLANTS[b].cost});
+  toast('📖 Открыто: '+p.name,'gold');
+  updateStats();renderPlants();renderPlots();save();checkAchievements();
 }
 
 /* ==================== ПРЕСТИЖ ==================== */
 function renderPrestige(){
-  var c=$('prestigeBox');
-  if(!c)return;
-  c.innerHTML='';
-  var earned=Math.floor(state.runEarnings/5000);
-  var bonusMult=1+state.amulets.prestige*0.05+petLvl('unicorn')*0.25;
-  var total=Math.floor(earned*bonusMult);
-  var box=document.createElement('div');
-  box.style.cssText='background:linear-gradient(180deg,#2d1b4e,#1a0d2e);border:1px solid #6a1b9a;border-radius:14px;padding:13px;text-align:center;margin-bottom:9px';
-  box.innerHTML='<div style="font-size:14px;font-weight:800;color:#e1bee7">⭐ Престиж</div><div style="font-size:10px;color:#ce93d8;margin-bottom:6px">Сбрасывает монеты, семена, эссенцию, обычные навыки, грядки, растения. Сохраняет очки престижа, амулеты, питомцев, дерево престижа, квесты.</div><div style="font-size:28px;font-weight:800;color:var(--go);margin:6px 0">'+total+'</div><div style="font-size:10px;color:#ce93d8;margin-bottom:6px">Заработано: '+fmt(state.runEarnings)+'💰 · Престижей: '+state.prestige+' · ×'+bonusMult.toFixed(2)+'</div><button class="sbtn buy" id="doPrestigeBtn" '+(total<1?'disabled':'')+'>Престиж +'+total+'⭐</button>';
-  c.appendChild(box);
-  var pb=box.querySelector('#doPrestigeBtn');
-  if(pb)pb.onclick=function(){doPrestige(total)};
+  var box=$('prestigeBox');
+  if(!box)return;
+  var pts=Math.max(1,Math.floor(Math.sqrt(Math.max(0,state.runEarnings)/1000)));
+  var can=state.runEarnings>=1000;
+  box.innerHTML='<div class="card">'
+    +'<div class="ct">⭐ Престиж</div>'
+    +'<div class="cd">Сбросьте прогресс забега (монеты, семена, навыки, грядки, растения) и получите очки престижа для древа. Амулеты, питомцы и дерево сохраняются.</div>'
+    +'<div class="seff">Уровень престижа: '+state.prestige+'</div>'
+    +'<div class="seff">Очки: '+fmt(state.prestigePoints)+'⭐ · Осколки: '+fmt(state.prestigeShards)+'💎</div>'
+    +'<div class="seff">Заработано за забег: '+fmt(state.runEarnings)+'💰</div>'
+    +'<div class="srow"><span style="font-size:10px;color:var(--txm)">Награда: +'+pts+'⭐ и +'+Math.max(1,Math.floor(pts/2))+'💎</span>'
+    +'<button class="sbtn '+(can?'claim':'')+'" id="prestigeBtn" '+(can?'':'disabled')+'>'+(can?'Престиж':'Нужно 1000💰')+'</button></div>'
+    +'</div>';
+  var b=$('prestigeBtn');
+  if(b)b.onclick=doPrestige;
+}
+function doPrestige(){
+  if(state.runEarnings<1000){toast('Нужно заработать минимум 1000💰 за забег','boss');return}
+  var pts=Math.max(1,Math.floor(Math.sqrt(state.runEarnings/1000)));
+  var shards=Math.max(1,Math.floor(pts/2));
 
-  var tc=$('ptreeBox');
-  if(!tc)return;
-  tc.innerHTML='';
+  state.prestige++;
+  state.prestigePoints+=pts;
+  state.prestigeShards+=shards;
+  state.runEarnings=0;
+
+  var start=diff().startBalance;
+  if(getPrestigeNode('p_start1'))start+=500;
+  if(getPrestigeNode('p_start2'))start+=2000;
+  state.balance=start;
+  state.seeds=0;
+  state.unlockedPlants=['common'];
+
+  state.plots=[];
+  for(var i=0;i<MAX_PLOTS;i++)state.plots.push(defaultPlot());
+  state.unlockedPlots=1+(getPrestigeNode('p_plot1')?1:0)+(getPrestigeNode('p_plot2')?1:0);
+  if(state.unlockedPlots>MAX_PLOTS)state.unlockedPlots=MAX_PLOTS;
+
+  for(var k in state.skills)state.skills[k]=0;
+  for(var k2 in state.coinSkills)state.coinSkills[k2]=0;
+
+  toast('⭐ Престиж! +'+pts+' очков','gold');
+  updateStats();renderAll();save();checkAchievements();
+}
+function renderPrestigeTree(){
+  var box=$('ptreeBox');
+  if(!box)return;
+  box.innerHTML='';
   PRESTIGE_TREE.forEach(function(n){
-    var owned=getPrestigeNode(n.id);
+    var lvl=state.prestigeTree[n.id]||0;
     var prereqOk=true;
-    for(var i=0;i<n.prereq.length;i++)if(!getPrestigeNode(n.prereq[i]))prereqOk=false;
-    var can=!owned&&prereqOk&&state.prestigePoints>=n.cost;
-    var div=document.createElement('div');
-    div.className='tnode '+(owned?'unl':'lck');
-    div.innerHTML='<div class="ic">'+n.icon+'</div><div class="info"><div class="nm">'+n.name+(owned?' <span style="color:var(--go)">✅</span>':'')+'</div><div class="ds">'+n.desc+' · '+n.cost+'⭐</div></div>'+(owned?'':'<button class="sbtn buy tree" data-ptree="'+n.id+'" '+(can?'':'disabled')+'>'+(prereqOk?'Купить':'🔒')+'</button>');
-    tc.appendChild(div);
+    for(var i=0;i<n.prereq.length;i++){
+      if(!(state.prestigeTree[n.prereq[i]]||0))prereqOk=false;
+    }
+    var can=!lvl&&prereqOk&&state.prestigePoints>=n.cost;
+    var node=document.createElement('div');
+    node.className='tnode '+(lvl?'unl':'lck');
+    node.innerHTML='<div class="ic">'+n.icon+'</div>'
+      +'<div class="info"><div class="nm">'+n.name+'</div><div class="ds">'+n.desc+(prereqOk?'':' · нужно: '+n.prereq.length+' предш.')+'</div></div>'
+      +(lvl?'<div style="font-size:11px;color:var(--gr)">✅</div>':'<button class="sbtn buy tree" data-node="'+n.id+'" '+(can?'':'disabled')+'>'+n.cost+'⭐</button>');
+    box.appendChild(node);
   });
-  var btns=document.querySelectorAll('[data-ptree]');
+  var btns=box.querySelectorAll('[data-node]');
   for(var i=0;i<btns.length;i++){
-    btns[i].onclick=function(){buyPrestigeNode(this.dataset.ptree)};
+    btns[i].onclick=function(){buyPrestigeNode(this.dataset.node)};
   }
 }
 function buyPrestigeNode(id){
-  var n=null;for(var i=0;i<PRESTIGE_TREE.length;i++)if(PRESTIGE_TREE[i].id===id)n=PRESTIGE_TREE[i];
-  if(!n||getPrestigeNode(id))return;
-  for(var j=0;j<n.prereq.length;j++)if(!getPrestigeNode(n.prereq[j])){toast('❌ Нужны предварительные узлы','boss');return}
-  if(state.prestigePoints<n.cost){toast('❌ Недостаточно очков','boss');return}
+  var n=null;
+  for(var i=0;i<PRESTIGE_TREE.length;i++)if(PRESTIGE_TREE[i].id===id)n=PRESTIGE_TREE[i];
+  if(!n)return;
+  if(state.prestigeTree[id])return;
+  for(var j=0;j<n.prereq.length;j++){
+    if(!(state.prestigeTree[n.prereq[j]]||0))return;
+  }
+  if(state.prestigePoints<n.cost)return;
   state.prestigePoints-=n.cost;
   state.prestigeTree[id]=1;
-  toast('✅ '+n.name+' активирован!','gold');
-  updateStats();renderPrestige();save();
-}
-function doPrestige(pts){
-  if(pts<1)return;
-  state.prestige++;
-  state.prestigePoints+=pts;
-  state.prestigeShards+=Math.floor(pts/2);
-  var d=diff();
-  var startBal=d.startBalance;
-  if(getPrestigeNode('p_start1'))startBal+=500;
-  if(getPrestigeNode('p_start2'))startBal+=2000;
-  state.balance=startBal;
-  state.seeds=0;state.essence=0;state.runEarnings=0;
-  state.unlockedPlots=1;
-  if(getPrestigeNode('p_plot1'))state.unlockedPlots=2;
-  if(getPrestigeNode('p_plot2'))state.unlockedPlots=3;
-  state.unlockedPlants=['common'];
-  state.plots=[];for(var i=0;i<MAX_PLOTS;i++)state.plots.push(defaultPlot());
-  SKILLS.forEach(function(sk){state.skills[sk.id]=0});
-  COIN_SKILLS.forEach(function(sk){state.coinSkills[sk.id]=0});
-  toast('⭐ Престиж! +'+pts+'⭐, +'+Math.floor(pts/2)+'💎','gold');
-  updateStats();renderPlots();renderSkills();renderPrestige();save();
+  if(id==='p_plot1'||id==='p_plot2'){
+    if(state.unlockedPlots<MAX_PLOTS)state.unlockedPlots++;
+  }
+  toast('🌳 '+n.name,'gold');
+  updateStats();renderPrestige();renderPrestigeTree();renderPlots();save();
 }
 
-/* ==================== СЕЗОН / ПОГОДА UI ==================== */
-function refreshSeasonWeatherUI(){
-  var sNames={spring:'Весна',summer:'Лето',autumn:'Осень',winter:'Зима',newyear:'🎄 Новый год'};
-  var sIcons={spring:'🌸',summer:'☀️',autumn:'🍂',winter:'❄️',newyear:'🎄'};
-  var sb=$('seasonB');
-  if(sb)sb.textContent=(sIcons[state.season.current]||'🌸')+' '+(sNames[state.season.current]||'Весна');
-  var w=WEATHER[state.weather.current]||WEATHER.clear;
-  var wb=$('weatherB');
-  if(wb)wb.textContent=w.icon+' '+w.name;
+/* ==================== НАСТРОЙКИ ==================== */
+function renderDiffButtons(){
+  var box=$('diffBtns');
+  if(!box)return;
+  box.innerHTML='';
+  Object.keys(DIFFICULTIES).forEach(function(id){
+    var d=DIFFICULTIES[id];
+    var b=document.createElement('button');
+    b.className='diff-btn'+(state.difficulty===id?' active':'');
+    b.textContent=d.icon+' '+d.name;
+    b.onclick=function(){
+      state.difficulty=id;
+      toast('Сложность: '+d.icon+' '+d.name);
+      updateStats();renderDiffButtons();renderSkills();save();
+    };
+    box.appendChild(b);
+  });
+}
+function openSettings(){
+  var m=$('settingsModal');
+  if(!m)return;
+  renderDiffButtons();
+  var gc=$('giftCount');if(gc)gc.textContent=state.stats.giftsOpened;
+  var gch=$('giftChanceInfo');if(gch)gch.textContent=Math.round(getGiftChance(null)*diff().giftMult*100)+'%';
+  var si=$('saveInfo');
+  if(si)si.textContent=storageOk?'Автосохранение включено':'Только в памяти (нет localStorage)';
+  m.classList.add('show');
+}
+function renderInstallInfo(){
+  var box=$('installInfo');
+  if(!box)return;
+  box.innerHTML=''
+    +'<div class="install-step"><span class="num">1</span>Откройте меню браузера (⋮ или «Поделиться»)</div>'
+    +'<div class="install-step"><span class="num">2</span>Выберите <b>«Установить приложение»</b> / «На экран Домой»</div>'
+    +'<div class="install-step"><span class="num">3</span>Подтвердите — игра появится как обычное приложение</div>'
+    +'<div class="install-step"><span class="num">4</span>Прогресс сохраняется автоматически и работает <b>офлайн</b></div>';
 }
 
-/* ==================== ВКЛАДКИ ==================== */
+/* ==================== СНЕГ / ГИРЛЯНДА ==================== */
+function buildGarland(){
+  var g=$('garland');
+  if(!g)return;
+  g.innerHTML='';
+  var cols=['#ff5252','#ffd54f','#4fc3f7','#66bb6a','#ba68c8','#ff80ab'];
+  for(var i=0;i<14;i++){
+    var d=document.createElement('div');
+    d.className='light';
+    d.style.setProperty('--c',cols[i%cols.length]);
+    d.style.animationDelay=(i*0.18)+'s';
+    g.appendChild(d);
+  }
+}
+function buildSnow(){
+  for(var i=0;i<28;i++){
+    var s=document.createElement('div');
+    s.className='snow';
+    s.textContent='❄';
+    s.style.left=(Math.random()*100)+'vw';
+    s.style.fontSize=(8+Math.random()*14)+'px';
+    s.style.animationDuration=(7+Math.random()*10)+'s';
+    s.style.animationDelay=(-Math.random()*12)+'s';
+    s.style.opacity=String(0.3+Math.random()*0.5);
+    document.body.appendChild(s);
+    snowFlakes.push(s);
+  }
+}
+function applySnow(){
+  for(var i=0;i<snowFlakes.length;i++){
+    snowFlakes[i].style.display=(snowEnabled&&state.snowOn)?'block':'none';
+  }
+}
+
+/* ==================== ВКЛАДКИ / ПРИВЯЗКИ ==================== */
 function bindTabs(){
   var tabs=document.querySelectorAll('.tab');
   for(var i=0;i<tabs.length;i++){
-    (function(tab){
-      tab.addEventListener('click',function(){
-        var all=document.querySelectorAll('.tab');
-        for(var j=0;j<all.length;j++)all[j].classList.remove('active');
-        var tcs=document.querySelectorAll('.tc');
-        for(var k=0;k<tcs.length;k++)tcs[k].classList.remove('active');
-        tab.classList.add('active');
-        var el=document.getElementById('tab-'+tab.dataset.tab);
-        if(el)el.classList.add('active');
-        var t=tab.dataset.tab;
-        try{
-          if(t==='skills')renderSkills();
-          else if(t==='pets')renderPets();
-          else if(t==='goals'){renderQuests();renderAchievements();}
-          else if(t==='plants')renderPlants();
-          else if(t==='prestige')renderPrestige();
-          else if(t==='garden')renderPlots();
-        }catch(e){console.error(e)}
-      });
-    })(tabs[i]);
+    tabs[i].onclick=function(){
+      var name=this.dataset.tab;
+      for(var j=0;j<tabs.length;j++)tabs[j].classList.remove('active');
+      this.classList.add('active');
+      var tcs=document.querySelectorAll('.tc');
+      for(var k=0;k<tcs.length;k++)tcs[k].classList.remove('active');
+      var el2=$('tab-'+name);
+      if(el2)el2.classList.add('active');
+    };
   }
 }
-
-/* ==================== ВСЕ ОСТАЛЬНЫЕ КНОПКИ ==================== */
-function bindButtons(){
-  // -------- Ставка --------
-  var betBtns=document.querySelectorAll('.betbar button');
-  for(var i=0;i<betBtns.length;i++){
-    (function(b){
-      b.addEventListener('click',function(){
-        var v=b.dataset.bet;
-        if(v==='max'){
-          bet=Math.min(MAX_BET,Math.max(MIN_BET,Math.floor(state.balance)));
-        }else if(v==='min'){
-          bet=MIN_BET;
-        }else{
-          var n=parseInt(v,10);
-          if(isNaN(n))n=0;
-          bet=Math.min(MAX_BET,Math.max(MIN_BET,bet+n));
-        }
-        updateStats();
-      });
-    })(betBtns[i]);
+function bindBetBar(){
+  var btns=document.querySelectorAll('.betbar button');
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick=function(){
+      var v=this.dataset.bet;
+      if(v==='max')bet=Math.min(MAX_BET,Math.max(MIN_BET,Math.floor(state.balance)));
+      else if(v==='min')bet=MIN_BET;
+      else setBet(bet+parseInt(v,10));
+      updateStats();renderPlots();
+    };
   }
-
-  // -------- Массовые действия --------
+}
+function setBet(v){
+  v=Math.round(v);
+  if(isNaN(v))v=MIN_BET;
+  if(v<MIN_BET)v=MIN_BET;
+  if(v>MAX_BET)v=MAX_BET;
+  bet=v;
+}
+function bindActions(){
   var pa=$('plantAll');
   if(pa)pa.onclick=function(){
     var n=0;
     for(var i=0;i<state.unlockedPlots;i++){
-      var p=state.plots[i];
-      if(p&&!p.planted&&!p.wilted){
-        var before=state.balance;
-        plantPlot(i);
-        if(state.balance<before)n++;
-      }
+      if(!state.plots[i].planted&&state.balance>=effectiveBet()){plantPlot(i);n++}
     }
-    if(!n)toast('Нет места или денег для посадки');
+    if(!n)toast('Недостаточно монет');
   };
-
   var ha=$('harvestAll');
   if(ha)ha.onclick=function(){
     var n=0;
     for(var i=0;i<state.unlockedPlots;i++){
       var p=state.plots[i];
-      if(p&&p.planted&&(p.wilted||p.stage>=MAX_STAGE)){harvestPlot(i);n++}
+      if(p.planted&&(p.wilted||p.stage>=MAX_STAGE)){harvestPlot(i);n++}
     }
     if(!n)toast('Нечего собирать');
   };
-
   var sa=$('sellAll');
   if(sa)sa.onclick=function(){
     var n=0;
     for(var i=0;i<state.unlockedPlots;i++){
       var p=state.plots[i];
-      if(p&&p.planted&&!p.wilted&&p.stage<MAX_STAGE){sellPlot(i);n++}
+      if(p.planted&&!p.wilted&&p.stage<MAX_STAGE){sellPlot(i);n++}
     }
-    if(!n)toast('Нечего продавать');
+    if(!n)toast('Нет растений на продажу');
   };
-
-  // -------- Снег --------
-  var snowBtn=$('snowBtn');
-  if(snowBtn)snowBtn.onclick=function(){
+}
+function bindHeader(){
+  var s=$('settingsBtn');
+  if(s)s.onclick=openSettings;
+  var sn=$('snowBtn');
+  if(sn)sn.onclick=function(){
     snowEnabled=!snowEnabled;
     state.snowOn=snowEnabled;
-    if(snowEnabled)startSnow();else stopSnow();
+    applySnow();
     toast(snowEnabled?'❄️ Снег включён':'❄️ Снег выключен');
     save();
   };
-
-  // -------- Настройки --------
-  var sb=$('settingsBtn');
-  if(sb)sb.onclick=openSettings;
+  var ib=$('installBtn');
+  if(ib)ib.onclick=function(){
+    renderInstallInfo();
+    var m=$('installModal');
+    if(deferredPrompt){
+      try{
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function(){deferredPrompt=null;});
+      }catch(e){}
+      m.classList.add('show');
+    }else{
+      m.classList.add('show');
+    }
+  };
+  var ci=$('closeInstall');
+  if(ci)ci.onclick=function(){$('installModal').classList.remove('show')};
   var cs=$('closeSettings');
   if(cs)cs.onclick=function(){$('settingsModal').classList.remove('show')};
+  var rb=$('resetBtn');
+  if(rb)rb.onclick=function(){
+    if(!confirm('Точно сбросить весь прогресс? Это навсегда.'))return;
+    sdel(SAVE_KEY);sdel('plantGame_v6');
+    state=defaultState();
+    bet=50;combo=0;
+    $('settingsModal').classList.remove('show');
+    updateEnvLabels();
+    updateStats();renderAll();save();
+    toast('🗑 Прогресс сброшен','boss');
+  };
   var tg=$('testGiftBtn');
   if(tg)tg.onclick=function(){
     $('settingsModal').classList.remove('show');
-    state.stats.giftsOpened++;
-    openGift();
-    updateStats();
-  };
-  var rb=$('resetBtn');
-  if(rb)rb.onclick=function(){
-    if(!confirm('Сбросить весь прогресс? Это действие необратимо.'))return;
-    try{sdel(SAVE_KEY);sdel('plantGame_v6')}catch(e){}
-    try{location.reload()}catch(e){}
-  };
-
-  // -------- Установка --------
-  var ib=$('installBtn');
-  if(ib)ib.onclick=openInstall;
-  var ci=$('closeInstall');
-  if(ci)ci.onclick=function(){$('installModal').classList.remove('show')};
-
-  // -------- Закрытие модалок по фону --------
-  var modals=['settingsModal','installModal'];
-  for(var m=0;m<modals.length;m++){
-    (function(idm){
-      var md=$(idm);
-      if(!md)return;
-      md.addEventListener('click',function(e){
-        if(e.target===md)md.classList.remove('show');
-      });
-    })(modals[m]);
-  }
-}
-
-function openSettings(){
-  var modal=$('settingsModal');
-  if(!modal)return;
-  modal.classList.add('show');
-  renderDiffBtns();
-  var gc=$('giftCount');
-  if(gc)gc.textContent=state.stats.giftsOpened;
-  var gch=$('giftChanceInfo');
-  if(gch)gch.textContent=Math.round(getGiftChance(null)*diff().giftMult*100)+'%';
-  var si=$('saveInfo');
-  if(si)si.textContent=storageOk?'Автосохранение включено (localStorage)':'Автосохранение в память (localStorage недоступен)';
-}
-function renderDiffBtns(){
-  var c=$('diffBtns');
-  if(!c)return;
-  c.innerHTML='';
-  Object.keys(DIFFICULTIES).forEach(function(id){
-    var d=DIFFICULTIES[id];
-    var b=document.createElement('div');
-    b.className='diff-btn'+(state.difficulty===id?' active':'');
-    b.innerHTML=d.icon+' '+d.name;
-    b.title=d.desc;
-    b.onclick=function(){
-      state.difficulty=id;
-      toast(d.icon+' Сложность: '+d.name);
-      updateStats();renderDiffBtns();save();
-    };
-    c.appendChild(b);
-  });
-}
-function openInstall(){
-  var box=$('installInfo');
-  var modal=$('installModal');
-  if(!box||!modal)return;
-  var html='';
-  if(deferredPrompt){
-    html+='<button class="test-gift-btn" id="doInstall">📲 Установить сейчас</button>';
-  }
-  html+='<div class="install-step"><span class="num">1</span>Откройте игру в браузере (Chrome, Edge или Safari).</div>';
-  html+='<div class="install-step"><span class="num">2</span>Меню браузера → <b>«Установить приложение»</b> / <b>«На экран Домой»</b>.</div>';
-  html+='<div class="install-step"><span class="num">3</span>Готово! Игра запустится как отдельное приложение и будет работать <b>без интернета</b>.</div>';
-  html+='<div class="install-step">💡 <b>Если файл открыт локально</b> (file://) — интернет вообще не нужен: всё работает офлайн из одного файла. Просто добавьте его в закладки или сохраните на устройство.</div>';
-  html+='<div class="install-step">🔒 Игра не загружает ничего из сети: все картинки, стили и скрипты встроены в этот файл.</div>';
-  box.innerHTML=html;
-  modal.classList.add('show');
-  var b=$('doInstall');
-  if(b)b.onclick=function(){
-    if(!deferredPrompt)return;
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function(){
-      deferredPrompt=null;
-      modal.classList.remove('show');
-    });
+    triggerGift(bet);
   };
 }
-
-/* ==================== СНЕГ / ГИРЛЯНДА ==================== */
-function stopSnow(){
-  for(var i=0;i<snowFlakes.length;i++){
-    try{snowFlakes[i].remove()}catch(e){}
-  }
-  snowFlakes=[];
-}
-function startSnow(){
-  stopSnow();
-  var chars=['❄','❅','❆','•'];
-  for(var i=0;i<26;i++){
-    var s=document.createElement('div');
-    s.className='snow';
-    s.textContent=chars[i%4];
-    s.style.left=(Math.random()*100)+'vw';
-    s.style.fontSize=(8+Math.random()*10)+'px';
-    s.style.animationDuration=(6+Math.random()*8)+'s';
-    s.style.animationDelay=(-Math.random()*10)+'s';
-    document.body.appendChild(s);
-    snowFlakes.push(s);
-  }
-}
-function initGarland(){
-  var g=$('garland');
-  if(!g)return;
-  var colors=['#ff5252','#ffd54f','#66bb6a','#4fc3f7','#ba68c8','#ff8a65'];
-  for(var i=0;i<16;i++){
-    var l=document.createElement('div');
-    l.className='light';
-    l.style.setProperty('--c',colors[i%colors.length]);
-    l.style.animationDelay=(i*0.15)+'s';
-    g.appendChild(l);
-  }
+function updateEnvLabels(){
+  var sb=$('seasonB');
+  var sIcons={spring:'🌸',summer:'☀️',autumn:'🍂',winter:'❄️',newyear:'🎄'};
+  var sNames={spring:'Весна',summer:'Лето',autumn:'Осень',winter:'Зима',newyear:'🎄 Новый год'};
+  if(sb)sb.textContent=(sIcons[state.season.current]||'🌸')+' '+(sNames[state.season.current]||'Весна');
+  var wb=$('weatherB');
+  var w=WEATHER[state.weather.current]||WEATHER.clear;
+  if(wb)wb.textContent=w.icon+' '+w.name;
 }
 
-/* ==================== PWA / ОФЛАЙН ==================== */
-function injectManifest(){
-  try{
-    if(!/^https?:$/.test(location.protocol))return; // локальный файл — манифест не нужен
-    var svg192="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='#1e3a2b'/><text x='96' y='140' font-size='120' text-anchor='middle'>🌱</text></svg>";
-    var svg512="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='#1e3a2b'/><text x='256' y='380' font-size='320' text-anchor='middle'>🌱</text></svg>";
-    var manifest={
-      name:'Растущий росток',
-      short_name:'Росток',
-      display:'standalone',
-      orientation:'portrait',
-      start_url: location.href.split('#')[0],
-      scope: new URL('.', location.href).href,
-      background_color:'#0a1a10',
-      theme_color:'#1e3a2b',
-      lang:'ru',
-      icons:[
-        {src:'data:image/svg+xml,'+encodeURIComponent(svg192),sizes:'192x192',type:'image/svg+xml',purpose:'any'},
-        {src:'data:image/svg+xml,'+encodeURIComponent(svg512),sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}
-      ]
-    };
-    var old=document.querySelector('link[rel="manifest"]');
-    if(old)old.parentNode.removeChild(old);
-    var link=document.createElement('link');
-    link.rel='manifest';
-    link.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(manifest));
-    document.head.appendChild(link);
-  }catch(e){console.warn('manifest',e)}
-}
-function registerSW(){
-  try{
-    if(!('serviceWorker' in navigator))return;
-    if(!/^https?:$/.test(location.protocol))return;
-    navigator.serviceWorker.register('sw.js').catch(function(){/* файла нет — не страшно */});
-  }catch(e){}
+/* ==================== ОБЩИЙ РЕНДЕР ==================== */
+function renderAll(){
+  renderPlots();
+  renderSkills();
+  renderPets();
+  renderGoals();
+  renderPlants();
+  renderPrestige();
+  renderPrestigeTree();
+  updateStats();
 }
 
 /* ==================== ИНИЦИАЛИЗАЦИЯ ==================== */
 function init(){
-  // 1) Сначала вешаем обработчики — даже если рендер упадёт, кнопки работают
-  try{initGarland()}catch(e){console.error(e)}
-  try{bindTabs()}catch(e){console.error(e)}
-  try{bindButtons()}catch(e){console.error(e)}
-
-  // 2) Загружаем сохранение
-  try{load()}catch(e){console.error(e)}
-
-  // 3) Восстанавливаем настройки
-  snowEnabled = state.snowOn!==false;
-  if(snowEnabled)try{startSnow()}catch(e){}
-
-  // 4) Первый рендер
-  try{refreshSeasonWeatherUI()}catch(e){console.error(e)}
-  try{updateStats()}catch(e){console.error(e)}
-  try{updateCombo()}catch(e){console.error(e)}
-  try{renderPlots()}catch(e){console.error(e)}
-  try{renderSkills()}catch(e){console.error(e)}
-  try{renderPets()}catch(e){console.error(e)}
-  try{renderQuests()}catch(e){console.error(e)}
-  try{renderAchievements()}catch(e){console.error(e)}
-  try{renderPlants()}catch(e){console.error(e)}
-  try{renderPrestige()}catch(e){console.error(e)}
-  try{checkAchievements()}catch(e){console.error(e)}
-
-  // 5) Цикл игры
+  load();
+  snowEnabled=state.snowOn!==false;
+  buildGarland();
+  buildSnow();
+  applySnow();
+  bindTabs();
+  bindBetBar();
+  bindActions();
+  bindHeader();
+  updateEnvLabels();
+  renderDiffButtons();
+  renderAll();
   lastTick=Date.now();
-  setInterval(function(){try{tick()}catch(e){console.error(e)}},TICK_MS);
-  setInterval(function(){try{save()}catch(e){}},10000);
-
-  // 6) Сохранение при уходе/сворачивании
+  setInterval(tick,TICK_MS);
+  setInterval(save,10000);
+  window.addEventListener('beforeunload',save);
   document.addEventListener('visibilitychange',function(){
-    if(document.hidden){try{save()}catch(e){}}
-    else{lastTick=Date.now()}
+    if(document.hidden)save();
+    else lastTick=Date.now();
   });
-  window.addEventListener('pagehide',function(){try{save()}catch(e){}});
-  window.addEventListener('beforeunload',function(){try{save()}catch(e){}});
 
-  // 7) PWA
-  injectManifest();
-  registerSW();
-
-  // 8) Приглашение к установке
   window.addEventListener('beforeinstallprompt',function(e){
     e.preventDefault();
     deferredPrompt=e;
-    var b=$('installBtn');
-    if(b)b.classList.remove('install');
   });
   window.addEventListener('appinstalled',function(){
-    toast('📲 Приложение установлено!','gold');
     deferredPrompt=null;
+    toast('📲 Приложение установлено!','gold');
   });
-
-  // 9) Офлайн-режим: показываем статус
-  window.addEventListener('online',function(){toast('🌐 Интернет появился')});
-  window.addEventListener('offline',function(){toast('📴 Офлайн-режим — игра работает')});
 }
 
-// Запуск после загрузки DOM
-if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',init);
-}else{
-  init();
-}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
 
 })();
 </script>
